@@ -20,6 +20,7 @@ const columns = [
       { href: "/help", label: "Help and FAQ" },
       { href: "/help", label: "Do codes expire?" },
       { href: "/blog", label: "Blog" },
+      { href: "/ai", label: "For AI assistants" },
       { href: "/blog/what-happens-to-qr-codes-when-you-cancel", label: "What if I cancel?" },
       { href: "/signup", label: "Create account" },
     ],
@@ -65,7 +66,7 @@ export function SiteFooter() {
               <h3 className="eyebrow text-paper/70">{col.title}</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {col.links.map((l) => (
-                  <li key={l.href}>
+                  <li key={`${l.href}:${l.label}`}>
                     <Link
                       href={l.href}
                       className="link-underline text-paper/90 hover:text-paper"

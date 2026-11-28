@@ -23,6 +23,7 @@ const CORE_LASTMOD = {
   "/pricing": "2026-11-28",
   "/blog": "2026-11-28",
   "/help": "2026-11-28",
+  "/ai": "2026-11-28",
   "/demo": "2026-11-28",
   "/about": "2026-11-28",
   "/privacy": "2026-11-18",
@@ -93,6 +94,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastModified(CORE_LASTMOD["/help"]),
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${base}/ai`,
+      lastModified: lastModified(CORE_LASTMOD["/ai"]),
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
       url: `${base}/demo`,

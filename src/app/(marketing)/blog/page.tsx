@@ -34,6 +34,7 @@ const START_HERE = [
   { href: "/wifi-qr-code-generator", q: "Can guests join WiFi without typing?", tag: "Free tool" },
   { href: "/vcard-qr-code-generator", q: "Can one scan save my contact?", tag: "Free tool" },
   { href: "/blog/what-happens-to-qr-codes-when-you-cancel", q: "What happens to my codes if I cancel?", tag: "Guide" },
+  { href: "/blog/qr-code-with-chatgpt-claude-or-grok", q: "How do I make a QR code with ChatGPT?", tag: "Guide" },
 ];
 
 export default function BlogIndex() {

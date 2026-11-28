@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolPage } from "@/components/site/ToolPage";
 import { StaticGenerator } from "@/components/free-tool/StaticGenerator";
+import { prefillDestinationUrl } from "@/lib/prefill-url";
 
 export const metadata: Metadata = {
   title: {
@@ -35,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Can I change where the code points after printing?",
-    a: "Not with a static code. The destination is carved into the pattern. If you need to re-point a printed code later, create a free Scanstone account and use a dynamic code instead: 3 are included free, and their redirects never expire either.",
+    a: "Not with a static code. The destination is carved into the pattern. If you need to re-point a printed code later, create a free Scanstone account and use a dynamic code instead: 10 are included free, and their redirects never expire either.",
   },
 ];
 
@@ -69,7 +70,13 @@ function JsonLd() {
   );
 }
 
-export default function FreeQRGeneratorPage() {
+export default async function FreeQRGeneratorPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ url?: string | string[]; type?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const initialUrl = prefillDestinationUrl(params.url) ?? "";
   return (
     <>
       <JsonLd />
@@ -87,7 +94,7 @@ export default function FreeQRGeneratorPage() {
             content lives inside the pattern itself.
           </>
         }
-        tool={<StaticGenerator initialMode="url" syncTypeParam />}
+        tool={<StaticGenerator initialMode="url" initialUrl={initialUrl} syncTypeParam />}
         faqs={FAQS}
         related={
           <>

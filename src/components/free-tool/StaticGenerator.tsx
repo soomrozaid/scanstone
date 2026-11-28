@@ -51,10 +51,13 @@ const serverReady = () => false;
 
 export function StaticGenerator({
   initialMode = "url",
+  initialUrl = "",
   variant = "public",
   syncTypeParam = false,
 }: {
   initialMode?: GeneratorMode;
+  /** A validated http(s) destination from ?url=, already canonicalized. */
+  initialUrl?: string;
   /** Read and write ?type= so a link like /qr-code-generator?type=email opens that type. */
   syncTypeParam?: boolean;
   /** "dashboard": signed in, so skip the sign-up nudge and point to a dynamic code instead. */
@@ -74,7 +77,7 @@ export function StaticGenerator({
     shape: "square",
   });
 
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState(initialUrl);
   const [values, setValues] = useState<StaticValues>(EMPTY_STATIC_VALUES);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 

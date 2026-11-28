@@ -83,7 +83,14 @@ function subscribeHash(onStoreChange: () => void) {
   return () => window.removeEventListener("hashchange", onStoreChange);
 }
 
-export function HomeTool({ signedIn }: { signedIn: boolean }) {
+export function HomeTool({
+  signedIn,
+  initialUrl = null,
+}: {
+  signedIn: boolean;
+  /** A validated http(s) destination from ?url=, already canonicalized. */
+  initialUrl?: string | null;
+}) {
   const hydrated = useSyncExternalStore(
     subscribeToHydration,
     clientReady,
@@ -91,9 +98,14 @@ export function HomeTool({ signedIn }: { signedIn: boolean }) {
   );
   const labelId = useId();
   const errorId = useId();
-  const [url, setUrl] = useState("");
+  const prefilled = initialUrl ?? "";
+  const [url, setUrl] = useState(prefilled);
   const [design, setDesign] = useState<QRDesign>(DEFAULT_DESIGN);
-  const [qrPayload, setQrPayload] = useState("");
+  const [qrPayload, setQrPayload] = useState(() => {
+    if (!prefilled) return "";
+    const payload = normalizeStaticUrl(prefilled);
+    return payload && payload.length <= MAX_LEN ? payload : "";
+  });
   const [error, setError] = useState<string | null>(null);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const [noticeOpen, setNoticeOpen] = useState(false);
