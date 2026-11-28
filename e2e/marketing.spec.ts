@@ -419,7 +419,7 @@ test("the AI assistants page and guide are public @smoke", async ({
   ).toBeVisible();
   await expect(page.getByText(/qr-code-generator\?url=/)).toBeVisible();
   await expect(page.getByText(/#short-link/)).toBeVisible();
-  await expect(page.getByText(/not ready yet/i)).toBeVisible();
+  await expect(page.getByText(/\/api\/mcp$/).first()).toBeVisible();
   await page.goto("/blog/qr-code-with-chatgpt-claude-or-grok");
   await expect(page.locator("h1")).toContainText(
     "How to make a QR code with ChatGPT, Claude or Grok",

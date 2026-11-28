@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" effective="Effective November 18, 2026" ghost="Privacy" lead="What we keep, what we never collect, and who can see it.">
+    <LegalShell title="Privacy Policy" effective="Effective November 28, 2026" ghost="Privacy" lead="What we keep, what we never collect, and who can see it.">
       <div className="prose-scanstone space-y-6 text-[15px] leading-relaxed text-ink-soft">
         <section>
           <h2 className="display text-2xl text-ink">The short version</h2>
@@ -123,6 +123,52 @@ export default function PrivacyPage() {
             We do not store your IP address with it. We use feedback only to
             improve Scanstone and to answer you.
           </p>
+        </section>
+
+        <section id="ai-connector">
+          <h2 className="display text-2xl text-ink">
+            The AI assistant connector
+          </h2>
+          <p className="mt-2">
+            Scanstone runs an MCP server at www.scanstone.ca/api/mcp so
+            assistants such as Claude, ChatGPT, Grok, Gemini and Cursor can
+            create and read codes for you. When you use it:
+          </p>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              We receive only what the assistant sends to a tool: the
+              destination address, an optional name and colors, a slug, and a
+              claim token. We do not receive your chat or anything else from
+              the assistant.
+            </li>
+            <li>
+              Without an account, we store the code, a one-way hash of its
+              claim token, and the time you agreed to the no-account notice
+              and the notice version. Anyone holding the claim link can save
+              those codes to their account or read their scan counts, so share
+              it only with people you trust.
+            </li>
+            <li>
+              If you sign in through the connector, the assistant gets a
+              Scanstone access token for your account. It can create codes,
+              list them, read their scan stats and change where they point. It
+              cannot see your password or billing details, or delete your
+              account. Disconnect the connector in your assistant to stop
+              access.
+            </li>
+            <li>
+              Scan data is the same as anywhere else on Scanstone: coarse
+              country, region and device type, and no IP addresses.
+            </li>
+            <li>
+              We may check new destination addresses with Google Web Risk to
+              block malware and phishing. Only the address is sent.
+            </li>
+            <li>
+              What the assistant does with tool results is covered by that
+              assistant&apos;s own privacy policy.
+            </li>
+          </ul>
         </section>
 
         <section>

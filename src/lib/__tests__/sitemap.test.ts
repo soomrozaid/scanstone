@@ -30,7 +30,7 @@ describe("sitemap lastmod", () => {
     expect(entries["/wifi-qr-code-generator"]).toBe("2026-11-28T00:00:00.000Z");
     expect(entries["/help"]).toBe("2026-11-28T00:00:00.000Z");
     expect(entries["/ai"]).toBe("2026-11-28T00:00:00.000Z");
-    expect(entries["/privacy"]).toBe("2026-11-18T00:00:00.000Z");
+    expect(entries["/privacy"]).toBe("2026-11-28T00:00:00.000Z");
     expect(entries["/terms"]).toBe("2026-11-25T00:00:00.000Z");
   });
 
