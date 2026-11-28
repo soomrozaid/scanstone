@@ -51,7 +51,7 @@ const TOPICS = [
   },
   {
     q: "Can ChatGPT, Claude or Grok make a Scanstone QR code?",
-    a: "Not directly yet. Ask the assistant to send you a prefilled Scanstone link so the destination is already filled in, then download a PNG or SVG and test it before you print. A page for assistants explains the link format.",
+    a: "Yes. Add the Scanstone connector (https://www.scanstone.ca/api/mcp) to Claude, ChatGPT, Grok, Gemini or Cursor, then ask for a QR code or short link. It works without an account, and a claim link lets you save the codes to a free account later. Setup steps for each assistant are on the For AI assistants page.",
     href: "/ai",
   },
   {

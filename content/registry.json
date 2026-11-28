@@ -107,7 +107,7 @@
     "slug": "qr-code-with-chatgpt-claude-or-grok",
     "collection": "blog",
     "title": "How to make a QR code with ChatGPT, Claude or Grok that keeps working",
-    "description": "How to have ChatGPT, Claude or Grok send you to Scanstone with the destination filled in, so you can download a QR code that keeps working.",
+    "description": "How to connect Scanstone to ChatGPT, Claude, Grok, Gemini or Cursor, or get a prefilled link, so your QR code keeps working and counts scans.",
     "date": "2026-11-28",
     "category": "Guide"
   }

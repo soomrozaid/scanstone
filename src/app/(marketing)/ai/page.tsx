@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type React from "react";
 import Link from "next/link";
 import { DarkHero } from "@/components/cinema/DarkHero";
 import { Container, Eyebrow } from "@/components/site/primitives";
@@ -6,11 +7,12 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { CtaBand } from "@/components/site/CtaBand";
 import { envClient } from "@/config/env.client";
 import { qrPrefillPath, shortLinkPrefillPath } from "@/lib/prefill-url";
+import { AGENT_NOTICE_TEXT, MCP_LIMITS } from "@/lib/mcp/constants";
 
 export const metadata: Metadata = {
   title: "For AI assistants",
   description:
-    "How ChatGPT, Claude, Grok and similar tools can send someone to Scanstone today, with the destination already filled in. A direct connector is planned, but is not available yet.",
+    "Connect Scanstone to ChatGPT, Claude, Grok, Gemini or Cursor so your assistant can make QR codes and short links that keep working, and read their scan counts.",
   alternates: { canonical: "/ai" },
 };
 
@@ -22,6 +24,8 @@ export default function AiAssistantsPage() {
   const shortPath = shortLinkPrefillPath(EXAMPLE_DESTINATION);
   const qrExample = qrPath ? `${base}${qrPath}` : "";
   const shortExample = shortPath ? `${base}${shortPath}` : "";
+  const mcpUrl = `${base}/api/mcp`;
+  const mcpAccountUrl = `${base}/api/mcp/account`;
 
   return (
     <main id="main" tabIndex={-1}>
@@ -35,19 +39,140 @@ export default function AiAssistantsPage() {
             For AI assistants
           </h1>
           <p className="mt-6 max-w-2xl text-lead text-paper/80">
-            If you are helping someone make a QR code, send them to Scanstone
-            with the destination already filled in. They can download a sharp
-            file and test it before they print. A way for you to create a
-            tracked code directly in the chat is coming, but it is not ready
-            yet, and we do not have a date.
+            Connect Scanstone to ChatGPT, Claude, Grok, Gemini or Cursor. Your
+            assistant can then make a QR code or short link that keeps working,
+            change where it points, and tell you how many times it was scanned.
           </p>
         </Container>
       </DarkHero>
 
       <Container className="relative -mt-16 pb-24">
         <div className="max-w-3xl space-y-12 text-[1.02rem] leading-[1.75] text-ink-soft">
+          <section id="connector">
+            <h2 className="display text-3xl text-ink">The Scanstone connector</h2>
+            <p className="mt-4">
+              Scanstone runs a remote MCP server, the standard way AI
+              assistants call outside tools. Add this address as a custom
+              connector in your assistant:
+            </p>
+            <CodeBlock label="Connector URL (works with or without an account)" value={mcpUrl} />
+            <p className="mt-4">
+              If your assistant only offers sign-in right away, or you always
+              want codes saved to your account, use this address instead. It
+              asks you to sign in to Scanstone before any tool runs:
+            </p>
+            <CodeBlock label="Account-only connector URL" value={mcpAccountUrl} />
+            <p className="mt-4">The connector has five tools:</p>
+            <ul className="mt-3 list-disc space-y-2 pl-6">
+              <li>
+                <strong className="text-ink">Create a QR code.</strong> Returns the
+                image, PNG and SVG download links, and the scst.one short link
+                inside the code.
+              </li>
+              <li>
+                <strong className="text-ink">Create a short link.</strong> A scst.one
+                link that counts clicks.
+              </li>
+              <li>
+                <strong className="text-ink">Get scan stats.</strong> Totals, recent
+                days, top countries and devices.
+              </li>
+              <li>
+                <strong className="text-ink">List my codes.</strong> Codes saved in
+                your account. Needs sign-in.
+              </li>
+              <li>
+                <strong className="text-ink">Change where a code points.</strong> The
+                printed code stays the same. Needs sign-in, and your assistant
+                should confirm the new address with you first.
+              </li>
+            </ul>
+          </section>
+
+          <section id="no-account">
+            <h2 className="display text-3xl text-ink">Using it without an account</h2>
+            <p className="mt-4">
+              You can try the connector without signing in. Before the first
+              code, the assistant has to show you this notice and wait for your
+              yes:
+            </p>
+            <blockquote className="mt-4 border-l-2 border-verdigris pl-4 italic text-ink">
+              {AGENT_NOTICE_TEXT}
+            </blockquote>
+            <p className="mt-4">
+              We store the time you said yes and the version of the notice
+              with the code. Every result then includes a claim link. Open it,
+              sign up or log in, and the codes move into your free account
+              with the same short links and the scans they already have.
+            </p>
+            <p className="mt-4">
+              Without an account, one claim link holds up to{" "}
+              {MCP_LIMITS.unclaimedPerClaimToken} codes, and there are daily
+              limits to stop abuse. Destinations are checked against our
+              blocklist, and local or private network addresses are refused.
+            </p>
+          </section>
+
+          <section id="setup">
+            <h2 className="display text-3xl text-ink">Set it up in your assistant</h2>
+            <SetupStep title="Claude (claude.ai, desktop and mobile)">
+              Open Customize, then Connectors. Click Add, then Add custom
+              connector (on Team and Enterprise, an Owner adds it under
+              Organization settings, Connectors). Name it Scanstone, paste the
+              connector URL and click Continue. For sign-in, choose Sign in when
+              needed. If Claude asks how it should identify itself to our
+              sign-in server, choose Register automatically. Free Claude plans
+              allow one custom connector.
+            </SetupStep>
+            <SetupStep title="ChatGPT">
+              On chatgpt.com, open Plugins, click the plus button and choose
+              Add custom MCP server. Name it Scanstone, paste the connector URL
+              under Server URL, and pick OAuth or no authentication. Accept the
+              warning, select Create as a plugin, then install it. In a chat,
+              type @ and pick Scanstone. Which plans can add servers, and
+              whether they can use tools that create things, depends on your
+              ChatGPT plan and workspace settings.
+            </SetupStep>
+            <SetupStep title="Grok">
+              Go to grok.com/connectors, click New Connector, then Custom. Paste
+              the connector URL and add it. Sign in to Scanstone when Grok asks,
+              or skip sign-in to use it without an account. On Grok Business or
+              Enterprise, an admin may need to add it first.
+            </SetupStep>
+            <SetupStep title="Gemini">
+              On gemini.google.com, open Settings, then Connected Apps. Under
+              Custom apps, click Add a custom app, paste the connector URL,
+              click Next and follow the steps. Google currently limits custom
+              apps to personal accounts in the US, 18 or over, with History on.
+            </SetupStep>
+            <SetupStep title="Cursor and Grok Bot">
+              In Cursor, add this to <code className="font-mono text-sm">.cursor/mcp.json</code> or your
+              global MCP settings:
+              <pre className="mt-3 overflow-x-auto rounded-[16px] bg-night p-4 font-mono text-sm leading-relaxed text-paper">
+                <code>{`{
+  "mcpServers": {
+    "scanstone": { "url": "${mcpUrl}" }
+  }
+}`}</code>
+              </pre>
+              <span className="mt-3 block">
+                In Grok Bot, ask it to add a custom MCP connector named Scanstone
+                with the connector URL.
+              </span>
+            </SetupStep>
+            <p className="mt-6">
+              Then try: &ldquo;Make a QR code for https://example.com/menu and
+              tell me how many times it gets scanned.&rdquo; How the connector
+              handles your data is in the{" "}
+              <Link href="/privacy#ai-connector" className="text-verdigris-deep underline underline-offset-4">
+                privacy policy
+              </Link>
+              .
+            </p>
+          </section>
+
           <section>
-            <h2 className="display text-3xl text-ink">What you can do today</h2>
+            <h2 className="display text-3xl text-ink">Without the connector: prefilled links</h2>
             <p className="mt-4">
               Drawing a QR code in the chat is a weak way to help someone who
               will print it. The image is often too soft for print, they cannot
@@ -129,15 +254,9 @@ export default function AiAssistantsPage() {
           </section>
 
           <section>
-            <h2 className="display text-3xl text-ink">What is coming</h2>
+            <h2 className="display text-3xl text-ink">More help</h2>
             <p className="mt-4">
-              We are building a connector so assistants can create a tracked
-              Scanstone code directly, with a history the user can come back
-              to. That work is not finished, and we are not naming a launch
-              date. Until it is ready, use the prefilled links above.
-            </p>
-            <p className="mt-4">
-              There is a longer walkthrough, with a prompt you can suggest, in{" "}
+              There is a longer walkthrough, with prompts you can try, in{" "}
               <Link
                 href="/blog/qr-code-with-chatgpt-claude-or-grok"
                 className="text-verdigris-deep underline underline-offset-4"
@@ -145,6 +264,14 @@ export default function AiAssistantsPage() {
                 How to make a QR code with ChatGPT, Claude or Grok that keeps
                 working
               </Link>
+              . The connector&apos;s source listing, server.json and a skill
+              file are public on{" "}
+              <a
+                href="https://github.com/scanstone-nori/scanstone-mcp"
+                className="text-verdigris-deep underline underline-offset-4"
+              >
+                GitHub
+              </a>
               .
             </p>
           </section>
@@ -158,6 +285,26 @@ export default function AiAssistantsPage() {
         secondary={{ href: "/#short-link", label: "Create a short link" }}
       />
     </main>
+  );
+}
+
+function CodeBlock({ label, value }: { label: string; value: string }) {
+  return (
+    <figure className="mt-5">
+      <figcaption className="text-sm text-ink-faint">{label}</figcaption>
+      <pre className="mt-2 overflow-x-auto rounded-[16px] bg-night p-4 font-mono text-sm leading-relaxed text-paper">
+        <code>{value}</code>
+      </pre>
+    </figure>
+  );
+}
+
+function SetupStep({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-6">
+      <h3 className="text-lg font-semibold text-ink">{title}</h3>
+      <div className="mt-2">{children}</div>
+    </div>
   );
 }
 

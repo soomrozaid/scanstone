@@ -15,7 +15,13 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ claimed?: string }>;
+}) {
+  const claimedRaw = Number((await searchParams).claimed);
+  const claimed = Number.isInteger(claimedRaw) && claimedRaw > 0 && claimedRaw <= 100 ? claimedRaw : 0;
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -61,6 +67,17 @@ export default async function DashboardPage() {
       </div>
 
       <PendingDestinationBanner />
+
+      {claimed ? (
+        <Card className="mt-6 border-verdigris/40 bg-verdigris/5 p-4 sm:p-5" data-testid="claimed-banner">
+          <p className="text-sm text-verdigris-deep">
+            <strong>
+              Saved {claimed} {claimed === 1 ? "code" : "codes"} to your account.
+            </strong>{" "}
+            The short links and scan counts are unchanged.
+          </p>
+        </Card>
+      ) : null}
 
       {used > limits.maxCodes ? (
         <Card className="mt-6 border-copper/40 p-4 sm:p-5">
