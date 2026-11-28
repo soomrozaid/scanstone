@@ -26,7 +26,7 @@ const TOPICS = [
   },
   {
     q: "How do I make a short link?",
-    a: "Use the Short link tab on the homepage. A scst.one link can be edited later, so it needs a free account so we can store the redirect. You get 3 free codes or short links, and no credit card.",
+    a: "Use the Short link tab on the homepage. A scst.one link can be edited later, so it needs a free account so we can store the redirect. You get 10 free codes or short links, and no credit card.",
     href: "/#short-link",
   },
   {

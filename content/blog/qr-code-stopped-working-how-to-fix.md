@@ -72,7 +72,7 @@ Always test one printed sample on two phones before printing the full run.
 
 ## Where Scanstone fits
 
-[Scanstone's free static generator](/qr-code-generator) makes PNG and SVG codes with no account, and those codes go straight to your link. For editable codes and short links on scst.one, the free plan includes 3 in total and [Pro](/pricing) is $9 USD a month or $79 USD a year. Scanstone doesn't disable redirects because a plan was cancelled, downgraded or went over its limit; that's written into [our terms](/terms). Deleting a code or your account does remove its redirect, and like any dynamic code, it still depends on our redirect service and your destination being up.
+[Scanstone's free static generator](/qr-code-generator) makes PNG and SVG codes with no account, and those codes go straight to your link. For editable codes and short links on scst.one, the free plan includes 10 in total and [Pro](/pricing) is $9 USD a month or $79 USD a year. Scanstone doesn't disable redirects because a plan was cancelled, downgraded or went over its limit; that's written into [our terms](/terms). Deleting a code or your account does remove its redirect, and like any dynamic code, it still depends on our redirect service and your destination being up.
 
 If you're dealing with a restaurant menu, the [menu QR code guide](/restaurant-menu-qr-code) covers when a plain link to your menu is enough. For more on how free trials catch people out, see [why some QR codes stop working after a free trial](/blog/qr-code-subscription-trap).
 

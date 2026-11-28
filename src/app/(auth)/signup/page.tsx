@@ -53,7 +53,7 @@ export default async function SignupPage({
       subtitle={
         plan
           ? `You picked Pro ${plan} (${PRICING[plan].label}). Create your account first, then you go straight to secure checkout with Stripe. If you cancel later, your codes keep working.`
-          : "Free, no card needed. Includes 3 short links or editable QR codes, and your redirects keep working even if you never upgrade."
+          : "Free, no card needed. Includes 10 short links or editable QR codes, and your redirects keep working even if you never upgrade."
       }
       footer={
         <>

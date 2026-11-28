@@ -63,8 +63,8 @@ export function SignInPrompt({ signedIn }: { signedIn: boolean }) {
           and we will never ask you to pay or upgrade for those.
         </p>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-          A free account saves the work from this browser. It includes 3
-          dynamic codes or short links. You only pay if you want more than 3
+          A free account saves the work from this browser. It includes 10
+          dynamic codes or short links. You only pay if you want more than 10
           dynamic codes.
         </p>
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">

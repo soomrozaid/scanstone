@@ -284,7 +284,7 @@ export function StaticGenerator({
                 dynamic code
               </Link>{" "}
               lets you change the destination after printing and counts your
-              scans, and it keeps redirecting even if you cancel. 3 free.
+              scans, and it keeps redirecting even if you cancel. 10 free.
             </p>
           </Card>
         ) : null}

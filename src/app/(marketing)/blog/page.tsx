@@ -129,7 +129,7 @@ export default function BlogIndex() {
 
       <CtaBand
         title="Make a code that outlasts the print run."
-        body="Static codes free forever, no account. Three dynamic codes free when you want to change where they go."
+        body="Static codes free forever, no account. 10 dynamic codes free when you want to change where they go."
       />
     </main>
   );

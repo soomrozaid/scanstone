@@ -156,7 +156,7 @@ function DemoWarmingUp() {
 
       <CtaBand
         title="Your own dashboard looks exactly like this."
-        body="Three dynamic codes free, no card required, and the covenant applies from day one."
+        body="10 dynamic codes free, no card required, and the covenant applies from day one."
         primary={{ href: "/signup", label: "Make one like it" }}
         secondary={{ href: "/qr-code-generator", label: "Use the free generator" }}
       />
@@ -290,7 +290,7 @@ export default async function DemoPage() {
 
       <CtaBand
         title="Your own dashboard looks exactly like this."
-        body="Three dynamic codes free, no card required, and the covenant applies from day one."
+        body="10 dynamic codes free, no card required, and the covenant applies from day one."
         primary={{ href: "/signup", label: "Make one like it" }}
         secondary={{ href: "/pricing", label: "See pricing" }}
       />

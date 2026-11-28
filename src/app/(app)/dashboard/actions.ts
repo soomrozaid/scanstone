@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { limitsFor } from "@/lib/plans";
+import { limitsFor, PLANS } from "@/lib/plans";
 import { generateSlug } from "@/lib/slug";
 import {
   validateDestinationUrl,
@@ -89,9 +89,9 @@ async function createRedirect(
   if ((count ?? 0) >= limits.maxCodes) {
     return {
       error:
-        limits.maxCodes <= 3
-          ? "You've used all 3 free codes and short URLs. Upgrade to Pro for up to 500. Your existing links keep working either way."
-          : "You've reached the limit of 500 codes and short URLs. Contact us if you need more.",
+        limits.maxCodes === PLANS.pro.maxCodes
+          ? "You've reached the limit of 500 codes and short URLs. Contact us if you need more."
+          : `You've used all ${limits.maxCodes} free codes and short URLs. Upgrade to Pro for up to 500. Your existing links keep working either way.`,
     };
   }
 
@@ -161,7 +161,9 @@ export async function updateCode(
   if (count > limits.maxCodes) {
     return {
       error:
-        "You're over the free plan's 3 codes. Delete one or upgrade to Pro to change a destination. Your links keep working.",
+        limits.maxCodes === PLANS.pro.maxCodes
+          ? "You're over the plan's 500 codes. Delete one to change a destination. Your links keep working."
+          : `You're over the free plan's ${limits.maxCodes} codes. Delete one or upgrade to Pro to change a destination. Your links keep working.`,
     };
   }
 

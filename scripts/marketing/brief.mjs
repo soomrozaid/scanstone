@@ -79,7 +79,7 @@ Record a 30–45 second screen capture: create a menu code, print a sample, chan
 
 ## Distribution drafts — owner review required
 **LinkedIn / Instagram caption**
-New menu, same table card. With a dynamic QR code, you can update the destination after printing. Here is a short demo of that workflow. Scanstone includes 3 editable codes or short links free, and cancellation does not disable their redirects.
+New menu, same table card. With a dynamic QR code, you can update the destination after printing. Here is a short demo of that workflow. Scanstone includes 10 editable codes or short links free, and cancellation does not disable their redirects.
 ${campaignUrl("/restaurant-menu-qr-code", "linkedin", date)}
 
 **Short video script**

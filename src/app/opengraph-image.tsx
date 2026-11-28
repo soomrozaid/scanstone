@@ -115,7 +115,7 @@ export default async function OGImage() {
         </div>
 
         <div style={{ display: "flex", fontSize: 26, color: "rgba(247,243,234,0.72)", maxWidth: 640 }}>
-          3 free codes or links. Redirects keep working even if you cancel.
+          10 free codes or links. Redirects keep working even if you cancel.
         </div>
       </div>
 

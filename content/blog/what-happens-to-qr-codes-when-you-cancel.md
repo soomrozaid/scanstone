@@ -22,7 +22,7 @@ It depends on the company that made the code, and on whether the code is static 
 | GetQR | No free plan. The 7-day trial is paid and renews automatically unless you cancel | Dynamic codes stop redirecting and open a "deactivated" page; renewing brings them back |
 | QRNew | A free trial without a card ends on its own and never charges you | Dynamic codes and hosted pages stop opening when paid access ends; subscribing again restores them |
 | QR Dex | Not covered in its subscription article | Dynamic codes stop redirecting after the billing period ends; reactivating brings them back |
-| Scanstone | No trial. Free plan has 3 dynamic codes or short links | Existing redirects keep working, written into our terms |
+| Scanstone | No trial. Free plan has 10 dynamic codes or short links | Existing redirects keep working, written into our terms |
 
 Static codes are the exception everywhere. Every company above that mentions them says static codes are not affected by a trial ending or a cancellation.
 
@@ -74,7 +74,7 @@ QR Dex's [subscription article](https://qrdex.io/help/managing-your-subscription
 
 ### Scanstone
 
-Our [terms](/terms) say cancelling, downgrading or going over a plan limit will not disable existing redirects. The free plan includes 3 dynamic codes or scst.one short links in total, and [Pro](/pricing) is $9 USD a month or $79 USD a year for 500. If you cancel Pro, you lose the Pro extras and your printed codes keep working. You cancel yourself from the billing portal, with no email to send.
+Our [terms](/terms) say cancelling, downgrading or going over a plan limit will not disable existing redirects. The free plan includes 10 dynamic codes or scst.one short links in total, and [Pro](/pricing) is $9 USD a month or $79 USD a year for 500. If you cancel Pro, you lose the Pro extras and your printed codes keep working. You cancel yourself from the billing portal, with no email to send.
 
 Redirects do end if you delete the code or your account, or if a code breaks our acceptable use rules. If Scanstone ever shuts down for good, the terms commit us to at least 90 days' email notice and a window to export your data. Like any dynamic code, ours also depend on our redirect service and your destination staying up.
 

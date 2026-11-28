@@ -1,10 +1,10 @@
-If you only need QR codes that you can edit after printing, Bitly is an expensive way to get them. Bitly's codes don't expire, and they keep scanning if you drop to its free plan, which is better than most QR companies. But on the free plan you can't change where a code points. Editing starts with the Core plan at $120 USD a year, billed annually only, and even then you get 5 destination changes a month. Scanstone's free plan has 3 editable codes or short links with no limit on edits, and Pro is $9 USD a month or $79 USD a year. If you need branded links on your own domain, a team account, an API or integrations, Bitly does far more than we do.
+If you only need QR codes that you can edit after printing, Bitly is an expensive way to get them. Bitly's codes don't expire, and they keep scanning if you drop to its free plan, which is better than most QR companies. But on the free plan you can't change where a code points. Editing starts with the Core plan at $120 USD a year, billed annually only, and even then you get 5 destination changes a month. Scanstone's free plan has 10 editable codes or short links with no limit on edits, and Pro is $9 USD a month or $79 USD a year. If you need branded links on your own domain, a team account, an API or integrations, Bitly does far more than we do.
 
 ## Key facts
 
 - Bitly's QR codes don't expire, and bit.ly codes keep scanning if you drop to its free plan.
 - On Bitly's free plan you can't change where a code points. Editing starts on Core at $10 USD a month billed yearly ($120), with 5 destination changes a month.
-- Scanstone's free plan has 3 editable QR codes or scst.one short links in total, with no limit on edits and no ads. Pro is $9 USD a month or $79 USD a year for 500.
+- Scanstone's free plan has 10 editable QR codes or scst.one short links in total, with no limit on edits and no ads. Pro is $9 USD a month or $79 USD a year for 500.
 - Existing Scanstone redirects keep working if you cancel or downgrade. That's in section 2 of our terms.
 - Bitly does far more for link-heavy teams: branded links on your own domain, team accounts, an API and integrations.
 
@@ -12,7 +12,7 @@ If you only need QR codes that you can edit after printing, Bitly is an expensiv
 
 | | Bitly | Scanstone |
 | --- | --- | --- |
-| Free plan | 2 QR codes and 5 links a month, labelled "With Ads" on its pricing page | 3 dynamic QR codes or scst.one short links in total, no ads |
+| Free plan | 2 QR codes and 5 links a month, labelled "With Ads" on its pricing page | 10 dynamic QR codes or scst.one short links in total, no ads |
 | Edit where a code points | Paid plans only | Every plan, including free |
 | How many edits | 5 a month on Core, 20 on Growth, 110 on Premium | No limit |
 | Cheapest plan with editing | Core, $10 a month billed yearly ($120), no monthly option | Pro, $9 a month or $79 a year (free plan can edit too) |
@@ -51,7 +51,7 @@ Two smaller things to know:
 
 Scanstone is a smaller tool built for one job: QR codes and short links that you can edit and that keep working.
 
-- **Free plan, no card, no trial.** 3 dynamic QR codes or scst.one short links, with editing and 30 days of scan counts.
+- **Free plan, no card, no trial.** 10 dynamic QR codes or scst.one short links, with editing and 30 days of scan counts.
 - **Edit as often as you like.** Changing a destination doesn't use up anything.
 - **Pro is monthly or yearly.** $9 USD a month or $79 USD a year for 500 codes or links, full scan history and CSV export. Cancel from your account; you don't need to email anyone.
 - **If you stop paying, codes keep working.** Existing redirects keep running if you cancel, downgrade or go over a limit. Deleting a code does stop it, and like any dynamic code it depends on our service and your destination staying online.
@@ -91,7 +91,7 @@ Codes on the bit.ly domain keep working after you drop to the free plan, but you
 
 ### Is there a cheaper alternative to Bitly for editable QR codes?
 
-Several QR tools let you edit codes for less, and some on a free plan. Scanstone's free plan has 3 editable codes or short links, and Pro is $9 USD a month or $79 USD a year for 500. Check what each company does when you stop paying before you print.
+Several QR tools let you edit codes for less, and some on a free plan. Scanstone's free plan has 10 editable codes or short links, and Pro is $9 USD a month or $79 USD a year for 500. Check what each company does when you stop paying before you print.
 
 ### Can I move my bit.ly QR codes to Scanstone?
 

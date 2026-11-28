@@ -39,7 +39,7 @@ export function AuthShell({
           </p>
           <ul className="mt-10 space-y-3 text-sm text-paper/70">
             {[
-              "3 editable codes or short links free",
+              "10 editable codes or short links free",
               "Unlimited static codes, no account needed",
               "Change where a printed code goes, any time",
             ].map((t) => (

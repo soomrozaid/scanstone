@@ -6,6 +6,8 @@ import {
   login,
   type TestUser,
 } from "./helpers";
+import { generateSlug } from "../src/lib/slug";
+import { PLANS } from "../src/lib/plans";
 
 test.describe("core workflow", () => {
   let user: TestUser;
@@ -112,27 +114,43 @@ test.describe("core workflow", () => {
     }
   });
 
-  test("free plan enforces the 3-code limit", async ({ page }) => {
+  test("free plan enforces the code limit", async ({ page }) => {
     const limited = await createConfirmedUser("limits");
+    const freeMax = PLANS.free.maxCodes;
     try {
+      const { error } = await adminClient()
+        .from("qr_codes")
+        .insert(
+          Array.from({ length: freeMax - 1 }, (_, i) => ({
+            user_id: limited.id,
+            slug: generateSlug(),
+            name: `Limit test ${i + 1}`,
+            destination_url: `https://example.com/${i + 1}`,
+          })),
+        );
+      expect(error).toBeNull();
       await login(page, limited);
-      for (let i = 1; i <= 3; i++) {
-        await page.goto("/dashboard/new");
-        await page.getByLabel("Name").fill(`Limit test ${i}`);
-        await page
-          .getByLabel("Destination URL")
-          .fill(`https://example.com/${i}`);
-        await page.getByRole("button", { name: "Create code" }).click();
-        await page.waitForURL("**/dashboard/codes/**");
-      }
       await page.goto("/dashboard/new");
-      await page.getByLabel("Name").fill("Limit test 4");
-      await page.getByLabel("Destination URL").fill("https://example.com/4");
+      await page.getByLabel("Name").fill(`Limit test ${freeMax}`);
+      await page
+        .getByLabel("Destination URL")
+        .fill(`https://example.com/${freeMax}`);
       await page.getByRole("button", { name: "Create code" }).click();
-      await expect(page.getByText(/used all 3 free codes/i)).toBeVisible();
+      await page.waitForURL("**/dashboard/codes/**");
+      await page.goto("/dashboard/new");
+      await page.getByLabel("Name").fill(`Limit test ${freeMax + 1}`);
+      await page
+        .getByLabel("Destination URL")
+        .fill(`https://example.com/${freeMax + 1}`);
+      await page.getByRole("button", { name: "Create code" }).click();
+      await expect(
+        page.getByText(new RegExp(`used all ${freeMax} free codes`, "i")),
+      ).toBeVisible();
       // covenant: existing redirects still resolve
       await page.goto("/dashboard");
-      await expect(page.getByText("3 of 3 codes and short URLs")).toBeVisible();
+      await expect(
+        page.getByText(`${freeMax} of ${freeMax} codes and short URLs`),
+      ).toBeVisible();
     } finally {
       await deleteUser(limited.id);
     }
