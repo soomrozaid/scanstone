@@ -69,8 +69,8 @@ export default async function DashboardPage({
       <PendingDestinationBanner />
 
       {claimed ? (
-        <Card className="mt-6 border-verdigris/40 bg-verdigris/5 p-4 sm:p-5" data-testid="claimed-banner">
-          <p className="text-sm text-verdigris-deep">
+        <Card className="mt-6 border-verdigris/40 bg-verdigris/5 p-4 sm:p-5">
+          <p className="text-sm text-verdigris-deep" data-testid="claimed-banner">
             <strong>
               Saved {claimed} {claimed === 1 ? "code" : "codes"} to your account.
             </strong>{" "}
