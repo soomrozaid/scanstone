@@ -359,3 +359,75 @@ test("a missing code explains itself instead of a bare homepage @smoke", async (
   await page.goto("/");
   await expect(page.getByTestId("missing-code-notice")).toHaveCount(0);
 });
+
+test("a prefilled generator link fills the destination and shows a preview @smoke", async ({
+  page,
+}) => {
+  await page.goto(
+    "/qr-code-generator?url=" + encodeURIComponent("https://example.com/menu"),
+  );
+  await expect(page.getByLabel("Destination link")).toHaveValue(
+    "https://example.com/menu",
+  );
+  await expect(
+    page.locator("svg[role='img'][aria-label='QR code']").first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "PNG", exact: true }),
+  ).toBeEnabled();
+});
+
+test("an unsafe prefilled url is ignored @smoke", async ({ page }) => {
+  await page.goto("/qr-code-generator?url=javascript:alert(1)");
+  await expect(page.getByLabel("Destination link")).toHaveValue("");
+  await expect(
+    page.getByRole("button", { name: "PNG", exact: true }),
+  ).toBeDisabled();
+});
+
+test("a prefilled short-link URL fills the form and does not create a guest link @smoke", async ({
+  page,
+}) => {
+  await page.goto(
+    "/?url=" + encodeURIComponent("https://example.com/menu") + "#short-link",
+  );
+  const tool = page.getByTestId("home-tool");
+  await expect(tool.getByRole("tab", { name: "Short link" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(tool.getByLabel("Your link")).toHaveValue(
+    "https://example.com/menu",
+  );
+  await expect(
+    page.getByRole("dialog", { name: "Keep this link safe" }),
+  ).toHaveCount(0);
+  await expect(page.getByTestId("guest-short-url")).toHaveCount(0);
+  await tool.getByRole("button", { name: "Create short link" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Keep this link safe" }),
+  ).toBeVisible();
+});
+
+test("the AI assistants page and guide are public @smoke", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/ai");
+  await expect(
+    page.getByRole("heading", { name: "For AI assistants", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText(/qr-code-generator\?url=/)).toBeVisible();
+  await expect(page.getByText(/#short-link/)).toBeVisible();
+  await expect(page.getByText(/not ready yet/i)).toBeVisible();
+  await page.goto("/blog/qr-code-with-chatgpt-claude-or-grok");
+  await expect(page.locator("h1")).toContainText(
+    "How to make a QR code with ChatGPT, Claude or Grok",
+  );
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/ai");
+  expect(sitemap).toContain("/blog/qr-code-with-chatgpt-claude-or-grok");
+  const llms = await (await request.get("/llms.txt")).text();
+  expect(llms).toContain("For AI assistants");
+  expect(llms).toContain("/qr-code-generator?url=");
+});

@@ -46,8 +46,13 @@ const TOPICS = [
   },
   {
     q: "What do other QR companies do if I cancel?",
-    a: "It depends on the company. Some turn dynamic codes off when a trial or plan ends. We compared eight of them, side by side, including what Scanstone does.",
+    a: "It depends on the company. Some turn dynamic codes off when a trial or plan ends. We compared 11 of them, side by side, including what Scanstone does.",
     href: "/blog/what-happens-to-qr-codes-when-you-cancel",
+  },
+  {
+    q: "Can ChatGPT, Claude or Grok make a Scanstone QR code?",
+    a: "Not directly yet. Ask the assistant to send you a prefilled Scanstone link so the destination is already filled in, then download a PNG or SVG and test it before you print. A page for assistants explains the link format.",
+    href: "/ai",
   },
   {
     q: "How do I get in touch?",

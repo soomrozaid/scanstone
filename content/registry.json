@@ -102,5 +102,13 @@
     "description": "Scanning only reads the code. What to check before you tap, how to spot a sticker swap, and how businesses can make QR codes people trust.",
     "date": "2026-11-27",
     "category": "Guide"
+  },
+  {
+    "slug": "qr-code-with-chatgpt-claude-or-grok",
+    "collection": "blog",
+    "title": "How to make a QR code with ChatGPT, Claude or Grok that keeps working",
+    "description": "How to have ChatGPT, Claude or Grok send you to Scanstone with the destination filled in, so you can download a QR code that keeps working.",
+    "date": "2026-11-28",
+    "category": "Guide"
   }
 ]

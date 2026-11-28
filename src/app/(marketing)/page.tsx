@@ -35,6 +35,7 @@ import { MiniCustomizer } from "@/components/home/MiniCustomizer";
 import { StickyCta } from "@/components/site/StickyCta";
 import { Spotlight } from "@/components/site/Spotlight";
 import { ChapterRail } from "@/components/cinema/ChapterRail";
+import { prefillDestinationUrl } from "@/lib/prefill-url";
 
 export const metadata: Metadata = {
   title: { absolute: "Free QR Code Generator and URL Shortener | Scanstone" },
@@ -175,14 +176,18 @@ const SEGMENTS = [
   },
 ];
 
-async function HomeToolWithAuth() {
+async function HomeToolWithAuth({
+  initialUrl,
+}: {
+  initialUrl: string | null;
+}) {
   let signedIn = false;
   try {
     signedIn = Boolean(await getUser());
   } catch {
     signedIn = false;
   }
-  return <HomeTool signedIn={signedIn} />;
+  return <HomeTool signedIn={signedIn} initialUrl={initialUrl} />;
 }
 
 async function MissingCodeBanner({
@@ -199,11 +204,13 @@ async function MissingCodeBanner({
   );
 }
 
-export default function LandingPage({
+export default async function LandingPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const params = await searchParams;
+  const initialUrl = prefillDestinationUrl(params.url);
   return (
     <main id="main" tabIndex={-1}>
       <HomeJsonLd />
@@ -242,8 +249,8 @@ export default function LandingPage({
               Paste a URL. A QR code appears as you type, ready to download. Or
               save a short link you can edit later.
             </p>
-            <Suspense fallback={<HomeTool signedIn={false} />}>
-              <HomeToolWithAuth />
+            <Suspense fallback={<HomeTool signedIn={false} initialUrl={initialUrl} />}>
+              <HomeToolWithAuth initialUrl={initialUrl} />
             </Suspense>
           </div>
         </Container>
