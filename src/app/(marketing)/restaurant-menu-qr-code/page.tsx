@@ -19,7 +19,7 @@ import { TableCardMaker } from "@/components/free-tool/TableCardMaker";
 
 const title = "Restaurant Menu QR Code: Free, No Trial, Edit After Printing";
 const description =
-  "Make a free QR code for your restaurant menu and print table cards with it, numbered per table. Change the menu link later without reprinting, with 3 free dynamic codes.";
+  "Make a free QR code for your restaurant menu and print table cards with it, numbered per table. Change the menu link later without reprinting, with 10 free dynamic codes.";
 const path = "/restaurant-menu-qr-code";
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ const questions = [
   },
   {
     q: "Is a static or dynamic QR code better for a menu?",
-    a: "Use a static code if you control a permanent menu URL and do not need scan analytics. Use a dynamic code if the URL might change or you want scan counts. Static codes are free without an account; the free account includes 3 dynamic codes or short links in total.",
+    a: "Use a static code if you control a permanent menu URL and do not need scan analytics. Use a dynamic code if the URL might change or you want scan counts. Static codes are free without an account; the free account includes 10 dynamic codes or short links in total.",
   },
   {
     q: "What happens if I cancel my Scanstone subscription?",
@@ -187,7 +187,7 @@ export default function RestaurantMenuPage() {
               </span>
             </div>
             <p className="mt-5 text-sm text-paper/80">
-              3 editable codes or short links free. No credit card. Codes
+              10 editable codes or short links free. No credit card. Codes
               don&apos;t expire.{" "}
               <Link href="/help" className="link-underline text-verdigris-bright">
                 Do codes expire?

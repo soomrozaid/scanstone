@@ -39,7 +39,7 @@ import { ChapterRail } from "@/components/cinema/ChapterRail";
 export const metadata: Metadata = {
   title: { absolute: "Free QR Code Generator and URL Shortener | Scanstone" },
   description:
-    "Make a QR code or a short link in one step. Static QR codes download instantly with no account. Editable codes and scst.one short links never expire. 3 free with an account.",
+    "Make a QR code or a short link in one step. Static QR codes download instantly with no account. Editable codes and scst.one short links never expire. 10 free with an account.",
   alternates: { canonical: `${envClient.APP_URL.replace(/\/$/, "")}/` },
   openGraph: {
     title: "Free QR Code Generator and URL Shortener | Scanstone",
@@ -63,7 +63,7 @@ const FAQS = [
   },
   {
     q: "Do I need an account to create short links?",
-    a: "No. You can create a short link from the homepage without an account. Without an account it's hard for us to keep our promise that the link never expires, so we ask you to make a free account to keep it safe and to edit it later. The free plan includes 3 short links or dynamic QR codes in total. Anyone can open your short links without an account.",
+    a: "No. You can create a short link from the homepage without an account. Without an account it's hard for us to keep our promise that the link never expires, so we ask you to make a free account to keep it safe and to edit it later. The free plan includes 10 short links or dynamic QR codes in total. Anyone can open your short links without an account.",
   },
   {
     q: "What happens to my codes if I stop paying?",
@@ -432,7 +432,7 @@ export default function LandingPage({
                       Create a short link
                     </Link>
                     <p className="mt-3 text-xs text-ink-faint">
-                      Sign in or create a free account. Your first 3 short
+                      Sign in or create a free account. Your first 10 short
                       links or dynamic QR codes are free, with one shared
                       limit.
                     </p>
@@ -640,7 +640,7 @@ export default function LandingPage({
         title="The next thing you print deserves a code that lasts."
         body={
           <>
-            Three short links or dynamic QR codes free. Unlimited static codes
+            10 short links or dynamic QR codes free. Unlimited static codes
             free. {envClient.APP_URL.replace(/^https?:\/\//, "")} will keep
             them alive.
           </>

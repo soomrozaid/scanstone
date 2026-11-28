@@ -36,7 +36,7 @@ const PRINCIPLES = [
   {
     word: "Plain.",
     t: "Prices you can read in one breath",
-    d: "Free for 3 editable codes and unlimited static ones. Pro is $9 USD a month or $79 USD a year. No sales calls, no setup fees.",
+    d: "Free for 10 editable codes and unlimited static ones. Pro is $9 USD a month or $79 USD a year. No sales calls, no setup fees.",
     link: { href: "/pricing", label: "See pricing" },
   },
 ];
@@ -105,7 +105,7 @@ export default function AboutPage() {
       <div className="pt-24 sm:pt-32">
         <CtaBand
           title="Make a code that outlasts the print run."
-          body="Three editable codes free, no card. Static codes free forever."
+          body="10 editable codes free, no card. Static codes free forever."
         />
       </div>
     </main>

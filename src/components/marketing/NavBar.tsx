@@ -225,7 +225,7 @@ export function NavBar({ signedIn }: { signedIn: boolean }) {
                 href="/signup"
                 className="rounded-full bg-verdigris-bright py-3.5 text-center font-medium text-night"
               >
-                Start free, 3 codes
+                Start free, 10 codes
               </Link>
               <Link
                 href="/login"

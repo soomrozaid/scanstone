@@ -7,7 +7,7 @@ import { PRICING } from "@/lib/plans";
 
 const FREE = [
   "Unlimited static QR codes: link, WiFi, contact, text",
-  "3 short links or dynamic QR codes in total",
+  "10 short links or dynamic QR codes in total",
   "Editable destinations on scst.one",
   "Scan and click counts with 30 days of history",
   "Print-ready PNG and vector SVG downloads",

@@ -36,7 +36,7 @@ Free tool (acquisition surface): https://scanstone.vercel.app/qr-code-generator
 > and store no IPs. The hero is the actual production QR code extruded in
 > WebGL — you can scan the landing page from across the room.
 >
-> Free: unlimited static + 3 dynamic codes. Pro ($9/mo): 500 codes, full
+> Free: unlimited static + 10 dynamic codes. Pro ($9/mo): 500 codes, full
 > history, SVG/CSV. I'd love scrutiny of the covenant wording in the ToS.
 
 ### r/SideProject / Indie Hackers
@@ -49,7 +49,7 @@ Free tool (acquisition surface): https://scanstone.vercel.app/qr-code-generator
 > Scanstone (https://scanstone.vercel.app) does it differently:
 > - Static QR codes: actually free, unlimited, no signup, never expire
 > - Dynamic codes (change the destination after printing, see scan stats):
->   3 free, and **the redirect never turns off** — not on cancel, not on
+>   10 free, and **the redirect never turns off** — not on cancel, not on
 >   limits. It's in the terms as a covenant, not a marketing line.
 > - $9/mo only if you need scale: 500 codes, full history, vector export, CSV
 >

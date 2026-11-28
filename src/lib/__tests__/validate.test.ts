@@ -81,6 +81,10 @@ describe("plans", () => {
     expect(limitsFor(null)).toEqual(PLANS.free);
     expect(limitsFor("enterprise")).toEqual(PLANS.free);
   });
+  it("gives free 10 codes and Pro 500", () => {
+    expect(PLANS.free.maxCodes).toBe(10);
+    expect(PLANS.pro.maxCodes).toBe(500);
+  });
   it("free never gates redirects (covenant guard)", () => {
     // The PlanLimits type must not contain any redirect-related gate.
     const keys = Object.keys(PLANS.free);

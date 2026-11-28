@@ -1,4 +1,4 @@
-Partly. QR Code Generator (qr-code-generator.com, now called QRCG by Bitly) lets you make static QR codes for free, with no account, and those never stop working. Dynamic codes, the kind you can edit after printing, come with a 14-day free trial. When the trial ends, the dynamic codes you made are switched off and scans land on a QRCG service page until you pay. The cheapest plan that keeps them running is Starter, at $19.99 USD a month or $119.88 USD a year for 2 dynamic codes. Scanstone's free plan has 3 editable codes or short links with no trial and no end date, and Pro is $9 USD a month or $79 USD a year.
+Partly. QR Code Generator (qr-code-generator.com, now called QRCG by Bitly) lets you make static QR codes for free, with no account, and those never stop working. Dynamic codes, the kind you can edit after printing, come with a 14-day free trial. When the trial ends, the dynamic codes you made are switched off and scans land on a QRCG service page until you pay. The cheapest plan that keeps them running is Starter, at $19.99 USD a month or $119.88 USD a year for 2 dynamic codes. Scanstone's free plan has 10 editable codes or short links with no trial and no end date, and Pro is $9 USD a month or $79 USD a year.
 
 ## What is free on qr-code-generator.com
 
@@ -14,7 +14,7 @@ If scan tracking was on when you made the code, it's dynamic. You can also check
 | | QR Code Generator (QRCG by Bitly) | Scanstone |
 | --- | --- | --- |
 | Free static codes | Yes, no account, never expire | Yes, no account, never expire, PNG and SVG |
-| Free editable (dynamic) codes | 14-day trial, then switched off until you pay | 3 dynamic codes or scst.one short links, no time limit |
+| Free editable (dynamic) codes | 14-day trial, then switched off until you pay | 10 dynamic codes or scst.one short links, no time limit |
 | Cheapest paid plan | Starter: 2 dynamic codes, 10,000 scans, $19.99 a month or $9.99 a month billed yearly ($119.88) | Pro: 500 codes or links, $9 a month or $79 a year |
 | Monthly billing | Starter only; Advanced ($18.99 a month, $227.88 a year) and Professional ($49.99 a month, $599.88 a year) are billed yearly | Pro, monthly or yearly |
 | How to cancel | Billing page in your account, at least a day before renewal; no confirmation email | Cancel yourself from your account |
@@ -47,7 +47,7 @@ If you need those code types, logos or many people in one account, QRCG or a sim
 
 Scanstone does one job: QR codes and short links you can edit, that keep working.
 
-- **No trial.** The free plan has 3 dynamic codes or scst.one short links with editing and 30 days of scan counts. No card, nothing switches off at day 14.
+- **No trial.** The free plan has 10 dynamic codes or scst.one short links with editing and 30 days of scan counts. No card, nothing switches off at day 14.
 - **Pro is monthly or yearly.** $9 USD a month or $79 USD a year for 500 codes or links, full scan history and CSV export.
 - **If you stop paying, codes keep working.** Existing redirects keep running if you cancel, downgrade or go over a limit. Deleting a code does stop it, and like any dynamic code it depends on our service and your destination staying online.
 - **Free static codes.** If the link will never change, our [free QR code generator](/qr-code-generator) puts it straight into the pattern, with no account and nothing in between.
@@ -80,6 +80,6 @@ Yes, after a delay. Dynamic codes keep redirecting through the paid period plus 
 
 ### Is there a free alternative to QR Code Generator with editable codes?
 
-Several services offer editable codes without a trial. Scanstone's free plan has 3 editable QR codes or short links with no time limit, and our free static generator needs no account at all. Whichever you pick, check what happens when you stop paying before you print.
+Several services offer editable codes without a trial. Scanstone's free plan has 10 editable QR codes or short links with no time limit, and our free static generator needs no account at all. Whichever you pick, check what happens when you stop paying before you print.
 
 _Sources: QR Code Generator's pricing page and help centre articles linked above, checked November 17, 2026. Scanstone plan details checked against our pricing page, terms and code on the same date._

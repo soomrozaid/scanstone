@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { limitsFor } from "@/lib/plans";
+import { limitsFor, PLANS } from "@/lib/plans";
 import { getShortUrl } from "@/lib/short-url";
 import { Card, ButtonLink, Badge } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
@@ -161,7 +161,7 @@ export default async function DashboardPage() {
         </ul>
       )}
 
-      {used >= limits.maxCodes && limits.maxCodes <= 3 ? (
+      {used >= limits.maxCodes && limits.maxCodes === PLANS.free.maxCodes ? (
         <Card className="mt-6 flex flex-wrap items-center justify-between gap-3 border-copper/40 bg-copper/5 p-5">
           <p className="text-sm text-ink-soft">
             You&apos;ve used all {limits.maxCodes} free codes and short URLs.

@@ -49,7 +49,7 @@ If you're reprinting, decide first whether the address will ever change.
 2. **You want to change it later or count scans.** Use a dynamic code, but check two things before you print: what the scan does on the free plan, and what happens to existing codes when you stop paying. Our comparison of [11 QR companies' cancellation policies](/blog/what-happens-to-qr-codes-when-you-cancel) covers the second.
 3. **Test before the full run.** Print one copy, scan it on mobile data in a private browser window, and check that it opens your page with no stop on the way.
 
-Where Scanstone fits: a scan of a Scanstone dynamic code or scst.one short link is a plain redirect straight to your address. There's no preview page and no ad, on the free plan, on Pro, and on links made without an account. The free plan has 3 editable codes or short links, and Pro is $9 USD a month or $79 a year. If you cancel, existing redirects keep working; that's in section 2 of our [terms](/terms). If you want the full Bitly comparison, including where Bitly is the better pick, read [Scanstone vs Bitly for QR codes](/blog/bitly-qr-code-alternative).
+Where Scanstone fits: a scan of a Scanstone dynamic code or scst.one short link is a plain redirect straight to your address. There's no preview page and no ad, on the free plan, on Pro, and on links made without an account. The free plan has 10 editable codes or short links, and Pro is $9 USD a month or $79 a year. If you cancel, existing redirects keep working; that's in section 2 of our [terms](/terms). If you want the full Bitly comparison, including where Bitly is the better pick, read [Scanstone vs Bitly for QR codes](/blog/bitly-qr-code-alternative).
 
 ## When a Bitly link gets blocked
 

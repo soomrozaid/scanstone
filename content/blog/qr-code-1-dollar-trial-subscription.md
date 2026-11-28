@@ -49,7 +49,7 @@ Our guide on [what to do when a QR code stops working](/blog/qr-code-stopped-wor
 - **Scan before you print.** Look at the address that comes up. If it's your own website, the code is static. If it's a short link on the QR company's domain, it's dynamic and depends on them.
 - **If you do want a dynamic code, check what happens when you stop paying.** We compared [11 companies' cancellation policies](/blog/what-happens-to-qr-codes-when-you-cancel) using their own help pages.
 
-At Scanstone there's no trial and no card needed to start. The free plan has 3 dynamic codes or scst.one short links, and [Pro](/pricing) is $9 USD a month or $79 USD a year. If you cancel or stop paying, existing redirects keep working; that's in section 2 of our [terms](/terms).
+At Scanstone there's no trial and no card needed to start. The free plan has 10 dynamic codes or scst.one short links, and [Pro](/pricing) is $9 USD a month or $79 USD a year. If you cancel or stop paying, existing redirects keep working; that's in section 2 of our [terms](/terms).
 
 ## Common questions
 

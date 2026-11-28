@@ -17,7 +17,7 @@ export interface PlanLimits {
  * used to decide whether /r/[slug] resolves.
  */
 export const PLANS: Record<PlanId, PlanLimits> = {
-  free: { maxCodes: 3, historyDays: 30, svgDownload: true, csvExport: false },
+  free: { maxCodes: 10, historyDays: 30, svgDownload: true, csvExport: false },
   pro: {
     maxCodes: 500,
     historyDays: Infinity,

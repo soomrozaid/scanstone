@@ -16,7 +16,7 @@ import { VelocityBand } from "@/components/cinema/VelocityBand";
 export const metadata: Metadata = {
   title: "Pricing: free forever plan, Pro at $9 USD a month",
   description:
-    "Scanstone pricing: unlimited static QR codes, 3 free short links or dynamic QR codes, and Pro at $9 USD/month for 500 total with full analytics. Redirects never expire.",
+    "Scanstone pricing: unlimited static QR codes, 10 free short links or dynamic QR codes, and Pro at $9 USD/month for 500 total with full analytics. Redirects never expire.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -40,7 +40,7 @@ const ROWS: Array<{ label: string; free: string; pro: string }> = [
   },
   {
     label: "Short links + dynamic QR codes (shared limit)",
-    free: "3 total",
+    free: "10 total",
     pro: "500 total",
   },
   { label: "Editable destinations", free: "✓", pro: "✓" },
@@ -63,7 +63,7 @@ const ROWS: Array<{ label: string; free: string; pro: string }> = [
 const NOTES = [
   {
     q: "Are short links included?",
-    a: "Yes. Create compact scst.one links with editable destinations and click analytics. Short links and dynamic QR codes share your plan's limit: 3 total on Free, 500 on Pro. You can make a short link without an account. A free account is how we can keep our promise that it never expires, and it lets you edit the destination later. Anyone can open your short links without an account.",
+    a: "Yes. Create compact scst.one links with editable destinations and click analytics. Short links and dynamic QR codes share your plan's limit: 10 total on Free, 500 on Pro. You can make a short link without an account. A free account is how we can keep our promise that it never expires, and it lets you edit the destination later. Anyone can open your short links without an account.",
   },
   {
     q: "Why is the free plan actually free?",
@@ -125,7 +125,7 @@ export default function PricingPage() {
           <ul className="mt-5 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-3">
             {[
               ["You cancel Pro", "Every code keeps redirecting"],
-              ["You hit 3 codes on Free", "Scans keep working, you just can't add a 4th"],
+              ["You hit 10 codes on Free", "Scans keep working, you just can't add an 11th"],
               ["You forget we exist", "Codes don't expire from inactivity"],
             ].map(([a, b]) => (
               <li key={a} className="flex items-start gap-3 bg-paper p-5 text-sm">
@@ -190,7 +190,7 @@ export default function PricingPage() {
       </section>
 
       <CtaBand
-        title="Start with three codes. Keep them forever."
+        title="Start with 10 codes. Keep them forever."
         body="No card, no trial clock. Upgrade when you need more."
         primary={{ href: "/signup", label: "Start free" }}
         secondary={{ href: "/demo", label: "See the live demo" }}

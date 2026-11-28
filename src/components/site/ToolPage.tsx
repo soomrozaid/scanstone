@@ -114,14 +114,14 @@ export function ToolPage({
             <p className="mt-5 max-w-xl text-lead text-ink-soft">
               A static code is carved in for good. A dynamic code prints a short
               scst.one link, so you can change where it goes after printing and
-              see how often it gets scanned. Three are free, and they keep
+              see how often it gets scanned. 10 are free, and they keep
               working even if you never pay us.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 text-sm">
             {[
               ["Static", "Free, unlimited", "Content inside the pattern", "Can't edit after printing", "No scan counts"],
-              ["Dynamic", "3 free, 500 on Pro", "Short link inside the pattern", "Edit any time", "Scan counts by day"],
+              ["Dynamic", "10 free, 500 on Pro", "Short link inside the pattern", "Edit any time", "Scan counts by day"],
             ].map(([h, ...rows], k) => (
               <div
                 key={h}
@@ -157,7 +157,7 @@ export function ToolPage({
 
       <CtaBand
         title="Need to change it after printing?"
-        body="Make a dynamic code instead. Three are free, no card needed, and the redirects never expire."
+        body="Make a dynamic code instead. 10 are free, no card needed, and the redirects never expire."
         primary={{ href: "/signup", label: "Make a dynamic code" }}
         secondary={{ href: "/demo", label: "See the live demo" }}
         className="pb-10 sm:pb-16"

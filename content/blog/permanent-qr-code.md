@@ -6,7 +6,7 @@ A permanent QR code is one that keeps opening the right thing for as long as the
 - The most permanent setup is a free static code that points at a page on a website you own.
 - To change the destination later without depending on a QR company, point a static code at an address on your own domain and redirect it yourself.
 - WiFi, contact and plain-text codes keep their details in the pattern, so nothing can switch them off. They go stale if the password or phone number changes.
-- Scanstone's free plan has 3 dynamic codes or scst.one short links with no time limit. Existing redirects keep working if you cancel or downgrade, and our terms promise at least 90 days' email notice if Scanstone ever shuts down.
+- Scanstone's free plan has 10 dynamic codes or scst.one short links with no time limit. Existing redirects keep working if you cancel or downgrade, and our terms promise at least 90 days' email notice if Scanstone ever shuts down.
 
 ## What decides whether a QR code lasts
 
@@ -54,7 +54,7 @@ We compared what [11 QR companies say happens when you cancel](/blog/what-happen
 Scanstone does both kinds:
 
 - **Static codes:** unlimited, free, no account, PNG up to 2048px and SVG. Nothing of ours sits between the code and your page.
-- **Dynamic codes and scst.one short links:** the free plan has 3 in total with no time limit and no card. Pro is $9 USD a month or $79 USD a year for 500.
+- **Dynamic codes and scst.one short links:** the free plan has 10 in total with no time limit and no card. Pro is $9 USD a month or $79 USD a year for 500.
 - **If you stop paying:** existing redirects keep working if you cancel, downgrade or go over a plan limit. Scans are unlimited on every plan. This is in section 2 of our [terms](/terms).
 
 To be straight about the limits: deleting a code stops it, and a dynamic code depends on our service and your destination staying online. Our terms commit to at least 90 days' email notice and a chance to export your data if Scanstone ever shuts down. If you want zero dependence on any company, use option 1 or 2 above.

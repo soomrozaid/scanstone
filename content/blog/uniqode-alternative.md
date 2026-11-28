@@ -1,10 +1,10 @@
-Uniqode (formerly Beaconstac) has no free plan for editable QR codes. You get a 14-day trial, and when it ends your dynamic codes stop working until you pay. The cheapest plan, Essential, is $9 USD a month billed yearly ($108 a year) for 15 dynamic codes and 50,000 scans a year across your account; Uniqode says codes stop working when you hit the scan limit, and they stop on your renewal date if you cancel. Scanstone's free plan has 3 editable codes or short links with no trial, Pro is $9 USD a month or $79 USD a year for 500, scans are unlimited, and codes keep working if you stop paying. If you need a team, SSO, GS1 codes, forms or compliance paperwork, Uniqode does far more than we do.
+Uniqode (formerly Beaconstac) has no free plan for editable QR codes. You get a 14-day trial, and when it ends your dynamic codes stop working until you pay. The cheapest plan, Essential, is $9 USD a month billed yearly ($108 a year) for 15 dynamic codes and 50,000 scans a year across your account; Uniqode says codes stop working when you hit the scan limit, and they stop on your renewal date if you cancel. Scanstone's free plan has 10 editable codes or short links with no trial, Pro is $9 USD a month or $79 USD a year for 500, scans are unlimited, and codes keep working if you stop paying. If you need a team, SSO, GS1 codes, forms or compliance paperwork, Uniqode does far more than we do.
 
 ## Key facts
 
 - Uniqode (formerly Beaconstac) has no free plan for editable codes: a 14-day trial, then dynamic codes go inactive unless you pay.
 - Its cheapest plan, Essential, is $9 USD a month billed yearly ($108) for 15 dynamic codes and 50,000 scans a year. Uniqode says codes stop working at the scan limit, and on the renewal date if you cancel.
-- Scanstone's free plan has 3 editable codes or scst.one short links with no trial. Pro is $9 USD a month or $79 USD a year for 500, with unlimited scans on every plan.
+- Scanstone's free plan has 10 editable codes or scst.one short links with no trial. Pro is $9 USD a month or $79 USD a year for 500, with unlimited scans on every plan.
 - Existing Scanstone redirects keep working if you stop paying. That's in section 2 of our terms.
 - Uniqode does far more for larger teams: multiple users, SSO, GS1 codes, forms and compliance paperwork (SOC 2, HIPAA).
 
@@ -12,7 +12,7 @@ Uniqode (formerly Beaconstac) has no free plan for editable QR codes. You get a 
 
 |                                   | Uniqode                                                                                                | Scanstone                                                                      |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Free editable (dynamic) codes     | 14-day trial, then switched off until you pay                                                          | 3 dynamic codes or scst.one short links, no time limit                         |
+| Free editable (dynamic) codes     | 14-day trial, then switched off until you pay                                                          | 10 dynamic codes or scst.one short links, no time limit                         |
 | Free static codes                 | Yes, from its free generator                                                                           | Yes, no account, PNG and SVG                                                   |
 | Cheapest paid plan                | Essential: 15 dynamic codes, 1 user, $9 a month billed yearly ($108)                                   | Pro: 500 codes or links, $9 a month or $79 a year                              |
 | Billing shown on the pricing page | Yearly only                                                                                            | Monthly or yearly                                                              |
@@ -65,7 +65,7 @@ If you need any of that, Uniqode or a similar platform will suit you better than
 
 Scanstone does one job: QR codes and short links you can edit, that keep working.
 
-- **No trial.** The free plan has 3 dynamic codes or scst.one short links with editing and 30 days of scan counts. No card, and nothing switches off at day 14.
+- **No trial.** The free plan has 10 dynamic codes or scst.one short links with editing and 30 days of scan counts. No card, and nothing switches off at day 14.
 - **No scan caps.** Scans and redirects are unlimited on every plan.
 - **Monthly or yearly.** Pro is $9 USD a month or $79 USD a year for 500 codes or links, full scan history and CSV export. Cancel yourself from your account.
 - **If you stop paying, codes keep working.** Existing redirects keep running if you cancel, downgrade or go over a limit. Deleting a code does stop it, and like any dynamic code it depends on our service and your destination staying online. If Scanstone ever shuts down, our terms commit to at least 90 days' email notice and a chance to export your data.
@@ -99,6 +99,6 @@ Uniqode says codes stop working when you reach your plan's yearly scan limit: 50
 
 ### Is there a cheaper alternative to Uniqode for editable QR codes?
 
-Several QR tools have free plans or cheaper monthly plans. Scanstone's free plan has 3 editable QR codes or short links with no time limit and no scan cap, and Pro is $9 USD a month or $79 USD a year for 500. Whichever you pick, check what happens when you stop paying before you print.
+Several QR tools have free plans or cheaper monthly plans. Scanstone's free plan has 10 editable QR codes or short links with no time limit and no scan cap, and Pro is $9 USD a month or $79 USD a year for 500. Whichever you pick, check what happens when you stop paying before you print.
 
 _Sources: Uniqode's pricing page, help centre articles and terms of service linked above, checked November 18, 2026. Scanstone plan details checked against our pricing page, terms and code on the same date._

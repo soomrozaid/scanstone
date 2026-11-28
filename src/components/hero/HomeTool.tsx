@@ -563,7 +563,7 @@ export function HomeTool({ signedIn }: { signedIn: boolean }) {
                   Create a free account and save it as an editable code
                 </Link>
               )}
-              . You get 3 free, and no credit card.
+              . You get 10 free, and no credit card.
             </p>
             </>
             ) : null}
