@@ -110,5 +110,13 @@
     "description": "How to connect Scanstone to ChatGPT, Claude, Grok, Gemini or Cursor, or get a prefilled link, so your QR code keeps working and counts scans.",
     "date": "2026-11-28",
     "category": "Guide"
+  },
+  {
+    "slug": "best-qr-code-generator-for-restaurants",
+    "collection": "blog",
+    "title": "Best QR code generator for restaurants (2026): 10 compared",
+    "description": "Free dynamic codes, scan caps, prices and what happens when a trial ends or you stop paying, for 10 QR generators restaurants use. Sourced and dated.",
+    "date": "2026-11-29",
+    "category": "Comparison"
   }
 ]

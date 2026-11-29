@@ -286,6 +286,13 @@ export default function RestaurantMenuPage() {
               .
             </p>
             <p className="mt-3 text-sm text-ink-soft">
+              Still choosing a QR company? See{" "}
+              <Link href="/blog/best-qr-code-generator-for-restaurants" className="text-verdigris-deep underline underline-offset-2">
+                10 restaurant QR generators compared on what happens when you stop paying
+              </Link>
+              .
+            </p>
+            <p className="mt-3 text-sm text-ink-soft">
               Need a guest network code too? Use the{" "}
               <Link href="/wifi-qr-code-generator" className="text-verdigris-deep underline underline-offset-2">
                 free WiFi QR generator
