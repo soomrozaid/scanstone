@@ -26,6 +26,7 @@ export function GET() {
 - [WiFi QR code generator](${base}/wifi-qr-code-generator): a scannable code that joins a WiFi network, plus a free printable 4 x 6 inch "Scan to join" sign with the network name and (optionally) the password written out. Made in the browser; the password is never sent to Scanstone.
 - [vCard QR code generator](${base}/vcard-qr-code-generator): a contact card in one scan.
 - [Restaurant menu QR codes](${base}/restaurant-menu-qr-code): use your existing menu webpage or public PDF URL; update the destination after printing, plus a free table card maker (printable 4 x 6 inch cards, optional table numbers, link printed under the code). Scanstone does not host menus.
+- [URL shortener](${base}/url-shortener): scst.one short links with no expiry date on any plan, no ad or preview page in front of the link, editable destination and click counts with a free account (10 free in total, shared with dynamic QR codes). Up to 5 a day without an account, after accepting a notice. Includes a dated comparison with Bitly and TinyURL free plans.
 - [Pricing](${base}/pricing): free forever (unlimited static + 10 dynamic); Pro is $9 USD/month or $79 USD/year for 500 codes and full analytics. Redirects never expire on any plan.
 - [Live demo](${base}/demo): a real dynamic code with privacy-first, cookieless analytics.
 - [For AI assistants](${base}/ai): the Scanstone MCP connector (${base}/api/mcp) with setup steps for Claude, ChatGPT, Grok, Gemini and Cursor, plus prefilled generator links.

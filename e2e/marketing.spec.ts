@@ -431,3 +431,16 @@ test("the AI assistants page and guide are public @smoke", async ({
   expect(llms).toContain("For AI assistants");
   expect(llms).toContain("/qr-code-generator?url=");
 });
+
+test("URL shortener page opens on the Short link tab and is in the sitemap", async ({ page, request }) => {
+  await page.goto("/url-shortener");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Shorten a link.");
+  const tool = page.getByTestId("home-tool");
+  await expect(tool.getByRole("tab", { name: "Short link" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page.getByRole("heading", { name: "Do scst.one links expire?" })).toBeVisible();
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/url-shortener");
+  expect(await (await request.get("/llms.txt")).text()).toContain("/url-shortener");
+});
