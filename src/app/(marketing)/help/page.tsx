@@ -26,8 +26,8 @@ const TOPICS = [
   },
   {
     q: "How do I make a short link?",
-    a: "Use the Short link tab on the homepage. A scst.one link can be edited later, so it needs a free account so we can store the redirect. You get 10 free codes or short links, and no credit card.",
-    href: "/#short-link",
+    a: "Use the URL shortener at scanstone.ca/url-shortener, or the Short link tab on the homepage. You can make one without an account after you accept a notice, but a free account is how we keep our promise that it never expires, and it lets you edit where the link points and see clicks. You get 10 free codes or short links in total, and no credit card.",
+    href: "/url-shortener",
   },
   {
     q: "What does Pro cost, and does it renew by itself?",
@@ -101,7 +101,7 @@ export default function HelpPage() {
         title="Ready to make a code?"
         body="The homepage tool is free to try. Static codes need no account."
         primary={{ href: "/#qr", label: "Create a QR code" }}
-        secondary={{ href: "/#short-link", label: "Create a short link" }}
+        secondary={{ href: "/url-shortener", label: "Create a short link" }}
       />
     </main>
   );

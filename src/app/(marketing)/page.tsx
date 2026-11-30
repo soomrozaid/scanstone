@@ -441,7 +441,10 @@ export default async function LandingPage({
                     <p className="mt-3 text-xs text-ink-faint">
                       Sign in or create a free account. Your first 10 short
                       links or dynamic QR codes are free, with one shared
-                      limit.
+                      limit.{" "}
+                      <Link href="/url-shortener" className="underline underline-offset-4">
+                        How scst.one links work
+                      </Link>
                     </p>
                   </div>
                   <div data-depth>

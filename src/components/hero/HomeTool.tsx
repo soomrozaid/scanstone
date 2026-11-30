@@ -72,10 +72,11 @@ function hashForMode(mode: Mode) {
   return mode === "link" ? "#short-link" : "#qr";
 }
 
-function getHashMode(): Mode {
+function getHashMode(fallback: Mode = "qr"): Mode {
   const hash = window.location.hash;
   if (hash === "#short-link" || hash === "#short-links") return "link";
-  return "qr";
+  if (hash === "#qr") return "qr";
+  return fallback;
 }
 
 function subscribeHash(onStoreChange: () => void) {
@@ -86,8 +87,11 @@ function subscribeHash(onStoreChange: () => void) {
 export function HomeTool({
   signedIn,
   initialUrl = null,
+  defaultMode = "qr",
 }: {
   signedIn: boolean;
+  /** Tab shown when the URL has no #qr or #short-link hash. */
+  defaultMode?: Mode;
   /** A validated http(s) destination from ?url=, already canonicalized. */
   initialUrl?: string | null;
 }) {
@@ -126,8 +130,8 @@ export function HomeTool({
 
   const modeFromHash = useSyncExternalStore(
     subscribeHash,
-    getHashMode,
-    () => "qr" as Mode,
+    () => getHashMode(defaultMode),
+    () => defaultMode,
   );
   const [mode, setMode] = useState<Mode | null>(null);
   const currentMode = mode ?? modeFromHash;
@@ -639,9 +643,11 @@ export function HomeTool({
         </>
       ) : null}
 
-      <p className="mt-4 text-sm text-paper/80">
-        No account, no card, and no trial for a static QR code.
-      </p>
+      {defaultMode === "qr" ? (
+        <p className="mt-4 text-sm text-paper/80">
+          No account, no card, and no trial for a static QR code.
+        </p>
+      ) : null}
     </>
   );
 }
