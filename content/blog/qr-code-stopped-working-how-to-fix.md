@@ -45,6 +45,8 @@ Websites get rebuilt, pages get renamed, menus get moved to a new PDF link, and 
 
 If the code is dynamic and you can still sign in to the account that made it, change the destination there and every printed copy works again.
 
+If the browser can't find the site at all, or shows a parking page from a domain registrar, the domain itself may have expired. Renew it at your registrar and the printed codes work again. If someone else has already registered it, stop using the code. Our guide on [what happens when a QR code's domain expires](/blog/qr-code-domain-expired) covers both cases.
+
 If it's a shared file (Google Drive, Dropbox, OneDrive), check that sharing is set to "anyone with the link" and test it in a private window where you aren't signed in.
 
 ## Step 4: if the QR company switched it off

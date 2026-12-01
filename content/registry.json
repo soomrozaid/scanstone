@@ -16,7 +16,7 @@
     "description": "Scan it and look at what opens. Find out if the print, your website, or the QR company's redirect failed, and which fixes need a reprint.",
     "date": "2026-11-13",
     "category": "Rescue",
-    "updated": "2026-11-27"
+    "updated": "2026-12-01"
   },
   {
     "slug": "what-happens-to-qr-codes-when-you-cancel",
@@ -68,7 +68,7 @@
     "description": "A QR code pattern never expires. What stops it is the address inside. Three ways to make a permanent QR code for free, and what to check before you print.",
     "date": "2026-11-21",
     "category": "Explainer",
-    "updated": "2026-11-28"
+    "updated": "2026-12-01"
   },
   {
     "slug": "qr-code-menu-complaints",
@@ -118,5 +118,13 @@
     "description": "Free dynamic codes, scan caps, prices and what happens when a trial ends or you stop paying, for 10 QR generators restaurants use. Sourced and dated.",
     "date": "2026-11-29",
     "category": "Comparison"
+  },
+  {
+    "slug": "qr-code-domain-expired",
+    "collection": "blog",
+    "title": "What happens to a QR code when its domain expires? The Xerox case",
+    "description": "An expired domain breaks every printed copy of a QR code, and a new owner gets every scan. What happened to Xerox's labels and how to keep your codes safe.",
+    "date": "2026-12-01",
+    "category": "Guide"
   }
 ]
