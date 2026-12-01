@@ -63,6 +63,7 @@ To be straight about the limits: deleting a code stops it, and a dynamic code de
 
 - **Scan it with two phones** and check it opens the right page.
 - **Use a page you control.** A link to a file on a shared drive or a social post can break if the file is replaced or the post is deleted.
+- **Keep the domain on auto-renew** for as long as the print is out, and don't let an old campaign or brand domain lapse. If someone else registers it, every scan goes to them, which is [what happened to some Xerox printer labels](/blog/qr-code-domain-expired) in 2026.
 - **Avoid long, messy addresses** in static codes. Longer addresses make denser patterns that are harder to scan when printed small.
 - **Make dynamic codes under a shared work email**, not one person's personal account, so the code doesn't go with them when they leave.
 - **Use SVG for print.** It stays sharp at any size.
