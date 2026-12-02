@@ -6,6 +6,7 @@ import {
   updateCode,
   type CodeActionState,
 } from "@/app/(app)/dashboard/actions";
+import { CustomSlugField } from "@/components/dashboard/CustomSlugField";
 import { Button, Input, Label, FieldError, Card } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
 import { DesignControls } from "@/components/qr/DesignControls";
@@ -23,9 +24,11 @@ export function CodeForm({
   initial,
   initialDestination = "",
   readOnly = false,
+  isPro = false,
 }: {
   mode: "create" | "edit";
   readOnly?: boolean;
+  isPro?: boolean;
   initial?: {
     id: string;
     name: string;
@@ -52,6 +55,11 @@ export function CodeForm({
       <input type="hidden" name="fg" value={design.fg} />
       <input type="hidden" name="bg" value={design.bg} />
       <input type="hidden" name="shape" value={design.shape} />
+      {design.eye ? <input type="hidden" name="eye" value={design.eye} /> : null}
+      {design.frame ? <input type="hidden" name="frame" value={design.frame} /> : null}
+      {design.caption ? (
+        <input type="hidden" name="caption" value={design.caption} />
+      ) : null}
 
       <div className="space-y-6">
         <div>
@@ -87,7 +95,14 @@ export function CodeForm({
           </p>
         </div>
 
-        <DesignControls design={design} onChange={setDesign} />
+        {mode === "create" ? <CustomSlugField /> : null}
+
+        <DesignControls
+          design={design}
+          onChange={setDesign}
+          branding
+          isPro={isPro}
+        />
 
         {readOnly ? (
           <p role="status" className="text-sm text-ink-soft">

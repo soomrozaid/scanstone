@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { CodeForm } from "@/components/dashboard/CodeForm";
 import { validateDestinationUrl } from "@/lib/validate";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "New dynamic code",
@@ -19,6 +21,17 @@ export default async function NewCodePage({
   searchParams: Promise<{ url?: string }>;
 }) {
   const { url } = await searchParams;
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("plan")
+    .eq("id", user.id)
+    .single();
+
   return (
     <div className="mx-auto max-w-4xl">
       <h1 className="engraved text-3xl font-semibold">New dynamic code</h1>
@@ -27,7 +40,11 @@ export default async function NewCodePage({
         forever.
       </p>
       <div className="mt-8">
-        <CodeForm mode="create" initialDestination={prefillUrl(url)} />
+        <CodeForm
+          mode="create"
+          isPro={profile?.plan === "pro"}
+          initialDestination={prefillUrl(url)}
+        />
       </div>
     </div>
   );

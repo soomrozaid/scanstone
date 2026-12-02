@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui";
-import { downloadPng, downloadSvg } from "@/components/qr/download";
+import { downloadPdf, downloadPng, downloadSvg } from "@/components/qr/download";
+import { hasBranding } from "@/lib/qr/branding";
 import type { QRDesign } from "@/lib/validate";
 
 export function DownloadButtons({
@@ -10,13 +12,17 @@ export function DownloadButtons({
   design,
   filename,
   svgAllowed,
+  pdfAllowed,
 }: {
   data: string;
   design: QRDesign;
   filename: string;
   svgAllowed: boolean;
+  /** Pro, or a Free account reprinting a framed code already saved on the plan. */
+  pdfAllowed: boolean;
 }) {
   const [error, setError] = useState<string | null>(null);
+  const canPdf = pdfAllowed || hasBranding(design);
 
   return (
     <div className="flex flex-col gap-2">
@@ -51,6 +57,22 @@ export function DownloadButtons({
             SVG
           </Button>
         ) : null}
+        {canPdf ? (
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setError(null);
+              try {
+                downloadPdf(data, design, filename);
+              } catch {
+                setError("Download failed. Try a different browser.");
+              }
+            }}
+          >
+            PDF
+          </Button>
+        ) : null}
       </div>
       {error ? (
         <p role="alert" className="text-center text-xs text-danger">
@@ -59,7 +81,18 @@ export function DownloadButtons({
       ) : null}
       <p className="text-center text-xs text-ink-faint">
         PNG is 2048px, sharp enough for a poster.
+        {canPdf
+          ? " PDF is a print-ready vector file."
+          : " "}
       </p>
+      {!canPdf ? (
+        <p className="text-center text-xs text-ink-soft">
+          <Link href="/account#upgrade" className="text-verdigris-deep underline underline-offset-2">
+            Upgrade to Pro
+          </Link>{" "}
+          for a print-ready PDF, plus frames and a caption on the code.
+        </p>
+      ) : null}
     </div>
   );
 }

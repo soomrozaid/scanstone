@@ -68,7 +68,7 @@ const FAQS = [
   },
   {
     q: "What happens to my codes if I stop paying?",
-    a: "They keep redirecting. You lose the Pro extras (full analytics history and CSV export), but every printed code keeps working. We think anything else is holding your print materials hostage.",
+    a: "They keep redirecting. You lose the Pro extras (full analytics history, CSV export, and the ability to add or change frames, captions and corner styles), but every printed code keeps working. We think anything else is holding your print materials hostage.",
   },
   {
     q: "Can I change where a printed QR code points?",
@@ -604,7 +604,7 @@ export default async function LandingPage({
               center
               eyebrow="Pricing"
               title="Honest pricing, stated plainly"
-              lead="Start free. Upgrade when you need more codes or the full history."
+              lead="Start free. Upgrade when you need more codes, a framed print-ready PDF, or the full history."
             />
           </Reveal>
           <TiltIn className="mt-12" from={20}>

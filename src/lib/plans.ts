@@ -11,6 +11,8 @@ export interface PlanLimits {
   csvExport: boolean;
   /** Max custom redirect domains the account may add. Resolution is not gated. */
   customDomains: number;
+  /** Frames, captions, independent eye styles, and PDF download. */
+  brandedCodes: boolean;
 }
 
 /**
@@ -21,9 +23,10 @@ export interface PlanLimits {
 export const PLANS: Record<PlanId, PlanLimits> = {
   free: {
     maxCodes: 10,
-    historyDays: 30,
+    historyDays: 365,
     svgDownload: true,
     csvExport: false,
+    brandedCodes: false,
     customDomains: 0,
   },
   pro: {
@@ -31,6 +34,7 @@ export const PLANS: Record<PlanId, PlanLimits> = {
     historyDays: Infinity,
     svgDownload: true,
     csvExport: true,
+    brandedCodes: true,
     customDomains: 1,
   },
 };
@@ -70,4 +74,12 @@ export function pricingSoftwareJsonLd(url: string) {
 
 export function limitsFor(plan: string | null | undefined): PlanLimits {
   return PLANS[plan === "pro" ? "pro" : "free"];
+}
+
+/** Trailing days shown in charts when history is unlimited (Pro). */
+export const FULL_HISTORY_CHART_DAYS = 365;
+
+/** Finite day window for queries and charts. Pro (Infinity) has no query cutoff. */
+export function visibleHistoryDays(historyDays: number): number {
+  return Number.isFinite(historyDays) ? historyDays : FULL_HISTORY_CHART_DAYS;
 }

@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createShortUrl } from "@/app/(app)/dashboard/actions";
+import { CustomSlugField } from "@/components/dashboard/CustomSlugField";
 import { Button, FieldError, Input, Label } from "@/components/ui";
 import {
   clearPendingDestination,
@@ -66,6 +67,7 @@ export function ShortUrlForm({ initialUrl = "" }: { initialUrl?: string }) {
           Only you see this. Leave it blank to use the website name.
         </p>
       </div>
+      <CustomSlugField />
       <FieldError>{state?.error}</FieldError>
       <Button type="submit" variant="accent" disabled={pending}>
         {pending ? "Shortening…" : "Create short URL"}

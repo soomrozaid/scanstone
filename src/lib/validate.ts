@@ -1,5 +1,11 @@
 import { z } from "zod";
 import { isBlockedDestinationHost } from "@/lib/destination-blocklist";
+import {
+  CAPTION_MAX,
+  CAPTION_PATTERN,
+  normalizeBranding,
+} from "@/lib/qr/branding";
+
 
 /** Hosts that must never be redirect destinations (SSRF/local-network). */
 const BLOCKED_HOST_PATTERNS = [
@@ -67,16 +73,41 @@ export const codeNameSchema = z
   .min(1, "Give this code a name.")
   .max(80, "Name is too long (80 max).");
 
-export const designSchema = z.object({
-  fg: z
-    .string()
-    .regex(/^#[0-9a-fA-F]{6}$/)
-    .default("#1c1917"),
-  bg: z
-    .string()
-    .regex(/^#[0-9a-fA-F]{6}$/)
-    .default("#ffffff"),
-  shape: z.enum(["square", "rounded", "dot"]).default("square"),
-});
+export const designSchema = z
+  .object({
+    fg: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .default("#1c1917"),
+    bg: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .default("#ffffff"),
+    shape: z.enum(["square", "rounded", "dot"]).default("square"),
+    eye: z.enum(["square", "rounded", "circle"]).optional(),
+    frame: z.enum(["none", "border", "banner"]).optional(),
+    caption: z
+      .string()
+      .trim()
+      .max(CAPTION_MAX, "Captions can be 32 characters.")
+      .regex(CAPTION_PATTERN, "Use ordinary letters, numbers and punctuation.")
+      .optional(),
+  })
+  .transform((d) => {
+    const branding = normalizeBranding(d);
+    return { fg: d.fg, bg: d.bg, shape: d.shape, ...branding };
+  });
 
 export type QRDesign = z.infer<typeof designSchema>;
+
+/** Read a design from the create/edit form. Empty fields are treated as unset. */
+export function designFromForm(form: FormData): QRDesign {
+  return designSchema.parse({
+    fg: form.get("fg") || undefined,
+    bg: form.get("bg") || undefined,
+    shape: form.get("shape") || undefined,
+    eye: form.get("eye") || undefined,
+    frame: form.get("frame") || undefined,
+    caption: form.get("caption") || undefined,
+  });
+}

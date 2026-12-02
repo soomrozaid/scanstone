@@ -37,7 +37,7 @@ Canonical vars: `APP_URL, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRE
 `qrcode-generator` → boolean matrix → `src/lib/qr/svg.ts` renders themed SVG (module shape presets, palette presets, quiet zone, ECC M/Q). PNG export client-side (canvas rasterize at chosen px). Server renders SVG for dashboard previews and og images.
 
 ## Entitlements
-`src/lib/plans.ts` — single source: FREE {codes:3, historyDays:30, svgDynamic:false, csv:false}, PRO {codes:500, historyDays:∞, svgDynamic:true, csv:true}. Checked in server actions; RLS prevents cross-user access regardless.
+`src/lib/plans.ts` — single source: FREE {codes:10, historyDays:365, svgDownload:true, csv:false}, PRO {codes:500, historyDays:∞, svgDownload:true, csv:true}. Checked in server actions; RLS prevents cross-user access regardless.
 
 ## Security posture
 - Secrets only in env.server (server-only module guard). Webhook sig verification. RLS everywhere. Zod on every input. Destinations http/https only, ≤2048 chars, private-network hosts rejected. Per-user create rate caps + per-IP auth-route rate limit (Postgres counter). No PII in scans. CSRF: mutations via server actions (origin-checked) + auth'd route handlers.

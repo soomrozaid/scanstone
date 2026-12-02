@@ -17,7 +17,7 @@ Uniqode (formerly Beaconstac) has no free plan for editable QR codes. You get a 
 | Cheapest paid plan                | Essential: 15 dynamic codes, 1 user, $9 a month billed yearly ($108)                                   | Pro: 500 codes or links, $9 a month or $79 a year                              |
 | Billing shown on the pricing page | Yearly only                                                                                            | Monthly or yearly                                                              |
 | Scan limits                       | 50,000 a year on Essential, 1,000,000 on Core, 2,000,000 on Plus; codes stop when the limit is reached | None on any plan                                                               |
-| Scan history                      | 30 days on Essential, 90 on Core, 180 on Plus                                                          | 30 days on Free, full history on Pro                                           |
+| Scan history                      | 30 days on Essential, 90 on Core, 180 on Plus                                                          | 1 year on Free, full history on Pro                                            |
 | Codes after you cancel            | Work until the renewal date, then stop                                                                 | Existing redirects keep working, written into section 2 of our [terms](/terms) |
 | Custom domain                     | $500 a year add-on on Plus ($99 a month billed yearly), included in Business+                          | Not available yet                                                              |
 | Teams, SSO, API, forms, GS1       | Yes, depending on plan                                                                                 | No: single user, colours only, web links                                       |
@@ -65,7 +65,7 @@ If you need any of that, Uniqode or a similar platform will suit you better than
 
 Scanstone does one job: QR codes and short links you can edit, that keep working.
 
-- **No trial.** The free plan has 10 dynamic codes or scst.one short links with editing and 30 days of scan counts. No card, and nothing switches off at day 14.
+- **No trial.** The free plan has 10 dynamic codes or scst.one short links with editing and 1 year of scan counts. No card, and nothing switches off at day 14.
 - **No scan caps.** Scans and redirects are unlimited on every plan.
 - **Monthly or yearly.** Pro is $9 USD a month or $79 USD a year for 500 codes or links, full scan history and CSV export. Cancel yourself from your account.
 - **If you stop paying, codes keep working.** Existing redirects keep running if you cancel, downgrade or go over a limit. Deleting a code does stop it, and like any dynamic code it depends on our service and your destination staying online. If Scanstone ever shuts down, our terms commit to at least 90 days' email notice and a chance to export your data.

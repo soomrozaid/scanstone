@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { limitsFor } from "@/lib/plans";
+import { limitsFor, visibleHistoryDays } from "@/lib/plans";
 import { designSchema } from "@/lib/validate";
 import {
   bucketByDay,
@@ -19,7 +19,7 @@ import { DeleteCodeButton } from "@/components/dashboard/DeleteCodeButton";
 import { CopyUrlButton } from "@/components/dashboard/CopyUrlButton";
 import { ScanChart } from "@/components/analytics/ScanChart";
 import { BreakdownList } from "@/components/analytics/BreakdownList";
-import { renderQRSvg } from "@/lib/qr/svg";
+import { renderBrandedSvg } from "@/lib/qr/branded-svg";
 import type { QRDesign } from "@/lib/validate";
 
 export const metadata: Metadata = {
@@ -71,23 +71,25 @@ export default async function CodeDetailPage({
   const limits = limitsFor(profile?.plan);
   const readOnly = (used ?? 0) > limits.maxCodes;
   const isPro = profile?.plan === "pro";
-  const windowDays = Number.isFinite(limits.historyDays)
-    ? limits.historyDays
-    : 90;
+  const hasFullHistory = !Number.isFinite(limits.historyDays);
+  const chartDays = visibleHistoryDays(limits.historyDays);
   // Server component: per-request clock read is intentional.
   // eslint-disable-next-line react-hooks/purity
-  const cutoff = new Date(Date.now() - windowDays * 86400_000).toISOString();
+  const cutoff = hasFullHistory
+    ? null
+    : new Date(Date.now() - limits.historyDays * 86400_000).toISOString();
 
-  const { data: scans } = await supabase
+  let scansQuery = supabase
     .from("scans")
     .select("scanned_at, country, device, os, referer")
-    .eq("code_id", id)
-    .gte("scanned_at", cutoff)
+    .eq("code_id", id);
+  if (cutoff) scansQuery = scansQuery.gte("scanned_at", cutoff);
+  const { data: scans } = await scansQuery
     .order("scanned_at", { ascending: false })
     .limit(SCAN_FETCH_CAP);
 
   const rows: ScanRow[] = scans ?? [];
-  const series = bucketByDay(rows, Math.min(windowDays, 30));
+  const series = bucketByDay(rows, chartDays);
   const design = designSchema.parse(code.design ?? {});
   const shortUrl = getShortUrl(code.slug);
   const customUrl = domain?.hostname
@@ -166,6 +168,7 @@ export default async function CodeDetailPage({
                 design={design}
                 filename={`scanstone-${code.slug}`}
                 svgAllowed={limits.svgDownload}
+                pdfAllowed={limits.brandedCodes}
               />
             </div>
           </Card>
@@ -193,13 +196,13 @@ export default async function CodeDetailPage({
             <div className="mt-4">
               <ScanChart
                 series={series}
-                title={`Last ${Math.min(windowDays, 30)} days`}
+                title={chartDays === 365 ? "Last year" : `Last ${chartDays} days`}
                 eventLabel="scans and clicks"
               />
             </div>
             {!isPro ? (
               <p className="mt-2 text-xs text-ink-faint">
-                Free plan shows the last 30 days. Every scan and click is still
+                Free plan shows the last year. Every scan and click is still
                 being recorded, so{" "}
                 <Link href="/account#upgrade" className="underline">
                   upgrade
@@ -231,6 +234,7 @@ export default async function CodeDetailPage({
             <div className="mt-5">
               <CodeForm
                 readOnly={readOnly}
+                isPro={isPro}
                 mode="edit"
                 initial={{
                   id: code.id,
@@ -249,7 +253,7 @@ export default async function CodeDetailPage({
 }
 
 function CodeQR({ data, design }: { data: string; design: QRDesign }) {
-  const svg = renderQRSvg(data, design);
+  const svg = renderBrandedSvg(data, design);
   return (
     <div
       className="overflow-hidden rounded-md border border-line bg-white"

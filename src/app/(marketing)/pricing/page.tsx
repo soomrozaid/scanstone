@@ -52,12 +52,18 @@ const ROWS: Array<{ label: string; free: string; pro: string }> = [
   },
   {
     label: "Scan & click analytics history",
-    free: "30 days",
+    free: "1 year",
     pro: "Everything, forever",
   },
   { label: "PNG download (2048px)", free: "✓", pro: "✓" },
   { label: "Vector SVG download", free: "✓", pro: "✓" },
   { label: "CSV export", free: "No", pro: "✓" },
+  {
+    label: "Frames, caption, and independent corner styles",
+    free: "Preview in the builder",
+    pro: "✓",
+  },
+  { label: "Print-ready PDF download", free: "No", pro: "✓" },
 ];
 
 const NOTES = [
@@ -79,7 +85,7 @@ const NOTES = [
   },
   {
     q: "What happens to my codes if I stop paying?",
-    a: "They keep redirecting. You lose the Pro extras (full analytics history and CSV export) but every printed code keeps working.",
+    a: "They keep redirecting. You lose the Pro extras (full analytics history, CSV export, and the ability to add or change frames, captions and corner styles) but every printed code keeps working. If you already saved a framed code, you can still download that artwork so you can reprint it.",
   },
   {
     q: "Is it really USD?",

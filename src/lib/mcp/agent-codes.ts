@@ -4,6 +4,7 @@ import { validateDestinationUrl, codeNameSchema, designSchema } from "@/lib/vali
 import { getShortUrl } from "@/lib/short-url";
 import { hashGuestToken } from "@/lib/guest-cookie";
 import { limitsFor } from "@/lib/plans";
+import { brandingAllowed, BRANDING_PRO_ERROR } from "@/lib/qr/branding";
 import type { GuestAdmin } from "@/lib/guest-links";
 import type { WebRiskVerdict } from "@/lib/web-risk";
 import {
@@ -38,7 +39,14 @@ export type CreateResult =
       ok: true;
       owner: "account" | "guest";
       code: CodeSummary;
-      design: { fg: string; bg: string; shape: "square" | "rounded" | "dot" };
+      design: {
+        fg: string;
+        bg: string;
+        shape: "square" | "rounded" | "dot";
+        eye?: "square" | "rounded" | "circle";
+        frame?: "none" | "border" | "banner";
+        caption?: string;
+      };
       claimToken?: string;
     }
   | CreateFailure;
@@ -47,7 +55,14 @@ export type CreateInput = {
   kind: CodeKind;
   destination: string;
   name?: string;
-  design?: { fg?: string; bg?: string; shape?: string };
+  design?: {
+    fg?: string;
+    bg?: string;
+    shape?: string;
+    eye?: string;
+    frame?: string;
+    caption?: string;
+  };
   userId?: string | null;
   claimToken?: string;
   noticeAccepted?: boolean;
@@ -92,7 +107,7 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
     return {
       ok: false,
       reason: "invalid",
-      error: "Colors must be #rrggbb and shape must be square, rounded or dot.",
+      error: "Colors must be #rrggbb. Shape must be square, rounded or dot. Frame, caption and corner style follow the same rules as the dashboard.",
     };
   }
   const design = designParsed.data;
@@ -128,6 +143,9 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
     userId = input.userId!;
     const { data: profile } = await admin.from("profiles").select("plan").eq("id", userId).maybeSingle();
     const limits = limitsFor(profile?.plan);
+    if (!brandingAllowed({ pro: profile?.plan === "pro", next: design })) {
+      return { ok: false, reason: "invalid", error: BRANDING_PRO_ERROR };
+    }
     const { count, error } = await admin
       .from("qr_codes")
       .select("id", { count: "exact", head: true })
@@ -143,6 +161,9 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
       };
     }
   } else {
+    if (!brandingAllowed({ pro: false, next: design })) {
+      return { ok: false, reason: "invalid", error: BRANDING_PRO_ERROR };
+    }
     claimToken = isValidClaimToken(input.claimToken) ? input.claimToken : mintClaimToken();
     tokenHash = hashGuestToken(claimToken);
 
@@ -287,29 +308,39 @@ export function buildScanReports(
   windowDays: number,
   now = new Date(),
 ): ScanReport[] {
+  const minDay = Number.isFinite(windowDays)
+    ? new Date(now.getTime() - windowDays * 86400_000).toISOString().slice(0, 10)
+    : null;
   return codes.map((code) => {
     const mine = scans.filter((s) => s.code_id === code.id);
-    const days = Math.min(windowDays, 30);
-    const byDay: Array<{ date: string; scans: number }> = [];
-    for (let i = days - 1; i >= 0; i--) {
-      const d = new Date(now.getTime() - i * 86400_000).toISOString().slice(0, 10);
-      byDay.push({ date: d, scans: 0 });
-    }
-    const index = new Map(byDay.map((b, i) => [b.date, i]));
+    const dayCounts = new Map<string, number>();
     for (const s of mine) {
-      const i = index.get(s.scanned_at.slice(0, 10));
-      if (i !== undefined) byDay[i]!.scans++;
+      const day = s.scanned_at.slice(0, 10);
+      if (minDay && day < minDay) continue;
+      dayCounts.set(day, (dayCounts.get(day) ?? 0) + 1);
     }
+    const byDay = [...dayCounts.entries()]
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([date, count]) => ({ date, scans: count }));
     const latest = mine.reduce<string | null>(
       (acc, s) => (!acc || s.scanned_at > acc ? s.scanned_at : acc),
       null,
     );
+    const oldest = mine.reduce<string | null>(
+      (acc, s) => (!acc || s.scanned_at < acc ? s.scanned_at : acc),
+      null,
+    );
+    const reportedWindow = Number.isFinite(windowDays)
+      ? windowDays
+      : oldest
+        ? Math.max(1, Math.ceil((now.getTime() - new Date(oldest).getTime()) / 86400_000))
+        : 0;
     return {
       ...toSummary(code),
-      windowDays,
+      windowDays: reportedWindow,
       scansInWindow: mine.length,
       lastScanAt: latest,
-      byDay: byDay.filter((b) => b.scans > 0),
+      byDay,
       topCountries: tally(mine.map((s) => s.country)),
       devices: tally(mine.map((s) => s.device)),
     };
@@ -321,12 +352,15 @@ const SCAN_CAP = 5000;
 
 async function scansFor(admin: Admin, ids: string[], windowDays: number): Promise<ScanRow[]> {
   if (!ids.length) return [];
-  const cutoff = new Date(Date.now() - windowDays * 86400_000).toISOString();
-  const { data } = await admin
+  let query = admin
     .from("scans")
     .select("code_id, scanned_at, country, device")
-    .in("code_id", ids)
-    .gte("scanned_at", cutoff)
+    .in("code_id", ids);
+  if (Number.isFinite(windowDays)) {
+    const cutoff = new Date(Date.now() - windowDays * 86400_000).toISOString();
+    query = query.gte("scanned_at", cutoff);
+  }
+  const { data } = await query
     .order("scanned_at", { ascending: false })
     .limit(SCAN_CAP);
   return (data as ScanRow[] | null) ?? [];
@@ -360,7 +394,7 @@ export async function accountScanReports(
   slug?: string,
 ): Promise<ScanReport[]> {
   const limits = await planFor(admin, userId);
-  const windowDays = Number.isFinite(limits.historyDays) ? limits.historyDays : 90;
+  const windowDays = limits.historyDays;
   let query = admin.from("qr_codes").select(CODE_COLUMNS).eq("user_id", userId);
   if (slug) query = query.eq("slug", slug);
   const { data } = await query.order("created_at", { ascending: false }).limit(slug ? 1 : 20);

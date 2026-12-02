@@ -85,6 +85,10 @@ describe("plans", () => {
     expect(PLANS.free.maxCodes).toBe(10);
     expect(PLANS.pro.maxCodes).toBe(500);
   });
+  it("gives free 1 year of scan history and Pro full history", () => {
+    expect(PLANS.free.historyDays).toBe(365);
+    expect(PLANS.pro.historyDays).toBe(Infinity);
+  });
   it("free never gates redirects (covenant guard)", () => {
     // The PlanLimits type must not contain any redirect-related gate.
     const keys = Object.keys(PLANS.free);

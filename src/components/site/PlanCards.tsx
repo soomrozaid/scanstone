@@ -9,7 +9,7 @@ const FREE = [
   "Unlimited static QR codes: link, WiFi, contact, text",
   "10 short links or dynamic QR codes in total",
   "Editable destinations on scst.one",
-  "Scan and click counts with 30 days of history",
+  "Scan and click counts with 1 year of history",
   "Print-ready PNG and vector SVG downloads",
   "The covenant: redirects never expire",
 ];
@@ -18,6 +18,8 @@ const PRO = [
   "Up to 500 short links or dynamic QR codes in total",
   "Full scan and click history",
   "CSV export for reports",
+  "Frames, a short caption, and independent corner styles",
+  "Print-ready PDF download",
 ];
 
 function Check({ dark = false }: { dark?: boolean }) {

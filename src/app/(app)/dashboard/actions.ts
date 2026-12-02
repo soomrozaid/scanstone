@@ -5,12 +5,16 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { limitsFor, PLANS } from "@/lib/plans";
-import { generateSlug } from "@/lib/slug";
+import { getShortUrl } from "@/lib/short-url";
+import { validateCustomSlug } from "@/lib/slug";
+import { insertRedirect, type RedirectDb } from "@/lib/insert-redirect";
 import {
   validateDestinationUrl,
   codeNameSchema,
   designSchema,
+  designFromForm,
 } from "@/lib/validate";
+import { brandingAllowed, BRANDING_PRO_ERROR } from "@/lib/qr/branding";
 import { log } from "@/lib/log";
 import { ANON_ID_COOKIE } from "@/lib/anon-id";
 import { tryRecordDynamicGeneration } from "@/lib/generation-events";
@@ -28,7 +32,12 @@ async function requireUserAndPlan() {
     .select("plan")
     .eq("id", user.id)
     .single();
-  return { supabase, user, limits: limitsFor(profile?.plan) };
+  return {
+    supabase,
+    user,
+    limits: limitsFor(profile?.plan),
+    pro: profile?.plan === "pro",
+  };
 }
 
 export async function createCode(
@@ -49,12 +58,15 @@ async function createRedirect(
   formData: FormData,
   kind: "code" | "link",
 ): Promise<CodeActionState> {
-  const { supabase, user, limits } = await requireUserAndPlan();
+  const { supabase, user, limits, pro } = await requireUserAndPlan();
 
   const dest = validateDestinationUrl(
     String(formData.get("destination_url") ?? ""),
   );
   if (!dest.ok) return { error: dest.error };
+
+  const customSlug = validateCustomSlug(formData.get("slug"));
+  if (!customSlug.ok) return { error: customSlug.error };
 
   const suppliedName = String(formData.get("name") ?? "").trim();
   const name = codeNameSchema.safeParse(
@@ -66,17 +78,12 @@ async function createRedirect(
 
   let design;
   try {
-    design = designSchema.parse(
-      kind === "link"
-        ? {}
-        : {
-            fg: formData.get("fg") || undefined,
-            bg: formData.get("bg") || undefined,
-            shape: formData.get("shape") || undefined,
-          },
-    );
+    design = kind === "link" ? designSchema.parse({}) : designFromForm(formData);
   } catch {
     return { error: "Invalid design settings." };
+  }
+  if (!brandingAllowed({ pro, next: design })) {
+    return { error: BRANDING_PRO_ERROR };
   }
 
   // Entitlement: active code count (server-side; RLS scopes the count to the user).
@@ -95,33 +102,31 @@ async function createRedirect(
     };
   }
 
-  // Insert with slug-collision retry.
-  let codeId: string | null = null;
-  for (let attempt = 0; attempt < 3 && !codeId; attempt++) {
-    const slug = generateSlug();
-    const { data, error } = await supabase
-      .from("qr_codes")
-      .insert({
-        user_id: user.id,
-        slug,
-        name: name.data,
-        destination_url: dest.url,
-        design,
-      })
-      .select("id")
-      .single();
-    if (data) codeId = data.id;
-    else if (error && error.code !== "23505") {
-      log("error", "code_create_failed", { code: error.code });
+  // Insert. A custom ending is tried once; a random one retries on collision.
+  const inserted = await insertRedirect(
+    supabase as unknown as RedirectDb,
+    {
+      user_id: user.id,
+      name: name.data,
+      destination_url: dest.url,
+      design,
+    },
+    customSlug.slug,
+  );
+  if (!inserted.ok) {
+    if (inserted.reason === "taken") {
       return {
-        error: `Couldn't create the ${kind === "link" ? "short URL" : "code"}. Try again.`,
+        error: `${getShortUrl(customSlug.slug ?? "").replace(/^https?:\/\//, "")} is already taken. Try another ending, or leave it blank for a random one.`,
       };
     }
-  }
-  if (!codeId)
+    if (inserted.dbCode) {
+      log("error", "code_create_failed", { code: inserted.dbCode });
+    }
     return {
       error: `Couldn't create the ${kind === "link" ? "short URL" : "code"}. Try again.`,
     };
+  }
+  const codeId = inserted.id;
 
   const headerList = await headers();
   const jar = await cookies();
@@ -147,7 +152,7 @@ export async function updateCode(
   _prev: CodeActionState,
   formData: FormData,
 ): Promise<CodeActionState> {
-  const { supabase, limits } = await requireUserAndPlan();
+  const { supabase, limits, pro } = await requireUserAndPlan();
 
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/.test(id)) return { error: "Unknown code." };
@@ -175,15 +180,22 @@ export async function updateCode(
   );
   if (!dest.ok) return { error: dest.error };
 
+  const { data: existing } = await supabase
+    .from("qr_codes")
+    .select("design")
+    .eq("id", id)
+    .single();
+  if (!existing) return { error: "Unknown code." };
+
   let design;
   try {
-    design = designSchema.parse({
-      fg: formData.get("fg") || undefined,
-      bg: formData.get("bg") || undefined,
-      shape: formData.get("shape") || undefined,
-    });
+    design = designFromForm(formData);
   } catch {
     return { error: "Invalid design settings." };
+  }
+  const previous = designSchema.parse(existing.design ?? {});
+  if (!brandingAllowed({ pro, next: design, previous })) {
+    return { error: BRANDING_PRO_ERROR };
   }
 
   // RLS restricts the update to rows owned by the current user.
