@@ -1,4 +1,12 @@
+If your bank or card statement shows **ASK.QRCODECREATOR.COM**, often followed by DUBLIN, that is a payment to QR Code Creator (qrcodecreator.com), a QR code service run by Convertizing LTD in Dublin, Ireland. The most common amount is $133.20.
+
 If QR Code Creator (qrcodecreator.com) charged you $133.20 when you expected $11.10, you paid for a year of its Basic plan. Its pricing page shows Basic as "$11.1 /month" with "Billed annually" underneath, so the first charge is 12 months up front: $11.10 x 12 = $133.20. Turn off auto-renew now so it doesn't charge you again next year, then ask for a refund in writing. Your code keeps working until the paid year ends, which gives you time to replace it with one that doesn't need a subscription.
+
+## What is ASK.QRCODECREATOR.COM on my statement?
+
+It is the merchant name QR Code Creator's payments show up under. One person who reported the $133 charge to the [BBB Scam Tracker](https://www.bbb.org/scamtracker/lookupscam/1102634) wrote that on their bank "the merchant name is listed as Ask.QRcodecreator.com", and a US school district's [published card transactions](https://www.boarddocs.com/wa/edmonds/Board.nsf/files/DUJMAM5A518E/$file/PCard%20GF-ASB-CP%20Transaction%20Detail%20%28Paid%205-11-2026%29.pdf) for April 2026 list a $133.20 purchase from "ASK.QRCODECREATOR. COM", merchant city DUBLIN. The company named in QR Code Creator's [terms](https://qrcodecreator.com/terms) is Convertizing LTD in Dublin.
+
+If you paid in another currency or picked a bigger plan, the amount will be different. To confirm it's yours, search your email for "qrcodecreator" and look for a receipt or a message saying your QR code was about to stop working. If you find nothing and never made a QR code there, treat it like any charge you don't recognise and call the number on the back of your card.
 
 ## Why the charge was $133.20
 
@@ -62,6 +70,10 @@ At Scanstone there's no trial and no card needed to start. Static codes are free
 
 ## Common questions
 
+### What is ASK.QRCODECREATOR.COM?
+
+It is how QR Code Creator (qrcodecreator.com) payments appear on bank and card statements, often with DUBLIN after it. The service is run by Convertizing LTD in Dublin, Ireland. A charge of $133.20 is usually a year of its Basic plan, which is shown as $11.10 a month but billed annually.
+
 ### Why did QR Code Creator charge me $133.20?
 
 Its Basic plan is shown as $11.10 a month but billed annually, so the first charge is a full year: $11.10 x 12 = $133.20. The pricing page puts "Billed annually" under the monthly price.
@@ -82,4 +94,4 @@ Not right away. Your plan runs to the end of the paid year. After that, dynamic 
 
 Yes. Static codes from a free generator cost nothing and can't be switched off. If you need to change the link after printing, look for a free plan with editable codes and a price that's shown per year when it's charged per year. Scanstone's Pro plan is $9 USD a month or $79 USD a year, and its codes keep working if you stop paying.
 
-_Sources: QR Code Creator's pricing page, home page, terms (sections 13.4, 13.5, 18.1 to 18.3) and help centre, linked above, checked November 26, 2026; BBB Scam Tracker reports. Scanstone plan details checked against our pricing page and terms on the same date._
+_Sources: QR Code Creator's pricing page, home page, terms (sections 13.4, 13.5, 18.1 to 18.3) and help centre, linked above, checked November 26, 2026; BBB Scam Tracker reports; statement name from BBB report 1102634 and the Edmonds School District (Washington) card transaction detail for April 2026, checked December 2, 2026. Scanstone plan details checked against our pricing page and terms on the same date._
