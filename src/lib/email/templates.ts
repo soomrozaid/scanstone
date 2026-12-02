@@ -76,7 +76,7 @@ export function planLimit8Email(input: { appUrl: string }): RenderedEmail {
       p: `Nothing changes when you reach ${FREE}. Every code and link you have made keeps working and never expires. You just can't make another until you delete one or move to Pro.`,
     },
     {
-      p: `If you think you will need more room, ${proFacts()} Free keeps 1 year of scan history, SVG downloads and custom endings.`,
+      p: `If you think you will need more room, ${proFacts()} Free keeps 1 year of scan history and SVG downloads.`,
     },
     { link: { label: "Your codes", url: `${input.appUrl}/dashboard` } },
     { link: { label: "Plans", url: `${input.appUrl}/pricing` } },
