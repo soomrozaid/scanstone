@@ -9,6 +9,8 @@ export interface PlanLimits {
   svgDownload: boolean;
   /** CSV export of scan data. */
   csvExport: boolean;
+  /** Frames, captions, independent eye styles, and PDF download. */
+  brandedCodes: boolean;
 }
 
 /**
@@ -17,12 +19,13 @@ export interface PlanLimits {
  * used to decide whether /r/[slug] resolves.
  */
 export const PLANS: Record<PlanId, PlanLimits> = {
-  free: { maxCodes: 10, historyDays: 30, svgDownload: true, csvExport: false },
+  free: { maxCodes: 10, historyDays: 30, svgDownload: true, csvExport: false, brandedCodes: false },
   pro: {
     maxCodes: 500,
     historyDays: Infinity,
     svgDownload: true,
     csvExport: true,
+    brandedCodes: true,
   },
 };
 

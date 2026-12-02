@@ -18,6 +18,8 @@ const PRO = [
   "Up to 500 short links or dynamic QR codes in total",
   "Full scan and click history",
   "CSV export for reports",
+  "Frames, a short caption, and independent corner styles",
+  "Print-ready PDF download",
 ];
 
 function Check({ dark = false }: { dark?: boolean }) {

@@ -1,11 +1,15 @@
 import { buildMatrix, type ECC } from "./matrix";
 
 export type ModuleShape = "square" | "rounded" | "dot";
+/** Finder ("eye") corner style, independent of the module shape. Pro. */
+export type EyeStyle = "square" | "rounded" | "circle";
 
 export interface QRRenderOptions {
   fg?: string;
   bg?: string;
   shape?: ModuleShape;
+  /** Corner style for the three finder eyes. Unset = follow `shape`. */
+  eye?: EyeStyle;
   ecc?: ECC;
   /** Quiet zone width in modules (spec minimum is 4). */
   quietZone?: number;
@@ -23,15 +27,32 @@ function inFinder(row: number, col: number, size: number): boolean {
   );
 }
 
+/**
+ * Outer and inner corner radii (in modules) for a finder eye. With no eye
+ * style set, the eye follows the module shape exactly as it always has.
+ */
+export function eyeRadii(
+  shape: ModuleShape,
+  eye?: EyeStyle,
+): { r: number; ri: number } {
+  const key = eye ?? (shape === "dot" ? "circle" : shape);
+  if (key === "square") return { r: 0, ri: 0 };
+  if (key === "rounded") return { r: 1.75, ri: 0.9 };
+  return { r: 3.5, ri: 1.5 };
+}
+
+/** True for modules inside one of the three 7x7 finder patterns. */
+export { inFinder };
+
 /** Classic concentric finder eye, drawn once per corner so styled modules never break detection. */
 function finderEye(
   x: number,
   y: number,
   fg: string,
   shape: ModuleShape,
+  eye?: EyeStyle,
 ): string {
-  const r = shape === "square" ? 0 : shape === "rounded" ? 1.75 : 3.5;
-  const ri = shape === "square" ? 0 : shape === "rounded" ? 0.9 : 1.5;
+  const { r, ri } = eyeRadii(shape, eye);
   return (
     `<path fill="${fg}" fill-rule="evenodd" d="` +
     roundedRectPath(x, y, 7, 7, r) +
@@ -66,6 +87,10 @@ export function renderQRSvg(data: string, opts: QRRenderOptions = {}): string {
   const fg = HEX.test(opts.fg ?? "") ? (opts.fg as string) : "#1c1917";
   const bg = HEX.test(opts.bg ?? "") ? (opts.bg as string) : "#ffffff";
   const shape: ModuleShape = opts.shape ?? "square";
+  const eye: EyeStyle | undefined =
+    opts.eye === "square" || opts.eye === "rounded" || opts.eye === "circle"
+      ? opts.eye
+      : undefined;
   const quiet = Math.max(2, Math.min(8, opts.quietZone ?? 4));
 
   const m = buildMatrix(data, opts.ecc ?? "M");
@@ -89,9 +114,9 @@ export function renderQRSvg(data: string, opts: QRRenderOptions = {}): string {
   }
 
   const eyes =
-    finderEye(quiet, quiet, fg, shape) +
-    finderEye(quiet + m.size - 7, quiet, fg, shape) +
-    finderEye(quiet, quiet + m.size - 7, fg, shape);
+    finderEye(quiet, quiet, fg, shape, eye) +
+    finderEye(quiet + m.size - 7, quiet, fg, shape, eye) +
+    finderEye(quiet, quiet + m.size - 7, fg, shape, eye);
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" ` +

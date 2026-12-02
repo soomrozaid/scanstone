@@ -18,7 +18,7 @@ import { DeleteCodeButton } from "@/components/dashboard/DeleteCodeButton";
 import { CopyUrlButton } from "@/components/dashboard/CopyUrlButton";
 import { ScanChart } from "@/components/analytics/ScanChart";
 import { BreakdownList } from "@/components/analytics/BreakdownList";
-import { renderQRSvg } from "@/lib/qr/svg";
+import { renderBrandedSvg } from "@/lib/qr/branded-svg";
 import type { QRDesign } from "@/lib/validate";
 
 export const metadata: Metadata = {
@@ -138,6 +138,7 @@ export default async function CodeDetailPage({
                 design={design}
                 filename={`scanstone-${code.slug}`}
                 svgAllowed={limits.svgDownload}
+                pdfAllowed={limits.brandedCodes}
               />
             </div>
           </Card>
@@ -203,6 +204,7 @@ export default async function CodeDetailPage({
             <div className="mt-5">
               <CodeForm
                 readOnly={readOnly}
+                isPro={isPro}
                 mode="edit"
                 initial={{
                   id: code.id,
@@ -221,7 +223,7 @@ export default async function CodeDetailPage({
 }
 
 function CodeQR({ data, design }: { data: string; design: QRDesign }) {
-  const svg = renderQRSvg(data, design);
+  const svg = renderBrandedSvg(data, design);
   return (
     <div
       className="overflow-hidden rounded-md border border-line bg-white"
