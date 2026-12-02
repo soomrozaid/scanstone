@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { renderQRSvg, type QRRenderOptions } from "@/lib/qr/svg";
+import { renderBrandedSvg, type BrandedRenderOptions } from "@/lib/qr/branded-svg";
 
 /**
  * Live QR preview. The SVG string comes from our own renderer, which escapes
@@ -13,13 +13,13 @@ export function QRPreview({
   className,
 }: {
   data: string;
-  options?: QRRenderOptions;
+  options?: BrandedRenderOptions;
   className?: string;
 }) {
   const svg = useMemo(() => {
     if (!data) return null;
     try {
-      return renderQRSvg(data, options);
+      return renderBrandedSvg(data, options);
     } catch {
       return null;
     }

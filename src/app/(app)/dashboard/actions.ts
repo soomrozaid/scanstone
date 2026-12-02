@@ -12,7 +12,9 @@ import {
   validateDestinationUrl,
   codeNameSchema,
   designSchema,
+  designFromForm,
 } from "@/lib/validate";
+import { brandingAllowed, BRANDING_PRO_ERROR } from "@/lib/qr/branding";
 import { log } from "@/lib/log";
 import { ANON_ID_COOKIE } from "@/lib/anon-id";
 import { tryRecordDynamicGeneration } from "@/lib/generation-events";
@@ -30,7 +32,12 @@ async function requireUserAndPlan() {
     .select("plan")
     .eq("id", user.id)
     .single();
-  return { supabase, user, limits: limitsFor(profile?.plan) };
+  return {
+    supabase,
+    user,
+    limits: limitsFor(profile?.plan),
+    pro: profile?.plan === "pro",
+  };
 }
 
 export async function createCode(
@@ -51,7 +58,7 @@ async function createRedirect(
   formData: FormData,
   kind: "code" | "link",
 ): Promise<CodeActionState> {
-  const { supabase, user, limits } = await requireUserAndPlan();
+  const { supabase, user, limits, pro } = await requireUserAndPlan();
 
   const dest = validateDestinationUrl(
     String(formData.get("destination_url") ?? ""),
@@ -71,17 +78,12 @@ async function createRedirect(
 
   let design;
   try {
-    design = designSchema.parse(
-      kind === "link"
-        ? {}
-        : {
-            fg: formData.get("fg") || undefined,
-            bg: formData.get("bg") || undefined,
-            shape: formData.get("shape") || undefined,
-          },
-    );
+    design = kind === "link" ? designSchema.parse({}) : designFromForm(formData);
   } catch {
     return { error: "Invalid design settings." };
+  }
+  if (!brandingAllowed({ pro, next: design })) {
+    return { error: BRANDING_PRO_ERROR };
   }
 
   // Entitlement: active code count (server-side; RLS scopes the count to the user).
@@ -150,7 +152,7 @@ export async function updateCode(
   _prev: CodeActionState,
   formData: FormData,
 ): Promise<CodeActionState> {
-  const { supabase, limits } = await requireUserAndPlan();
+  const { supabase, limits, pro } = await requireUserAndPlan();
 
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/.test(id)) return { error: "Unknown code." };
@@ -178,15 +180,22 @@ export async function updateCode(
   );
   if (!dest.ok) return { error: dest.error };
 
+  const { data: existing } = await supabase
+    .from("qr_codes")
+    .select("design")
+    .eq("id", id)
+    .single();
+  if (!existing) return { error: "Unknown code." };
+
   let design;
   try {
-    design = designSchema.parse({
-      fg: formData.get("fg") || undefined,
-      bg: formData.get("bg") || undefined,
-      shape: formData.get("shape") || undefined,
-    });
+    design = designFromForm(formData);
   } catch {
     return { error: "Invalid design settings." };
+  }
+  const previous = designSchema.parse(existing.design ?? {});
+  if (!brandingAllowed({ pro, next: design, previous })) {
+    return { error: BRANDING_PRO_ERROR };
   }
 
   // RLS restricts the update to rows owned by the current user.

@@ -4,6 +4,7 @@ import { validateDestinationUrl, codeNameSchema, designSchema } from "@/lib/vali
 import { getShortUrl } from "@/lib/short-url";
 import { hashGuestToken } from "@/lib/guest-cookie";
 import { limitsFor } from "@/lib/plans";
+import { brandingAllowed, BRANDING_PRO_ERROR } from "@/lib/qr/branding";
 import type { GuestAdmin } from "@/lib/guest-links";
 import type { WebRiskVerdict } from "@/lib/web-risk";
 import {
@@ -38,7 +39,14 @@ export type CreateResult =
       ok: true;
       owner: "account" | "guest";
       code: CodeSummary;
-      design: { fg: string; bg: string; shape: "square" | "rounded" | "dot" };
+      design: {
+        fg: string;
+        bg: string;
+        shape: "square" | "rounded" | "dot";
+        eye?: "square" | "rounded" | "circle";
+        frame?: "none" | "border" | "banner";
+        caption?: string;
+      };
       claimToken?: string;
     }
   | CreateFailure;
@@ -47,7 +55,14 @@ export type CreateInput = {
   kind: CodeKind;
   destination: string;
   name?: string;
-  design?: { fg?: string; bg?: string; shape?: string };
+  design?: {
+    fg?: string;
+    bg?: string;
+    shape?: string;
+    eye?: string;
+    frame?: string;
+    caption?: string;
+  };
   userId?: string | null;
   claimToken?: string;
   noticeAccepted?: boolean;
@@ -92,7 +107,7 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
     return {
       ok: false,
       reason: "invalid",
-      error: "Colors must be #rrggbb and shape must be square, rounded or dot.",
+      error: "Colors must be #rrggbb. Shape must be square, rounded or dot. Frame, caption and corner style follow the same rules as the dashboard.",
     };
   }
   const design = designParsed.data;
@@ -128,6 +143,9 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
     userId = input.userId!;
     const { data: profile } = await admin.from("profiles").select("plan").eq("id", userId).maybeSingle();
     const limits = limitsFor(profile?.plan);
+    if (!brandingAllowed({ pro: profile?.plan === "pro", next: design })) {
+      return { ok: false, reason: "invalid", error: BRANDING_PRO_ERROR };
+    }
     const { count, error } = await admin
       .from("qr_codes")
       .select("id", { count: "exact", head: true })
@@ -143,6 +161,9 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
       };
     }
   } else {
+    if (!brandingAllowed({ pro: false, next: design })) {
+      return { ok: false, reason: "invalid", error: BRANDING_PRO_ERROR };
+    }
     claimToken = isValidClaimToken(input.claimToken) ? input.claimToken : mintClaimToken();
     tokenHash = hashGuestToken(claimToken);
 

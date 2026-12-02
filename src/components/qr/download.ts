@@ -1,6 +1,7 @@
 "use client";
 
-import { renderQRSvg, type QRRenderOptions } from "@/lib/qr/svg";
+import { renderBrandedSvg, svgAspect, type BrandedRenderOptions } from "@/lib/qr/branded-svg";
+import { renderQRPdf } from "@/lib/qr/pdf";
 
 function triggerDownload(url: string, filename: string) {
   const a = document.createElement("a");
@@ -13,23 +14,38 @@ function triggerDownload(url: string, filename: string) {
 
 export function downloadSvg(
   data: string,
-  options: QRRenderOptions,
+  options: BrandedRenderOptions,
   filename: string,
 ) {
-  const svg = renderQRSvg(data, options);
+  const svg = renderBrandedSvg(data, options);
   const blob = new Blob([svg], { type: "image/svg+xml" });
   const url = URL.createObjectURL(blob);
   triggerDownload(url, `${filename}.svg`);
   URL.revokeObjectURL(url);
 }
 
+export function downloadPdf(
+  data: string,
+  options: BrandedRenderOptions,
+  filename: string,
+) {
+  const bytes = renderQRPdf(data, { ...options, title: filename });
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  const blob = new Blob([copy], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  triggerDownload(url, `${filename}.pdf`);
+  URL.revokeObjectURL(url);
+}
+
 export async function downloadPng(
   data: string,
-  options: QRRenderOptions,
+  options: BrandedRenderOptions,
   filename: string,
   sizePx = 2048,
 ) {
-  const svg = renderQRSvg(data, options);
+  const svg = renderBrandedSvg(data, options);
+  const aspect = svgAspect(svg);
   const svgUrl = URL.createObjectURL(
     new Blob([svg], { type: "image/svg+xml" }),
   );
@@ -42,11 +58,16 @@ export async function downloadPng(
       img.src = svgUrl;
     });
     const canvas = document.createElement("canvas");
-    canvas.width = sizePx;
-    canvas.height = sizePx;
+    if (aspect >= 1) {
+      canvas.width = sizePx;
+      canvas.height = Math.max(1, Math.round(sizePx / aspect));
+    } else {
+      canvas.height = sizePx;
+      canvas.width = Math.max(1, Math.round(sizePx * aspect));
+    }
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas unavailable");
-    ctx.drawImage(img, 0, 0, sizePx, sizePx);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob(resolve, "image/png"),
     );

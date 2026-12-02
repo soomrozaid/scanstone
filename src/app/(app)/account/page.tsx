@@ -36,8 +36,9 @@ export default async function AccountPage({
       {params.upgraded ? (
         <Card className="border-verdigris/40 bg-verdigris/5 p-4">
           <p className="text-sm text-verdigris-deep">
-            <strong>Welcome to Pro.</strong> Your full scan history and CSV
-            export are unlocked. If this still shows Free, give it a few
+            <strong>Welcome to Pro.</strong> Your full scan history, CSV
+            export, frames, captions, corner styles and print-ready PDF
+            downloads are unlocked. If this still shows Free, give it a few
             seconds and refresh. The payment confirmation is on its way.
           </p>
         </Card>
@@ -89,7 +90,8 @@ export default async function AccountPage({
           <div className="mt-3 space-y-4">
             <p className="text-sm text-ink-soft">
               Free: 10 codes and short URLs, 1 year of analytics, PNG and SVG
-              downloads. Pro: up to 500 combined, full history, CSV export.
+              downloads. Pro: up to 500 combined, full history, CSV export,
+              frames and captions, and a print-ready PDF.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <form action="/api/stripe/checkout" method="POST">
