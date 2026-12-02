@@ -12,5 +12,6 @@ export const FREE_TOOLS: Array<{ href: string; label: string; footer: string }> 
   { href: "/qr-code-generator?type=phone", label: "Phone", footer: "Phone QR code" },
   { href: "/restaurant-menu-qr-code#table-cards", label: "Menu table cards", footer: "Menu table cards" },
   { href: "/wifi-qr-code-generator#wifi-sign", label: "WiFi sign", footer: "Printable WiFi sign" },
+  { href: "/dynamic-qr-code-generator", label: "Editable QR", footer: "Dynamic QR code" },
   { href: "/url-shortener", label: "Short link", footer: "URL shortener" },
 ];

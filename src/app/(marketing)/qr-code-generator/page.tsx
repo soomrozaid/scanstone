@@ -114,7 +114,11 @@ export default async function FreeQRGeneratorPage({
                 <Link href="/blog/permanent-qr-code" className="text-verdigris-deep underline">
                   what makes a QR code permanent
                 </Link>
-                .
+                . Need to change the link after printing? Make a{" "}
+                <Link href="/dynamic-qr-code-generator" className="text-verdigris-deep underline">
+                  free dynamic QR code
+                </Link>{" "}
+                instead.
               </>
         }
       />

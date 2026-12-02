@@ -17,7 +17,7 @@ import { docsIn } from "@/lib/content";
 const CORE_LASTMOD = {
   "/": "2026-11-30",
   "/restaurant-menu-qr-code": "2026-11-28",
-  "/qr-code-generator": "2026-11-28",
+  "/qr-code-generator": "2026-12-02",
   "/wifi-qr-code-generator": "2026-11-28",
   "/vcard-qr-code-generator": "2026-11-28",
   "/pricing": "2026-11-28",
@@ -26,6 +26,7 @@ const CORE_LASTMOD = {
   "/ai": "2026-11-28",
   "/demo": "2026-11-28",
   "/url-shortener": "2026-11-30",
+  "/dynamic-qr-code-generator": "2026-12-02",
   "/about": "2026-11-28",
   "/privacy": "2026-11-28",
   "/terms": "2026-11-25",
@@ -75,6 +76,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${base}/vcard-qr-code-generator`,
       lastModified: lastModified(CORE_LASTMOD["/vcard-qr-code-generator"]),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${base}/dynamic-qr-code-generator`,
+      lastModified: lastModified(CORE_LASTMOD["/dynamic-qr-code-generator"]),
       changeFrequency: "monthly",
       priority: 0.8,
     },
