@@ -1,4 +1,11 @@
 import { buildMatrix, type ECC } from "./matrix";
+import {
+  LOGO_DATA_URI_PATTERN,
+  clampLogo,
+  logoGeometry,
+  underLogo,
+  type LogoImage,
+} from "./logo";
 
 export type ModuleShape = "square" | "rounded" | "dot";
 /** Finder ("eye") corner style, independent of the module shape. Pro. */
@@ -13,6 +20,12 @@ export interface QRRenderOptions {
   ecc?: ECC;
   /** Quiet zone width in modules (spec minimum is 4). */
   quietZone?: number;
+  /**
+   * Pro center logo. When present the code is built at error correction level
+   * H, the modules under the logo's backing box are left out, and the PNG is
+   * embedded as a data URI.
+   */
+  logoImage?: LogoImage;
 }
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -93,13 +106,19 @@ export function renderQRSvg(data: string, opts: QRRenderOptions = {}): string {
       : undefined;
   const quiet = Math.max(2, Math.min(8, opts.quietZone ?? 4));
 
-  const m = buildMatrix(data, opts.ecc ?? "M");
+  const logo =
+    opts.logoImage && LOGO_DATA_URI_PATTERN.test(opts.logoImage.href)
+      ? { href: opts.logoImage.href, ...clampLogo(opts.logoImage.size, opts.logoImage.pad) }
+      : null;
+  const m = buildMatrix(data, logo ? "H" : (opts.ecc ?? "M"));
   const total = m.size + quiet * 2;
+  const geo = logo ? logoGeometry(m.size, logo.size, logo.pad) : null;
 
   let modules = "";
   for (let row = 0; row < m.size; row++) {
     for (let col = 0; col < m.size; col++) {
       if (!m.get(row, col) || inFinder(row, col, m.size)) continue;
+      if (geo && underLogo(row, col, geo)) continue;
       const x = col + quiet;
       const y = row + quiet;
       if (shape === "dot") {
@@ -118,12 +137,22 @@ export function renderQRSvg(data: string, opts: QRRenderOptions = {}): string {
     finderEye(quiet + m.size - 7, quiet, fg, shape, eye) +
     finderEye(quiet, quiet + m.size - 7, fg, shape, eye);
 
+  let logoSvg = "";
+  if (logo && geo) {
+    const r = (v: number) => Number(v.toFixed(3));
+    logoSvg =
+      `<rect x="${r(quiet + geo.box.x)}" y="${r(quiet + geo.box.y)}" width="${geo.box.w}" height="${geo.box.w}" rx="0.8" fill="${bg}"/>` +
+      `<image href="${logo.href}" x="${r(quiet + geo.image.x)}" y="${r(quiet + geo.image.y)}" ` +
+      `width="${r(geo.image.w)}" height="${r(geo.image.w)}" preserveAspectRatio="xMidYMid meet"/>`;
+  }
+
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" ` +
     `shape-rendering="geometricPrecision" role="img" aria-label="QR code">` +
     `<rect width="${total}" height="${total}" fill="${bg}"/>` +
     `<path fill="${fg}" d="${modules}"/>` +
     eyes +
+    logoSvg +
     `</svg>`
   );
 }

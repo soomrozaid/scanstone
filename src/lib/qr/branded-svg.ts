@@ -2,6 +2,7 @@ import { buildMatrix } from "./matrix";
 import { renderQRSvg, type QRRenderOptions } from "./svg";
 import { hasBranding, type Branding } from "./branding";
 import { frameLayout } from "./frame-layout";
+import { LOGO_DATA_URI_PATTERN } from "./logo";
 
 export type BrandedRenderOptions = QRRenderOptions & Branding;
 
@@ -31,7 +32,8 @@ export function renderBrandedSvg(data: string, opts: BrandedRenderOptions = {}):
   const fg = HEX.test(opts.fg ?? "") ? (opts.fg as string) : "#1c1917";
   const bg = HEX.test(opts.bg ?? "") ? (opts.bg as string) : "#ffffff";
   const quiet = Math.max(2, Math.min(8, opts.quietZone ?? 4));
-  const size = buildMatrix(data, opts.ecc ?? "M").size + quiet * 2;
+  const hasLogo = !!opts.logoImage && LOGO_DATA_URI_PATTERN.test(opts.logoImage.href);
+  const size = buildMatrix(data, hasLogo ? "H" : (opts.ecc ?? "M")).size + quiet * 2;
   const L = frameLayout(size, opts);
 
   let out =

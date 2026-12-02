@@ -19,7 +19,7 @@ If scan tracking was on when you made the code, it's dynamic. You can also check
 | Monthly billing | Starter only; Advanced ($18.99 a month, $227.88 a year) and Professional ($49.99 a month, $599.88 a year) are billed yearly | Pro, monthly or yearly |
 | How to cancel | Billing page in your account, at least a day before renewal; no confirmation email | Cancel yourself from your account |
 | Codes after you cancel | Keep working for the rest of the paid period plus 30 days (no edits), then go to a service page | Existing redirects keep working, written into section 2 of our [terms](/terms) |
-| Logos, frames, bulk, API, teams | Yes | No, colours only, single user |
+| Logos, frames, bulk, API, teams | Yes | Pro: logo, frames and a caption. No bulk, API or teams; single user |
 | Code types | 22, including PDFs, music, video and images | Web links (dynamic), plus free static [WiFi](/wifi-qr-code-generator) and [contact card](/vcard-qr-code-generator) codes |
 
 QRCG prices are in US dollars from its [pricing page](https://www.qr-code-generator.com/pricing/), checked November 17, 2026. The page fills in prices by region, prices exclude VAT, and some regions see lower prices, so check from where you are. All QRCG plans renew automatically until you cancel.
@@ -37,7 +37,7 @@ After that, your dynamic codes keep redirecting until the paid period ends and f
 QRCG is a big, full-featured product, and for some people the price is worth it:
 
 - **Lots of code types.** 22 in all, including codes that open a PDF, music, a YouTube video or images. Scanstone only forwards to a link you already have.
-- **Design.** Logos, frames and shapes. Scanstone codes take colours only.
+- **Design.** Logos, frames and shapes. Scanstone has colours and shapes free, with a center logo, frames and a caption on Pro.
 - **Bulk and API.** Advanced includes 100 codes per bulk upload and 3,000 API requests a month.
 - **Teams.** 2 users on Advanced and 5 on Professional.
 

@@ -7,6 +7,8 @@ import { getShortUrl } from "@/lib/short-url";
 import { Card, ButtonLink, Badge } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
 import { designSchema } from "@/lib/validate";
+import { loadLogoHref } from "@/lib/qr/logo-server";
+import { withLogo } from "@/lib/qr/logo";
 import { CopyUrlButton } from "@/components/dashboard/CopyUrlButton";
 import { PendingDestinationBanner } from "@/components/dashboard/PendingDestinationBanner";
 
@@ -38,6 +40,17 @@ export default async function DashboardPage({
 
   const limits = limitsFor(profile?.plan);
   const used = codes?.length ?? 0;
+
+  // Codes with a center logo need their file to render a true thumbnail.
+  const parsed = (codes ?? []).map((c) => ({
+    code: c,
+    design: designSchema.parse(c.design ?? {}),
+  }));
+  const logoHrefs = new Map<string, string | null>(
+    await Promise.all(
+      parsed.map(async (p) => [p.code.id, await loadLogoHref(supabase, p.design.logo)] as const),
+    ),
+  );
 
   return (
     <div>
@@ -142,6 +155,7 @@ export default async function DashboardPage({
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {codes?.map((code) => {
             const design = designSchema.parse(code.design ?? {});
+            const options = withLogo(design, logoHrefs.get(code.id));
             const shortUrl = getShortUrl(code.slug);
             return (
               <li key={code.id}>
@@ -151,7 +165,7 @@ export default async function DashboardPage({
                     className="flex gap-4"
                   >
                     <div className="w-20 shrink-0">
-                      <QRPreview data={shortUrl} options={design} />
+                      <QRPreview data={shortUrl} options={options} />
                     </div>
                     <div className="min-w-0">
                       <h3 className="truncate font-medium">{code.name}</h3>

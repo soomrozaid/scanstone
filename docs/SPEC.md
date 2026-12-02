@@ -24,7 +24,7 @@
 
 ## Plans
 - **Free:** 10 active dynamic codes, 1-year (365-day) analytics window, PNG and SVG download, colors and module shapes, all static tools.
-- **Pro ($9/mo or $79/yr):** 500 dynamic codes, full analytics history, CSV export, frames and a short caption, independent finder eye styles, print-ready PDF. SVG downloads are free on every plan (changed Nov 18, 2026).
+- **Pro ($9/mo or $79/yr):** 500 dynamic codes, full analytics history, CSV export, frames and a short caption, independent finder eye styles, a center logo (private Storage bucket `code-logos`, PNG only, rasterized in the browser; the code is always built at error correction level H with a backing box under 30% of the grid width), print-ready PDF. SVG downloads are free on every plan (changed Nov 18, 2026).
 - Entitlements enforced server-side at creation/display; **redirects are never entitlement-gated** (the covenant).
 
 ## Distribution (built into product)

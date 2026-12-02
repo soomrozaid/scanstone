@@ -1,6 +1,15 @@
 import { z } from "zod";
 import { isBlockedDestinationHost } from "@/lib/destination-blocklist";
 import {
+  LOGO_PAD_MAX,
+  LOGO_PAD_MIN,
+  LOGO_PATH_PATTERN,
+  LOGO_SIZE_DEFAULT,
+  LOGO_PAD_DEFAULT,
+  LOGO_SIZE_MAX,
+  LOGO_SIZE_MIN,
+} from "@/lib/qr/logo";
+import {
   CAPTION_MAX,
   CAPTION_PATTERN,
   normalizeBranding,
@@ -92,6 +101,13 @@ export const designSchema = z
       .max(CAPTION_MAX, "Captions can be 32 characters.")
       .regex(CAPTION_PATTERN, "Use ordinary letters, numbers and punctuation.")
       .optional(),
+    logo: z
+      .object({
+        path: z.string().regex(LOGO_PATH_PATTERN),
+        size: z.number().int().min(LOGO_SIZE_MIN).max(LOGO_SIZE_MAX),
+        pad: z.number().int().min(LOGO_PAD_MIN).max(LOGO_PAD_MAX),
+      })
+      .optional(),
   })
   .transform((d) => {
     const branding = normalizeBranding(d);
@@ -109,5 +125,12 @@ export function designFromForm(form: FormData): QRDesign {
     eye: form.get("eye") || undefined,
     frame: form.get("frame") || undefined,
     caption: form.get("caption") || undefined,
+    logo: form.get("logo_path")
+      ? {
+          path: String(form.get("logo_path")),
+          size: Number(form.get("logo_size") || LOGO_SIZE_DEFAULT),
+          pad: Number(form.get("logo_pad") || LOGO_PAD_DEFAULT),
+        }
+      : undefined,
   });
 }

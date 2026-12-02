@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useMemo, useState } from "react";
 import {
   createCode,
   updateCode,
@@ -10,6 +10,8 @@ import { CustomSlugField } from "@/components/dashboard/CustomSlugField";
 import { Button, Input, Label, FieldError, Card } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
 import { DesignControls } from "@/components/qr/DesignControls";
+import { LogoControls, type LogoLayout } from "@/components/qr/LogoControls";
+import { LOGO_PAD_DEFAULT, LOGO_SIZE_DEFAULT } from "@/lib/qr/logo";
 import { getShortUrl } from "@/lib/short-url";
 import type { QRDesign } from "@/lib/validate";
 
@@ -25,10 +27,13 @@ export function CodeForm({
   initialDestination = "",
   readOnly = false,
   isPro = false,
+  initialLogoHref = null,
 }: {
   mode: "create" | "edit";
   readOnly?: boolean;
   isPro?: boolean;
+  /** The saved logo as a PNG data URI, read on the server. */
+  initialLogoHref?: string | null;
   initial?: {
     id: string;
     name: string;
@@ -41,6 +46,11 @@ export function CodeForm({
   const [design, setDesign] = useState<QRDesign>(
     initial?.design ?? DEFAULT_DESIGN,
   );
+  const [logoHref, setLogoHref] = useState<string | null>(initialLogoHref);
+  const [layout, setLayout] = useState<LogoLayout>({
+    size: initial?.design.logo?.size ?? LOGO_SIZE_DEFAULT,
+    pad: initial?.design.logo?.pad ?? LOGO_PAD_DEFAULT,
+  });
   const [state, action, pending] = useActionState<CodeActionState, FormData>(
     mode === "create" ? createCode : updateCode,
     null,
@@ -48,6 +58,14 @@ export function CodeForm({
 
   // Preview target: real slug when editing, a representative one when creating.
   const previewData = getShortUrl(initial?.slug ?? "yourcode1");
+  // A Free account's preview shows the picked logo; only Pro's is in `design`.
+  const previewOptions = useMemo(() => {
+    const { logo, ...rest } = design;
+    const l = logo ?? layout;
+    return logoHref
+      ? { ...rest, logoImage: { href: logoHref, size: l.size, pad: l.pad } }
+      : rest;
+  }, [design, logoHref, layout]);
 
   return (
     <form action={action} className="grid gap-8 md:grid-cols-[1fr_300px]">
@@ -59,6 +77,13 @@ export function CodeForm({
       {design.frame ? <input type="hidden" name="frame" value={design.frame} /> : null}
       {design.caption ? (
         <input type="hidden" name="caption" value={design.caption} />
+      ) : null}
+      {design.logo ? (
+        <>
+          <input type="hidden" name="logo_path" value={design.logo.path} />
+          <input type="hidden" name="logo_size" value={design.logo.size} />
+          <input type="hidden" name="logo_pad" value={design.logo.pad} />
+        </>
       ) : null}
 
       <div className="space-y-6">
@@ -104,6 +129,17 @@ export function CodeForm({
           isPro={isPro}
         />
 
+        <LogoControls
+          design={design}
+          onChange={setDesign}
+          isPro={isPro}
+          logoHref={logoHref}
+          onLogoHref={setLogoHref}
+          layout={layout}
+          onLayout={setLayout}
+          savedPath={initial?.design.logo?.path}
+        />
+
         {readOnly ? (
           <p role="status" className="text-sm text-ink-soft">
             This destination is read-only until you delete a code or upgrade.
@@ -133,7 +169,7 @@ export function CodeForm({
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-ink-soft">
             Preview
           </p>
-          <QRPreview data={previewData} options={design} />
+          <QRPreview data={previewData} options={previewOptions} />
           {mode === "create" ? (
             <p className="mt-3 text-xs leading-relaxed text-ink-faint">
               Your code gets its own permanent short address when you create it.

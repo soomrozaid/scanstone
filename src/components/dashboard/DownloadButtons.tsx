@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import { downloadPdf, downloadPng, downloadSvg } from "@/components/qr/download";
 import { hasBranding } from "@/lib/qr/branding";
+import { withLogo } from "@/lib/qr/logo";
 import type { QRDesign } from "@/lib/validate";
 
 export function DownloadButtons({
@@ -13,6 +14,7 @@ export function DownloadButtons({
   filename,
   svgAllowed,
   pdfAllowed,
+  logoHref = null,
 }: {
   data: string;
   design: QRDesign;
@@ -20,9 +22,12 @@ export function DownloadButtons({
   svgAllowed: boolean;
   /** Pro, or a Free account reprinting a framed code already saved on the plan. */
   pdfAllowed: boolean;
+  /** The saved center logo as a PNG data URI, read on the server. */
+  logoHref?: string | null;
 }) {
   const [error, setError] = useState<string | null>(null);
   const canPdf = pdfAllowed || hasBranding(design);
+  const options = withLogo(design, logoHref);
 
   return (
     <div className="flex flex-col gap-2">
@@ -33,7 +38,7 @@ export function DownloadButtons({
           onClick={async () => {
             setError(null);
             try {
-              await downloadPng(data, design, filename);
+              await downloadPng(data, options, filename);
             } catch {
               setError("Download failed. Try a different browser.");
             }
@@ -48,7 +53,7 @@ export function DownloadButtons({
             onClick={() => {
               setError(null);
               try {
-                downloadSvg(data, design, filename);
+                downloadSvg(data, options, filename);
               } catch {
                 setError("Download failed. Try a different browser.");
               }
@@ -61,10 +66,10 @@ export function DownloadButtons({
           <Button
             type="button"
             variant="ghost"
-            onClick={() => {
+            onClick={async () => {
               setError(null);
               try {
-                downloadPdf(data, design, filename);
+                await downloadPdf(data, options, filename);
               } catch {
                 setError("Download failed. Try a different browser.");
               }
@@ -90,7 +95,7 @@ export function DownloadButtons({
           <Link href="/account#upgrade" className="text-verdigris-deep underline underline-offset-2">
             Upgrade to Pro
           </Link>{" "}
-          for a print-ready PDF, plus frames and a caption on the code.
+          for a print-ready PDF, plus frames, a caption and your logo on the code.
         </p>
       ) : null}
     </div>

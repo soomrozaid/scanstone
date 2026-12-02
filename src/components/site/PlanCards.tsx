@@ -19,6 +19,7 @@ const PRO = [
   "Full scan and click history",
   "CSV export for reports",
   "Frames, a short caption, and independent corner styles",
+  "Your logo in the center of the code",
   "Print-ready PDF download",
 ];
 

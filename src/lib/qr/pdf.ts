@@ -7,12 +7,18 @@ import { buildMatrix, type ECC } from "./matrix";
 import { eyeRadii, inFinder, type EyeStyle, type ModuleShape } from "./svg";
 import { normalizeBranding, type Branding } from "./branding";
 import { frameLayout } from "./frame-layout";
+import { clampLogo, logoGeometry, underLogo } from "./logo";
 
 export interface PdfOptions extends Branding {
   fg?: string;
   bg?: string;
   shape?: ModuleShape;
   ecc?: ECC;
+  /**
+   * Pro center logo as 8-bit RGB pixels already flattened onto the paper
+   * color (see flattenRgba). Forces error correction level H.
+   */
+  logoPixels?: { width: number; height: number; rgb: Uint8Array; size: number; pad: number };
   /** Page (artwork) width in points. Default 4 in. */
   widthPt?: number;
   title?: string;
@@ -67,7 +73,11 @@ export function renderQRPdf(data: string, opts: PdfOptions = {}): Uint8Array {
   const shape: ModuleShape = opts.shape ?? "square";
   const eye: EyeStyle | undefined = normalizeBranding({ eye: opts.eye }).eye;
   const quiet = 4;
-  const m = buildMatrix(data, opts.ecc ?? "M");
+  const lp = opts.logoPixels
+    ? { ...opts.logoPixels, ...clampLogo(opts.logoPixels.size, opts.logoPixels.pad) }
+    : null;
+  const m = buildMatrix(data, lp ? "H" : (opts.ecc ?? "M"));
+  const geo = lp ? logoGeometry(m.size, lp.size, lp.pad) : null;
   const T = m.size + quiet * 2;
   const L = frameLayout(T, opts);
   const widthPt = opts.widthPt ?? 288;
@@ -94,6 +104,7 @@ export function renderQRPdf(data: string, opts: PdfOptions = {}): Uint8Array {
   for (let row = 0; row < m.size; row++) {
     for (let col = 0; col < m.size; col++) {
       if (!m.get(row, col) || inFinder(row, col, m.size)) continue;
+      if (geo && underLogo(row, col, geo)) continue;
       const x = ox + col;
       const y = oy + row;
       if (shape === "dot") c += rr(x + 0.025, y + 0.025, 0.95, 0.95, 0.475);
@@ -112,6 +123,12 @@ export function renderQRPdf(data: string, opts: PdfOptions = {}): Uint8Array {
     c += rr(ex + 2, ey + 2, 3, 3, ri) + "f\n";
   }
 
+  if (lp && geo) {
+    c += `${rgb(bg)} rg\n${rr(ox + geo.box.x, oy + geo.box.y, geo.box.w, geo.box.w, 0.8)}f\n`;
+    const w = geo.image.w;
+    c += `q\n${n(w)} 0 0 ${n(-w)} ${n(ox + geo.image.x)} ${n(oy + geo.image.y + w)} cm\n/Im1 Do\nQ\n`;
+  }
+
   if (L.caption) {
     const k = L.caption;
     const x = k.cx - k.width / 2;
@@ -126,11 +143,22 @@ export function renderQRPdf(data: string, opts: PdfOptions = {}): Uint8Array {
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
     `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(widthPt)} ${n(heightPt)}] ` +
-      `/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>`,
+      `/Resources << /Font << /F1 4 0 R >>${lp ? " /XObject << /Im1 7 0 R >>" : ""} >> /Contents 5 0 R >>`,
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
     `<< /Length ${c.length} >>\nstream\n${c}endstream`,
     `<< /Title ${title} /Producer (Scanstone) >>`,
   ];
+  if (lp) {
+    // Hex-encoded so the whole file stays plain ASCII.
+    let hex = "";
+    for (const b of lp.rgb) hex += (b < 16 ? "0" : "") + b.toString(16);
+    hex += ">";
+    objects.push(
+      `<< /Type /XObject /Subtype /Image /Width ${lp.width} /Height ${lp.height} ` +
+        `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /ASCIIHexDecode /Length ${hex.length} >>\n` +
+        `stream\n${hex}\nendstream`,
+    );
+  }
   let pdf = "%PDF-1.4\n";
   const offsets: number[] = [];
   objects.forEach((body, i) => {

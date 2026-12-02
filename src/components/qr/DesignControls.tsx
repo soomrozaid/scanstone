@@ -231,7 +231,7 @@ export function DesignControls({
 
           {showUpgrade ? (
             <p role="status" className="text-sm text-ink-soft">
-              Frames, a short caption and different corner styles are part of
+              Frames, a short caption, different corner styles and a center logo are part of
               Pro. You can try them here.{" "}
               <Link href="/account#upgrade" className="text-verdigris-deep underline underline-offset-2">
                 Upgrade to save them on this code and download a print-ready PDF

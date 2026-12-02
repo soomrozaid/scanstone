@@ -20,6 +20,8 @@ import { ScanChart } from "@/components/analytics/ScanChart";
 import { BreakdownList } from "@/components/analytics/BreakdownList";
 import { renderBrandedSvg } from "@/lib/qr/branded-svg";
 import type { QRDesign } from "@/lib/validate";
+import { loadLogoHref } from "@/lib/qr/logo-server";
+import { withLogo } from "@/lib/qr/logo";
 
 export const metadata: Metadata = {
   title: "Code & link details",
@@ -81,6 +83,7 @@ export default async function CodeDetailPage({
   const rows: ScanRow[] = scans ?? [];
   const series = bucketByDay(rows, chartDays);
   const design = designSchema.parse(code.design ?? {});
+  const logoHref = await loadLogoHref(supabase, design.logo);
   const shortUrl = getShortUrl(code.slug);
   const countries = breakdown(rows, "country").map((b) => ({
     ...b,
@@ -131,7 +134,7 @@ export default async function CodeDetailPage({
             <div className="mx-auto max-w-60">
               <div data-testid="code-qr">
                 {/* live QR for this code */}
-                <CodeQR data={shortUrl} design={design} />
+                <CodeQR data={shortUrl} design={design} logoHref={logoHref} />
               </div>
             </div>
             <div className="mt-4">
@@ -141,6 +144,7 @@ export default async function CodeDetailPage({
                 filename={`scanstone-${code.slug}`}
                 svgAllowed={limits.svgDownload}
                 pdfAllowed={limits.brandedCodes}
+                logoHref={logoHref}
               />
             </div>
           </Card>
@@ -207,6 +211,7 @@ export default async function CodeDetailPage({
               <CodeForm
                 readOnly={readOnly}
                 isPro={isPro}
+                initialLogoHref={logoHref}
                 mode="edit"
                 initial={{
                   id: code.id,
@@ -224,8 +229,16 @@ export default async function CodeDetailPage({
   );
 }
 
-function CodeQR({ data, design }: { data: string; design: QRDesign }) {
-  const svg = renderBrandedSvg(data, design);
+function CodeQR({
+  data,
+  design,
+  logoHref,
+}: {
+  data: string;
+  design: QRDesign;
+  logoHref: string | null;
+}) {
+  const svg = renderBrandedSvg(data, withLogo(design, logoHref));
   return (
     <div
       className="overflow-hidden rounded-md border border-line bg-white"
