@@ -5,7 +5,9 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { limitsFor, PLANS } from "@/lib/plans";
-import { generateSlug } from "@/lib/slug";
+import { getShortUrl } from "@/lib/short-url";
+import { validateCustomSlug } from "@/lib/slug";
+import { insertRedirect, type RedirectDb } from "@/lib/insert-redirect";
 import {
   validateDestinationUrl,
   codeNameSchema,
@@ -56,6 +58,9 @@ async function createRedirect(
   );
   if (!dest.ok) return { error: dest.error };
 
+  const customSlug = validateCustomSlug(formData.get("slug"));
+  if (!customSlug.ok) return { error: customSlug.error };
+
   const suppliedName = String(formData.get("name") ?? "").trim();
   const name = codeNameSchema.safeParse(
     kind === "link" && !suppliedName
@@ -95,33 +100,31 @@ async function createRedirect(
     };
   }
 
-  // Insert with slug-collision retry.
-  let codeId: string | null = null;
-  for (let attempt = 0; attempt < 3 && !codeId; attempt++) {
-    const slug = generateSlug();
-    const { data, error } = await supabase
-      .from("qr_codes")
-      .insert({
-        user_id: user.id,
-        slug,
-        name: name.data,
-        destination_url: dest.url,
-        design,
-      })
-      .select("id")
-      .single();
-    if (data) codeId = data.id;
-    else if (error && error.code !== "23505") {
-      log("error", "code_create_failed", { code: error.code });
+  // Insert. A custom ending is tried once; a random one retries on collision.
+  const inserted = await insertRedirect(
+    supabase as unknown as RedirectDb,
+    {
+      user_id: user.id,
+      name: name.data,
+      destination_url: dest.url,
+      design,
+    },
+    customSlug.slug,
+  );
+  if (!inserted.ok) {
+    if (inserted.reason === "taken") {
       return {
-        error: `Couldn't create the ${kind === "link" ? "short URL" : "code"}. Try again.`,
+        error: `${getShortUrl(customSlug.slug ?? "").replace(/^https?:\/\//, "")} is already taken. Try another ending, or leave it blank for a random one.`,
       };
     }
-  }
-  if (!codeId)
+    if (inserted.dbCode) {
+      log("error", "code_create_failed", { code: inserted.dbCode });
+    }
     return {
       error: `Couldn't create the ${kind === "link" ? "short URL" : "code"}. Try again.`,
     };
+  }
+  const codeId = inserted.id;
 
   const headerList = await headers();
   const jar = await cookies();
