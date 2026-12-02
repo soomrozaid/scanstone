@@ -4,11 +4,13 @@ import { classifyUserAgent } from "@/lib/ua";
 import { log } from "@/lib/log";
 import { envServer } from "@/config/env.server";
 import { SLUG_PATTERN } from "@/lib/slug";
+import { tryAgainResponse } from "@/lib/redirect-lookup";
 import { effectiveRequestHost } from "@/lib/custom-domain/hostname";
 import { platformHostsFromEnv } from "@/lib/custom-domain/platform";
 import {
   decideRedirect,
   FOUND_REDIRECT_HEADERS,
+  type RedirectDecision,
 } from "@/lib/custom-domain/resolve";
 import {
   findCodeBySlug,
@@ -25,11 +27,9 @@ function notFoundResponse() {
   });
 }
 
-function responseFor(
-  decision: ReturnType<typeof decideRedirect>,
-): NextResponse {
+function responseFor(decision: RedirectDecision): Response {
   if (decision.type === "not-found") return notFoundResponse();
-  if (decision.type === "missing-code") {
+  if (decision.type === "missing-code" || decision.type === "unavailable") {
     return NextResponse.redirect(decision.location, 302);
   }
   return NextResponse.redirect(decision.location, {
@@ -42,11 +42,12 @@ function responseFor(
  * THE COVENANT LIVES HERE. This is the redirect fast path: look up the slug,
  * 302, and record the scan after the response is sent. No plan checks, no
  * entitlement gates, no cookies — a Scanstone redirect must never be blocked
- * by billing state.
+ * by billing state. Guest links with no disabled_at follow the same path.
  *
  * On scst.one and the app domain, slug lookup stays globally unique and the
  * missing-code fallback is unchanged. On a verified custom host, only that
- * owner's slugs resolve.
+ * owner's slugs resolve. A failed lookup (after one retry) shows a 503
+ * try-again page on every host; it never claims a working code is gone.
  */
 export async function GET(
   request: Request,
@@ -61,13 +62,20 @@ export async function GET(
     ...hosts,
   });
 
-  const admin = createSupabaseAdminClient();
   const appUrl = envServer.APP_URL;
 
   if (classification.kind === "platform" || classification.kind === "short") {
-    const code = SLUG_PATTERN.test(slug)
-      ? await findCodeBySlug(admin, slug)
-      : null;
+    if (!SLUG_PATTERN.test(slug)) {
+      return responseFor(
+        decideRedirect({ slug, hostKind: classification.kind, code: null, appUrl }),
+      );
+    }
+    const admin = createSupabaseAdminClient();
+    const code = await findCodeBySlug(admin, slug);
+    if (code === "error") {
+      log("error", "redirect_lookup_failed", { slug });
+      return tryAgainResponse();
+    }
     const decision = decideRedirect({
       slug,
       hostKind: classification.kind,
@@ -79,14 +87,24 @@ export async function GET(
   }
 
   if (classification.kind === "custom-candidate" && classification.hostname) {
-    const domain = await findVerifiedCustomDomain(
-      admin,
-      classification.hostname,
-    );
+    const admin = createSupabaseAdminClient();
+    const domain = await findVerifiedCustomDomain(admin, classification.hostname);
+    if (domain === "error") {
+      log("error", "custom_domain_lookup_failed", {
+        host: classification.hostname,
+      });
+      return tryAgainResponse();
+    }
     if (!domain) return notFoundResponse();
-    const code = SLUG_PATTERN.test(slug)
-      ? await findCodeBySlugForOwner(admin, slug, domain.user_id)
-      : null;
+    let code = null;
+    if (SLUG_PATTERN.test(slug)) {
+      const found = await findCodeBySlugForOwner(admin, slug, domain.user_id);
+      if (found === "error") {
+        log("error", "redirect_lookup_failed", { slug, custom: true });
+        return tryAgainResponse();
+      }
+      code = found;
+    }
     const decision = decideRedirect({
       slug,
       hostKind: "custom",
@@ -105,11 +123,12 @@ function maybeRecordScan(
   request: Request,
   admin: ReturnType<typeof createSupabaseAdminClient>,
   slug: string,
-  decision: ReturnType<typeof decideRedirect>,
+  decision: RedirectDecision,
 ) {
   if (decision.type !== "found") return;
   const codeId = decision.codeId;
   const headers = request.headers;
+  // Fire-and-forget scan recording — never blocks or breaks the redirect.
   after(async () => {
     try {
       const { device, os } = classifyUserAgent(headers.get("user-agent"));

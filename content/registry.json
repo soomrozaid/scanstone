@@ -7,6 +7,124 @@
     "date": "2026-07-24",
     "category": "Explainer",
     "featured": true,
-    "updated": "2026-11-04"
+    "updated": "2026-11-28"
+  },
+  {
+    "slug": "qr-code-stopped-working-how-to-fix",
+    "collection": "blog",
+    "title": "QR code stopped working? How to find the cause and fix it",
+    "description": "Scan it and look at what opens. Find out if the print, your website, or the QR company's redirect failed, and which fixes need a reprint.",
+    "date": "2026-11-13",
+    "category": "Rescue",
+    "updated": "2026-12-01"
+  },
+  {
+    "slug": "what-happens-to-qr-codes-when-you-cancel",
+    "collection": "blog",
+    "title": "What happens to your QR codes when you cancel? What 11 QR companies say",
+    "description": "Whether your printed codes keep working after a trial ends or you cancel depends on the company. Their own policies side by side, with sources.",
+    "date": "2026-11-14",
+    "category": "Comparison",
+    "updated": "2026-11-27"
+  },
+  {
+    "slug": "qr-code-1-dollar-trial-subscription",
+    "collection": "blog",
+    "title": "Paid $1 for a QR code, then charged again? How QR trial subscriptions work",
+    "description": "That $1 QR code was likely a 7-day trial that renews. How to cancel, ask for a refund, and what happens to the code you already printed.",
+    "date": "2026-11-15",
+    "category": "Rescue"
+  },
+  {
+    "slug": "bitly-qr-code-alternative",
+    "collection": "blog",
+    "title": "Bitly QR code alternative: Scanstone vs Bitly, side by side",
+    "description": "Bitly QR codes don't expire, but editing one starts at $120 a year with 5 changes a month. How Bitly and Scanstone compare on price, edits and cancelling.",
+    "date": "2026-11-16",
+    "category": "Comparison",
+    "updated": "2026-11-28"
+  },
+  {
+    "slug": "is-qr-code-generator-com-free",
+    "collection": "blog",
+    "title": "Is qr-code-generator.com free? QR Code Generator vs Scanstone",
+    "description": "Static codes are free. Dynamic codes get a 14-day trial, then switch off until you pay from $119.88 a year. Prices, cancelling, and a free alternative.",
+    "date": "2026-11-17",
+    "category": "Comparison"
+  },
+  {
+    "slug": "uniqode-alternative",
+    "collection": "blog",
+    "title": "Uniqode alternative: Scanstone vs Uniqode (Beaconstac), side by side",
+    "description": "Uniqode has no free editable codes: a 14-day trial, then plans from $108 a year with scan caps. How it compares with Scanstone on price, limits and cancelling.",
+    "date": "2026-11-18",
+    "category": "Comparison",
+    "updated": "2026-11-28"
+  },
+  {
+    "slug": "permanent-qr-code",
+    "collection": "blog",
+    "title": "Permanent QR code: how to make one that keeps working",
+    "description": "A QR code pattern never expires. What stops it is the address inside. Three ways to make a permanent QR code for free, and what to check before you print.",
+    "date": "2026-11-21",
+    "category": "Explainer",
+    "updated": "2026-12-01"
+  },
+  {
+    "slug": "qr-code-menu-complaints",
+    "collection": "blog",
+    "title": "Why people hate QR code menus, and how to fix yours",
+    "description": "Slow on bad signal, cookie banners, logins, no paper option. The common QR menu complaints and a plain fix for each, plus a two-minute check before service.",
+    "date": "2026-11-23",
+    "category": "Guide",
+    "updated": "2026-11-28"
+  },
+  {
+    "slug": "bitly-qr-code-ad-preview-page",
+    "collection": "blog",
+    "title": "Bitly QR code showing an ad? Why, and how to remove it",
+    "description": "Bitly puts a preview page with an ad in front of free-plan links and QR codes. How to tell which kind you have, what removes it, and when you must reprint.",
+    "date": "2026-11-24",
+    "category": "Rescue"
+  },
+  {
+    "slug": "qr-code-creator-charged-133",
+    "collection": "blog",
+    "title": "QR Code Creator charged you $133.20? Why, and what to do now",
+    "description": "QR Code Creator's $11.10 Basic plan is billed for a full year up front. How to turn off auto-renew, ask for a refund, and replace the code you printed.",
+    "date": "2026-11-26",
+    "category": "Rescue"
+  },
+  {
+    "slug": "is-it-safe-to-scan-a-qr-code",
+    "collection": "blog",
+    "title": "Is it safe to scan a QR code? What to check before you tap",
+    "description": "Scanning only reads the code. What to check before you tap, how to spot a sticker swap, and how businesses can make QR codes people trust.",
+    "date": "2026-11-27",
+    "category": "Guide"
+  },
+  {
+    "slug": "qr-code-with-chatgpt-claude-or-grok",
+    "collection": "blog",
+    "title": "How to make a QR code with ChatGPT, Claude or Grok that keeps working",
+    "description": "How to connect Scanstone to ChatGPT, Claude, Grok, Gemini or Cursor, or get a prefilled link, so your QR code keeps working and counts scans.",
+    "date": "2026-11-28",
+    "category": "Guide"
+  },
+  {
+    "slug": "best-qr-code-generator-for-restaurants",
+    "collection": "blog",
+    "title": "Best QR code generator for restaurants (2026): 10 compared",
+    "description": "Free dynamic codes, scan caps, prices and what happens when a trial ends or you stop paying, for 10 QR generators restaurants use. Sourced and dated.",
+    "date": "2026-11-29",
+    "category": "Comparison"
+  },
+  {
+    "slug": "qr-code-domain-expired",
+    "collection": "blog",
+    "title": "What happens to a QR code when its domain expires? The Xerox case",
+    "description": "An expired domain breaks every printed copy of a QR code, and a new owner gets every scan. What happened to Xerox's labels and how to keep your codes safe.",
+    "date": "2026-12-01",
+    "category": "Guide"
   }
 ]

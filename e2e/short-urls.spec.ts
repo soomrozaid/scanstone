@@ -6,6 +6,7 @@ import {
   type TestUser,
 } from "./helpers";
 import { generateSlug } from "../src/lib/slug";
+import { PLANS } from "../src/lib/plans";
 
 test.describe("short URLs", () => {
   let user: TestUser;
@@ -111,7 +112,7 @@ test.describe("short URLs", () => {
     await expect(page.getByTestId("short-url")).toHaveText(shortUrl);
 
     await page.goto("/dashboard");
-    await expect(page.getByText("1 of 3 codes and short URLs")).toBeVisible();
+    await expect(page.getByText(`1 of ${PLANS.free.maxCodes} codes and short URLs`)).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "example.com", exact: true }),
     ).toBeVisible();
@@ -171,7 +172,7 @@ test.describe("short URLs", () => {
     const { error } = await adminClient()
       .from("qr_codes")
       .insert(
-        Array.from({ length: 3 }, () => ({
+        Array.from({ length: PLANS.free.maxCodes }, () => ({
           user_id: user.id,
           slug: generateSlug(),
           name: "Existing QR code",
@@ -184,13 +185,13 @@ test.describe("short URLs", () => {
       .fill("https://example.com/over-limit");
     await page.getByRole("button", { name: "Create short URL" }).click();
     await expect(page.locator("form").getByRole("alert")).toContainText(
-      "used all 3 free codes and short URLs",
+      `used all ${PLANS.free.maxCodes} free codes and short URLs`,
     );
     const { data } = await adminClient()
       .from("qr_codes")
       .select("slug")
       .eq("user_id", user.id);
-    expect(data).toHaveLength(3);
+    expect(data).toHaveLength(PLANS.free.maxCodes);
     expect(
       (await request.get(`/r/${data![0]!.slug}`, { maxRedirects: 0 })).headers()
         .location,

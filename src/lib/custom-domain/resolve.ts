@@ -12,6 +12,7 @@ import type { HostKind } from "./hostname";
  */
 
 export const MISSING_CODE_PATH = "/?missing-code=1";
+export const UNAVAILABLE_PATH = "/link-unavailable";
 
 export const FOUND_REDIRECT_HEADERS = {
   "cache-control": "no-store",
@@ -21,7 +22,10 @@ export const FOUND_REDIRECT_HEADERS = {
 export interface RedirectCode {
   id: string;
   destination_url: string;
-  user_id: string;
+  /** Null for unclaimed guest links (never match a custom domain owner). */
+  user_id: string | null;
+  /** Set when an operator disabled the slug for abuse. */
+  disabled_at?: string | null;
 }
 
 export type RedirectDecision =
@@ -35,6 +39,11 @@ export type RedirectDecision =
     }
   | {
       type: "missing-code";
+      status: 302;
+      location: string;
+    }
+  | {
+      type: "unavailable";
       status: 302;
       location: string;
     }
@@ -65,6 +74,11 @@ export function decideRedirect(input: ResolveRedirectInput): RedirectDecision {
     status: 302,
     location: `${appUrl.replace(/\/+$/, "")}${MISSING_CODE_PATH}`,
   };
+  const unavailable: RedirectDecision = {
+    type: "unavailable",
+    status: 302,
+    location: `${appUrl.replace(/\/+$/, "")}${UNAVAILABLE_PATH}`,
+  };
 
   if (hostKind === "invalid" || hostKind === "unknown") {
     return { type: "not-found", status: 404 };
@@ -80,6 +94,7 @@ export function decideRedirect(input: ResolveRedirectInput): RedirectDecision {
     if (code.user_id !== domainOwnerId) {
       return { type: "not-found", status: 404 };
     }
+    if (code.disabled_at) return unavailable;
     return {
       type: "found",
       status: 302,
@@ -94,6 +109,7 @@ export function decideRedirect(input: ResolveRedirectInput): RedirectDecision {
   if (!SLUG_PATTERN.test(slug) || !code) {
     return missing;
   }
+  if (code.disabled_at) return unavailable;
   return {
     type: "found",
     status: 302,

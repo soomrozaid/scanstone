@@ -2,20 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { limitsFor } from "@/lib/plans";
+import { limitsFor, PLANS } from "@/lib/plans";
 import { getShortUrl } from "@/lib/short-url";
 import { getCustomUrl } from "@/lib/custom-domain/resolve";
 import { Card, ButtonLink, Badge } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
 import { designSchema } from "@/lib/validate";
 import { CopyUrlButton } from "@/components/dashboard/CopyUrlButton";
+import { PendingDestinationBanner } from "@/components/dashboard/PendingDestinationBanner";
 
 export const metadata: Metadata = {
   title: "Your codes & links",
   robots: { index: false },
 };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ claimed?: string }>;
+}) {
+  const claimedRaw = Number((await searchParams).claimed);
+  const claimed = Number.isInteger(claimedRaw) && claimedRaw > 0 && claimedRaw <= 100 ? claimedRaw : 0;
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -58,6 +65,9 @@ export default async function DashboardPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
+          <ButtonLink href="/dashboard/static" variant="ghost">
+            + Static QR code
+          </ButtonLink>
           <ButtonLink href="/dashboard/shorten" variant="ghost">
             + New short URL
           </ButtonLink>
@@ -67,8 +77,32 @@ export default async function DashboardPage() {
         </div>
       </div>
 
+      <PendingDestinationBanner />
+
+      {claimed ? (
+        <Card className="mt-6 border-verdigris/40 bg-verdigris/5 p-4 sm:p-5">
+          <p className="text-sm text-verdigris-deep" data-testid="claimed-banner">
+            <strong>
+              Saved {claimed} {claimed === 1 ? "code" : "codes"} to your account.
+            </strong>{" "}
+            The short links and scan counts are unchanged.
+          </p>
+        </Card>
+      ) : null}
+
+      {used > limits.maxCodes ? (
+        <Card className="mt-6 border-copper/40 p-4 sm:p-5">
+          <p className="text-sm font-medium">You have more links than your plan includes</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+            Guest links you saved put you over the free plan&apos;s {limits.maxCodes}{" "}
+            codes. They keep working, but destinations are read-only until you
+            delete one or upgrade to Pro.
+          </p>
+        </Card>
+      ) : null}
+
       {used === 0 ? (
-        <Card className="mt-8 p-10 text-center">
+        <Card className="mt-8 p-6 text-center sm:p-10">
           <div className="mx-auto max-w-md">
             <h2 className="engraved text-xl font-semibold">
               Create your first code or short URL
@@ -78,15 +112,42 @@ export default async function DashboardPage() {
               or a portfolio, then change the destination any time. Your link
               and printed code keep working.
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/dashboard/shorten" variant="ghost">
-                Create a short URL
-              </ButtonLink>
-              <ButtonLink href="/dashboard/new">
-                Create a dynamic code
-              </ButtonLink>
-            </div>
           </div>
+          <ul className="mx-auto mt-6 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
+            {[
+              {
+                href: "/dashboard/new",
+                label: "Create a dynamic code",
+                body: `A QR code you can point somewhere else after you print it. Uses 1 of your ${limits.maxCodes}.`,
+                accent: true,
+              },
+              {
+                href: "/dashboard/shorten",
+                label: "Create a short URL",
+                body: `A scst.one link to share or type. You can change where it goes. Uses 1 of your ${limits.maxCodes}.`,
+                accent: false,
+              },
+              {
+                href: "/dashboard/static",
+                label: "Make a static QR code",
+                body: "The link sits inside the pattern, so it can't be edited later. Free, unlimited, not saved here.",
+                accent: false,
+              },
+            ].map((o) => (
+              <li key={o.href} className="flex flex-col rounded-2xl border border-line p-4">
+                <p className="text-sm leading-relaxed text-ink-soft">{o.body}</p>
+                <div className="mt-auto pt-4">
+                  <ButtonLink
+                    href={o.href}
+                    variant={o.accent ? undefined : "ghost"}
+                    className="w-full"
+                  >
+                    {o.label}
+                  </ButtonLink>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Card>
       ) : (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -136,7 +197,7 @@ export default async function DashboardPage() {
         </ul>
       )}
 
-      {used >= limits.maxCodes && limits.maxCodes <= 3 ? (
+      {used >= limits.maxCodes && limits.maxCodes === PLANS.free.maxCodes ? (
         <Card className="mt-6 flex flex-wrap items-center justify-between gap-3 border-copper/40 bg-copper/5 p-5">
           <p className="text-sm text-ink-soft">
             You&apos;ve used all {limits.maxCodes} free codes and short URLs.

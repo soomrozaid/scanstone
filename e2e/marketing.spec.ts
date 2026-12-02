@@ -25,17 +25,18 @@ test("landing page communicates the value proposition @smoke", async ({
   const errors = collectConsoleErrors(page);
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Print it once/i }),
+    page.getByRole("heading", { name: /Make a QR code or a short link/i }),
   ).toBeVisible();
+  await expect(page.getByTestId("home-tool")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create QR code" })).toBeVisible();
+  await expect(page.getByLabel("Your link")).toBeVisible();
   await expect(
     page.getByText(/Cancelling never stops your redirects/i),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Start free/i }).first(),
   ).toBeVisible();
-  // hero visual mounts (canvas or fallback)
-  await expect(page.getByTestId("hero-visual")).toBeVisible();
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(500);
   expect(realErrors(errors)).toEqual([]);
 });
 
@@ -52,7 +53,7 @@ test("free generator produces a QR and downloads PNG @smoke", async ({
 }) => {
   await page.goto("/qr-code-generator");
   await expect(
-    page.getByRole("heading", { name: /Free QR code generator/i }),
+    page.getByRole("heading", { name: /Free permanent QR code generator/i }),
   ).toBeVisible();
   await page.getByLabel("Destination link").fill("https://example.com/menu");
   // preview should render an SVG QR
@@ -90,10 +91,14 @@ test("pricing page states the covenant @smoke", async ({ page }) => {
 
 test("demo page shows live analytics @smoke", async ({ page }) => {
   await page.goto("/demo");
-  await expect(
-    page.getByRole("heading", { name: /This is a real code/i }),
-  ).toBeVisible();
-  await expect(page.getByText(/scans all-time/i)).toBeVisible();
+  const live = page.getByRole("heading", { name: /This is a real code/i });
+  const resting = page.getByRole("heading", { name: /The live demo is resting/i });
+  await expect(live.or(resting)).toBeVisible();
+  if (await live.isVisible()) {
+    await expect(page.getByText(/scans all-time/i)).toBeVisible();
+  } else {
+    await expect(page.getByText(/sample data/i).first()).toBeVisible();
+  }
 });
 
 test("legal pages exist @smoke", async ({ page }) => {
@@ -120,23 +125,59 @@ test("seo plumbing responds @smoke", async ({ request }) => {
   expect(og.headers()["content-type"]).toContain("image/png");
 });
 
-test("landing is usable on mobile @mobile @smoke", async ({ page }) => {
-  const errors = collectConsoleErrors(page);
+test("homepage tool sits above the fold on a phone-sized screen @smoke", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Print it once/i }),
+    page.getByRole("heading", { name: /Make a QR code or a short link/i }),
   ).toBeVisible();
-  // no horizontal overflow
   const overflow = await page.evaluate(
     () =>
       document.documentElement.scrollWidth -
       document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(1);
+  const urlBox = await page.getByLabel("Your link").boundingBox();
+  const buttonBox = await page
+    .getByRole("button", { name: "Create QR code" })
+    .boundingBox();
+  expect(urlBox).toBeTruthy();
+  expect(buttonBox).toBeTruthy();
+  expect((urlBox?.y ?? 0) + (urlBox?.height ?? 0)).toBeLessThanOrEqual(844);
+  expect((buttonBox?.y ?? 0) + (buttonBox?.height ?? 0)).toBeLessThanOrEqual(
+    844,
+  );
+});
+
+test("landing is usable on mobile @mobile @smoke", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("/");
   await expect(
-    page.getByRole("link", { name: /Start free/i }).first(),
+    page.getByRole("heading", { name: /Make a QR code or a short link/i }),
   ).toBeVisible();
-  await page.waitForTimeout(1200);
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+  const viewport = page.viewportSize();
+  if (!viewport) throw new Error("missing viewport");
+  const urlBox = await page.getByLabel("Your link").boundingBox();
+  const buttonBox = await page
+    .getByRole("button", { name: "Create QR code" })
+    .boundingBox();
+  expect(urlBox).toBeTruthy();
+  expect(buttonBox).toBeTruthy();
+  expect((urlBox?.y ?? 0) + (urlBox?.height ?? 0)).toBeLessThanOrEqual(
+    viewport.height,
+  );
+  expect((buttonBox?.y ?? 0) + (buttonBox?.height ?? 0)).toBeLessThanOrEqual(
+    viewport.height,
+  );
+  await page.waitForTimeout(300);
   expect(realErrors(errors)).toEqual([]);
 });
 
@@ -159,44 +200,90 @@ test("reduced motion falls back gracefully", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Print it once/i }),
+    page.getByRole("heading", { name: /Make a QR code or a short link/i }),
   ).toBeVisible();
-  await expect(page.getByTestId("hero-visual")).toBeVisible();
+  await expect(page.getByTestId("home-tool")).toBeVisible();
   await context.close();
 });
 
 test("keyboard navigation reaches primary CTA", async ({ page }) => {
   await page.goto("/");
-  // Tab through header links to the CTA
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 16; i++) {
     await page.keyboard.press("Tab");
-    const focused = await page.evaluate(
-      () => document.activeElement?.textContent ?? "",
-    );
-    if (/Start free/.test(focused)) return;
+    const focused = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      return {
+        text: el?.textContent ?? "",
+        id: el?.id ?? "",
+        name: el?.getAttribute("aria-label") ?? "",
+      };
+    });
+    if (
+      focused.id === "home-tool-url" ||
+      /Create QR code/.test(focused.text) ||
+      /QR code/.test(focused.text)
+    ) {
+      return;
+    }
   }
-  throw new Error("CTA not reachable by keyboard");
+  throw new Error("Homepage tool not reachable by keyboard");
 });
 
-test("menu preview changes the example without changing the QR @mobile @smoke", async ({
+test("homepage tool makes a static QR without an account @mobile @smoke", async ({
   page,
 }) => {
   await page.goto("/");
-  const preview = page.getByTestId("hero-visual");
-  const before = await preview.locator("svg").innerHTML();
-  await preview.getByRole("button", { name: "Summer menu" }).click();
+  const tool = page.getByTestId("home-tool");
+  await tool.getByLabel("Your link").fill("https://example.com/menu");
+  await tool.getByRole("button", { name: "Create QR code" }).click();
   await expect(
-    preview.getByRole("button", { name: "Summer menu" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await expect(
-    preview.getByText("→ Summer menu. Same printed QR code."),
+    tool.locator("svg[role='img'][aria-label='QR code']").first(),
   ).toBeVisible();
-  expect(await preview.locator("svg").innerHTML()).toBe(before);
-  await page.getByRole("link", { name: /Start free —/ }).click();
-  await expect(page).toHaveURL(/\/signup$/);
+  const downloadPromise = page.waitForEvent("download");
+  await tool.getByRole("button", { name: "Download PNG" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("scanstone-qr.png");
   await expect(
-    page.getByRole("heading", { name: "Create your account" }),
+    tool.getByText(/holds your link itself, with nothing in between/i),
   ).toBeVisible();
+  await expect(
+    tool.getByRole("link", { name: /Create a free account/i }),
+  ).toHaveAttribute("href", "/signup");
+});
+
+test("homepage short link tab shows a notice modal before creating a guest link @smoke", async ({
+  page,
+}) => {
+  await page.goto("/#short-link");
+  const tool = page.getByTestId("home-tool");
+  await expect(tool.getByRole("tab", { name: "Short link" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await tool
+    .getByLabel("Your link")
+    .fill("https://example.com/summer-menu");
+  await tool.getByRole("button", { name: "Create short link" }).click();
+  const dialog = page.getByRole("dialog", { name: "Keep this link safe" });
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByText(/without an account it's hard for us to keep our promise/i),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "Create a free account" }),
+  ).toHaveAttribute("href", /\/signup/);
+  const continueBtn = dialog.getByRole("button", {
+    name: "Continue without an account",
+  });
+  await expect(continueBtn).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
+  await tool.getByRole("button", { name: "Create short link" }).click();
+  await expect(dialog).toBeVisible();
+  await expect(continueBtn).toBeDisabled();
+  await dialog.getByRole("checkbox").check();
+  await expect(continueBtn).toBeEnabled();
 });
 
 test("restaurant page is discoverable and offers a working free tool @mobile @smoke", async ({
@@ -204,7 +291,7 @@ test("restaurant page is discoverable and offers a working free tool @mobile @sm
   request,
 }) => {
   await page.goto("/restaurant-menu-qr-code");
-  await expect(page).toHaveTitle(/Restaurant Menu QR Codes/);
+  await expect(page).toHaveTitle(/Restaurant Menu QR Code/);
   await expect(page.locator("h1")).toHaveText(
     "Change the menu.Keep the QR code.",
   );
@@ -244,4 +331,116 @@ test("restaurant page is discoverable and offers a working free tool @mobile @sm
   await expect(
     page.getByRole("button", { name: "PNG", exact: true }),
   ).toBeEnabled();
+});
+
+test("phone header menu reaches pricing @mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("link", { name: "Pricing" }).first().click();
+  await expect(page).toHaveURL(/\/pricing$/);
+  await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+});
+
+test("a missing code explains itself instead of a bare homepage @smoke", async ({
+  page,
+}) => {
+  await page.goto("/?missing-code=1");
+  await expect(page.getByTestId("missing-code-notice")).toContainText(
+    "isn't active",
+  );
+  await page.goto("/");
+  await expect(page.getByTestId("missing-code-notice")).toHaveCount(0);
+});
+
+test("a prefilled generator link fills the destination and shows a preview @smoke", async ({
+  page,
+}) => {
+  await page.goto(
+    "/qr-code-generator?url=" + encodeURIComponent("https://example.com/menu"),
+  );
+  await expect(page.getByLabel("Destination link")).toHaveValue(
+    "https://example.com/menu",
+  );
+  await expect(
+    page.locator("svg[role='img'][aria-label='QR code']").first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "PNG", exact: true }),
+  ).toBeEnabled();
+});
+
+test("an unsafe prefilled url is ignored @smoke", async ({ page }) => {
+  await page.goto("/qr-code-generator?url=javascript:alert(1)");
+  await expect(page.getByLabel("Destination link")).toHaveValue("");
+  await expect(
+    page.getByRole("button", { name: "PNG", exact: true }),
+  ).toBeDisabled();
+});
+
+test("a prefilled short-link URL fills the form and does not create a guest link @smoke", async ({
+  page,
+}) => {
+  await page.goto(
+    "/?url=" + encodeURIComponent("https://example.com/menu") + "#short-link",
+  );
+  const tool = page.getByTestId("home-tool");
+  await expect(tool.getByRole("tab", { name: "Short link" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(tool.getByLabel("Your link")).toHaveValue(
+    "https://example.com/menu",
+  );
+  await expect(
+    page.getByRole("dialog", { name: "Keep this link safe" }),
+  ).toHaveCount(0);
+  await expect(page.getByTestId("guest-short-url")).toHaveCount(0);
+  await tool.getByRole("button", { name: "Create short link" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Keep this link safe" }),
+  ).toBeVisible();
+});
+
+test("the AI assistants page and guide are public @smoke", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/ai");
+  await expect(
+    page.getByRole("heading", { name: "For AI assistants", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText(/qr-code-generator\?url=/)).toBeVisible();
+  await expect(page.getByText(/#short-link/)).toBeVisible();
+  await expect(page.getByText(/\/api\/mcp$/).first()).toBeVisible();
+  await page.goto("/blog/qr-code-with-chatgpt-claude-or-grok");
+  await expect(page.locator("h1")).toContainText(
+    "How to make a QR code with ChatGPT, Claude or Grok",
+  );
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/ai");
+  expect(sitemap).toContain("/blog/qr-code-with-chatgpt-claude-or-grok");
+  const llms = await (await request.get("/llms.txt")).text();
+  expect(llms).toContain("For AI assistants");
+  expect(llms).toContain("/qr-code-generator?url=");
+});
+
+test("URL shortener page opens on the Short link tab and is in the sitemap", async ({ page, request }) => {
+  await page.goto("/url-shortener");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Shorten a link.");
+  const tool = page.getByTestId("home-tool");
+  await expect(tool.getByRole("tab", { name: "Short link" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page.getByRole("heading", { name: "Do scst.one links expire?" })).toBeVisible();
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/url-shortener");
+  expect(await (await request.get("/llms.txt")).text()).toContain("/url-shortener");
 });

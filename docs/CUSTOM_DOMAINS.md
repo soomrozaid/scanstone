@@ -100,7 +100,7 @@ After merge approval, from a linked Supabase CLI:
 
 `supabase db push --linked --yes`
 
-The file is `supabase/migrations/20261113000001_custom_domains.sql`. It is additive: one new table, indexes, RLS, and a trigger. It does not change `qr_codes`, `profiles`, or redirect data.
+The file is `supabase/migrations/20261202000001_custom_domains.sql`. It is additive: one new table, indexes, RLS, and a trigger. It does not change `qr_codes`, `profiles`, or redirect data.
 
 ## Open questions for Zaid
 

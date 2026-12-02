@@ -21,8 +21,11 @@ const DEFAULT_DESIGN: QRDesign = {
 export function CodeForm({
   mode,
   initial,
+  initialDestination = "",
+  readOnly = false,
 }: {
   mode: "create" | "edit";
+  readOnly?: boolean;
   initial?: {
     id: string;
     name: string;
@@ -30,6 +33,7 @@ export function CodeForm({
     design: QRDesign;
     slug: string;
   };
+  initialDestination?: string;
 }) {
   const [design, setDesign] = useState<QRDesign>(
     initial?.design ?? DEFAULT_DESIGN,
@@ -68,10 +72,13 @@ export function CodeForm({
           <Input
             id="destination_url"
             name="destination_url"
-            type="url"
+            type="text"
             inputMode="url"
-            defaultValue={initial?.destination_url}
-            placeholder="https://example.com/menu"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            defaultValue={initial?.destination_url || initialDestination}
+            placeholder="example.com/menu"
             required
           />
           <p className="mt-1.5 text-xs text-ink-faint">
@@ -82,6 +89,12 @@ export function CodeForm({
 
         <DesignControls design={design} onChange={setDesign} />
 
+        {readOnly ? (
+          <p role="status" className="text-sm text-ink-soft">
+            This destination is read-only until you delete a code or upgrade.
+            The link itself keeps working.
+          </p>
+        ) : null}
         <FieldError>{state?.error}</FieldError>
         {state?.ok && !pending ? (
           <p role="status" className="text-sm text-verdigris-deep">
@@ -89,7 +102,7 @@ export function CodeForm({
           </p>
         ) : null}
 
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending || readOnly}>
           {pending
             ? mode === "create"
               ? "Carving…"

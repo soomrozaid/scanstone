@@ -5,6 +5,7 @@ import { platformHostsFromEnv } from "@/lib/custom-domain/platform";
 import { customHostPathAction } from "@/lib/custom-domain/resolve";
 import { findVerifiedCustomDomain } from "@/lib/custom-domain/lookup";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { tryAgainResponse } from "@/lib/redirect-lookup";
 
 /**
  * Refreshes the Supabase session cookie on navigation and guards /dashboard
@@ -40,11 +41,10 @@ async function routeCustomHost(request: NextRequest, hostname: string) {
       hostname,
     );
   } catch {
-    return new NextResponse("Service Unavailable", {
-      status: 503,
-      headers: { "content-type": "text/plain; charset=utf-8" },
-    });
+    domain = "error" as const;
   }
+  // A database hiccup must not look like "this domain is not ours".
+  if (domain === "error") return tryAgainResponse();
   if (!domain) return notFoundResponse();
 
   const action = customHostPathAction(request.nextUrl.pathname);
@@ -104,7 +104,9 @@ async function maybeGuardAppRoutes(request: NextRequest) {
   if (!user && isProtected) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.searchParams.set("next", path);
+    // Keep the query (e.g. /account/upgrade?plan=yearly) so it survives login.
+    url.search = "";
+    url.searchParams.set("next", `${path}${request.nextUrl.search}`);
     return NextResponse.redirect(url);
   }
 

@@ -1,5 +1,13 @@
 Some QR codes stop working after a free trial because they contain a provider’s redirect link, and the provider deactivates that link when the trial ends. A static QR pattern has no trial expiry, although the website it points to can still disappear. Before printing, check which kind of code you created and what the provider’s cancellation policy actually says.
 
+## Key facts
+
+- A QR code's printed pattern has no expiry date. A code "expires" when the company behind a dynamic code switches off its redirect, usually when a free trial ends or a plan lapses.
+- A static code holds your link in the pattern and needs no account to keep working, as long as the page it opens stays online.
+- A dynamic code holds a short link on the QR company's domain. That's what lets you edit it after printing, and also what lets the company turn it off.
+- QRCG by Bitly (qr-code-generator.com) says in its help center that dynamic codes made during its 14-day free trial are deactivated when the trial ends.
+- Before you print, scan a sample and read the address it shows. Your own website means a static code; a short link on another company's domain means you depend on that company's policy.
+
 ## What expires: the redirect, not the printed pattern
 
 A static QR code stores its content directly. For a menu URL, the pattern contains that URL; a compatible phone reads it and opens the website. The QR generator does not need to operate a separate redirect for the scan to work. If you own the menu URL and keep it available, you can change the menu content at that address without changing the QR code.
@@ -28,7 +36,7 @@ For a restaurant, the [menu QR code guide](/restaurant-menu-qr-code) walks throu
 
 ## If your printed code has already stopped working
 
-First distinguish a scanning failure from a destination failure. If the camera cannot read the pattern, check print quality, contrast, damage, and lighting. If it reads the URL but the page fails, open that URL directly and check your website, permissions, and redirect provider.
+For a full step-by-step check, see [QR code stopped working? How to find the cause and fix it](/blog/qr-code-stopped-working-how-to-fix). In short, first distinguish a scanning failure from a destination failure. If the camera cannot read the pattern, check print quality, contrast, damage, and lighting. If it reads the URL but the page fails, open that URL directly and check your website, permissions, and redirect provider.
 
 If a provider reports an expired trial, follow its documented reactivation process. QRCG by Bitly’s [reactivation instructions](https://support.qr-code-generator.com/hc/en-us/articles/7665090677005-How-can-I-reactivate-my-QR-Codes) say to upgrade the original account. They also explain that creating a new account or generating another code with the same content does not reactivate the original.
 
@@ -36,10 +44,10 @@ A new QR generator cannot change the pattern already on your table cards. Unless
 
 ## Choosing a setup you can maintain
 
-A static code is a good fit when you control a stable destination and do not need scan analytics. A dynamic service is useful when destinations may move or you want to compare scans across placements. Evaluate the cancellation policy alongside those features.
+A static code is a good fit when you control a stable destination and do not need scan analytics. Our guide to [making a permanent QR code](/blog/permanent-qr-code) covers three setups, including an editable code on your own domain with no QR company involved. A dynamic service is useful when destinations may move or you want to compare scans across placements. Evaluate the cancellation policy alongside those features. Here is [what 11 QR companies say happens to your codes when you cancel](/blog/what-happens-to-qr-codes-when-you-cancel). If you paid a dollar to download a code and then got a bigger charge, see [how QR trial subscriptions work and how to stop them](/blog/qr-code-1-dollar-trial-subscription).
 
-[Scanstone’s free static generator](/qr-code-generator) produces PNG and SVG codes without an account. For editable codes and short links, the free account includes 3 in total. Its [redirect policy](/terms) does not disable existing redirects because of cancellation, downgrade, or plan limits; [paid plans](/pricing) add capacity and reporting features. Deleting a code or account still removes its redirects, and both the redirect service and the destination must remain available.
+[Scanstone’s free static generator](/qr-code-generator) produces PNG and SVG codes without an account. For editable codes and short links, the free account includes 10 in total. Its [redirect policy](/terms) does not disable existing redirects because of cancellation, downgrade, or plan limits; [paid plans](/pricing) add capacity and reporting features. Deleting a code or account still removes its redirects, and both the redirect service and the destination must remain available.
 
 Choose the workflow that fits what you print, test a sample, and keep the destination maintained. That preparation matters more than a broad promise that a code will “last forever.”
 
-_Sources: [QRCG by Bitly — trial deactivation policy](https://support.qr-code-generator.com/hc/en-us/articles/7665013224205-I-received-a-message-saying-that-my-QR-Codes-will-be-deactivated-What-does-that-mean) and [reactivation instructions](https://support.qr-code-generator.com/hc/en-us/articles/7665090677005-How-can-I-reactivate-my-QR-Codes), checked November 4, 2026. Product limits checked against Scanstone’s current implementation on the same date._
+_Sources: [QRCG by Bitly trial deactivation policy](https://support.qr-code-generator.com/hc/en-us/articles/7665013224205-I-received-a-message-saying-that-my-QR-Codes-will-be-deactivated-What-does-that-mean) and [reactivation instructions](https://support.qr-code-generator.com/hc/en-us/articles/7665090677005-How-can-I-reactivate-my-QR-Codes), checked November 4, 2026. Product limits checked against Scanstone’s current implementation on the same date._

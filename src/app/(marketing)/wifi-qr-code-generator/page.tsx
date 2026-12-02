@@ -1,30 +1,63 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolPage } from "@/components/site/ToolPage";
 import { StaticGenerator } from "@/components/free-tool/StaticGenerator";
 
 export const metadata: Metadata = {
-  title: "Free WiFi QR Code Generator — Guests Scan and Join, No Typing",
+  title: "WiFi QR Code Generator: Free Printable Sign, No Sign-Up",
   description:
-    "Create a free WiFi QR code: guests point their camera and join your network instantly. No account, no expiration, password never leaves your device. PNG & SVG.",
+    "Make a free WiFi QR code and print a 4 x 6 scan-to-join sign with the network name and password. No sign-up, no watermark, never expires. Made in your browser.",
   alternates: { canonical: "/wifi-qr-code-generator" },
 };
 
 const FAQS = [
   {
     q: "How does a WiFi QR code work?",
-    a: "The code embeds your network name and password in a standard format (WIFI:). iPhones and Android phones recognize it natively: point the camera, tap the prompt, and the device joins — no typing, no app.",
+    a: "The code embeds your network name and password in a standard format (WIFI:). iPhones and Android phones recognize it natively: point the camera, tap the prompt, and the device joins. No typing, no app.",
   },
   {
     q: "Is my WiFi password sent to your servers?",
     a: "No. This generator runs entirely in your browser. The password is encoded into the image on your device and never transmitted to us.",
   },
   {
+    q: "Does a WiFi QR code expire?",
+    a: "No. The network name and password are stored in the image itself, so there is nothing for us or anyone else to switch off. It keeps working until you change the network name or password.",
+  },
+  {
     q: "Does the code stop working if I change my password?",
-    a: "The printed code always contains the credentials it was made with — so if you change your password, print a new code. (Codes never expire on their own.)",
+    a: "Yes. The printed code holds the password it was made with, so after you change the password or rename the network, make a new code and replace the old prints. A WiFi code can't be edited after printing.",
+  },
+  {
+    q: "Does it work on iPhone and Android?",
+    a: "Yes. iPhones and recent Android phones read WiFi codes with the built-in camera and show a prompt to join. Some older Android phones need the QR mode in the camera app or Google Lens.",
+  },
+  {
+    q: "Is it safe to put my WiFi code on a wall?",
+    a: "Anyone who scans or photographs the code can read the password, the same as if you wrote it on the sign. For a café, office or rental, use a guest network so your main network stays private, and change its password when you want to cut access.",
+  },
+  {
+    q: "Can I make a code for a network with no password?",
+    a: "Yes. Leave the password empty or pick None (open network), and the code holds only the network name.",
+  },
+  {
+    q: "Does it work for a hidden network?",
+    a: "Yes. Tick Hidden network before you download. The code then tells the phone the network doesn't broadcast its name, so it can join even though the name isn't in the WiFi list.",
+  },
+  {
+    q: "Can I print a WiFi sign with the password on it?",
+    a: "Yes. Under the code, Print a WiFi sign makes a 4 x 6 inch card with a headline, the code, the network name and the password written out, for laptops, TVs and game consoles that can't scan. Untick the password line if you'd rather not print it. Print it, save it as a PDF, or download a PNG. Two signs fit on a letter page.",
+  },
+  {
+    q: "How big should I print a WiFi QR code?",
+    a: "On the 4 x 6 sign the code is about 2.5 inches wide, which scans easily from a table or counter. For a wall sign people read from across a room, print it bigger or download the SVG, which stays sharp at any size. Always scan a test print with your own phone first.",
+  },
+  {
+    q: "Is it really free? Is there a watermark?",
+    a: "Free, with no account and no watermark. Download a PNG for screens and small prints, an SVG for print shops and large signs, or print the ready-made sign.",
   },
   {
     q: "Where do people put these?",
-    a: "Table tents and menus in cafés, guest-room welcome cards, waiting rooms, coworking desks, Airbnb binders — anywhere guests ask 'what's the WiFi?'",
+    a: "Table tents and menus in cafés, guest-room welcome cards, waiting rooms, coworking desks, Airbnb binders. Anywhere guests ask 'what's the WiFi?'",
   },
 ];
 
@@ -48,56 +81,37 @@ function JsonLd() {
 
 export default function WifiQRPage() {
   return (
-    <main id="main" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <>
       <JsonLd />
-      <div className="max-w-2xl">
-        <h1 className="engraved text-3xl font-semibold sm:text-4xl">
-          WiFi QR code generator — free, private, permanent
-        </h1>
-        <p className="mt-3 leading-relaxed text-ink-soft">
-          Stop spelling out your WiFi password. Guests scan, tap, and
-          they&apos;re on. Generated entirely in your browser — the password
-          never touches our servers — and like every static code, it never
-          expires.
-        </p>
-      </div>
-
-      <div className="mt-10">
-        <StaticGenerator initialMode="wifi" />
-      </div>
-
-      <section className="mt-16 max-w-2xl" aria-labelledby="wifi-faq">
-        <h2 id="wifi-faq" className="engraved text-2xl font-semibold">
-          Straight answers
-        </h2>
-        <dl className="mt-6 space-y-5">
-          {FAQS.map((f) => (
-            <div key={f.q} className="border-b border-line pb-5">
-              <dt className="font-medium">{f.q}</dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                {f.a}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-8 text-sm text-ink-soft">
-          Also useful: the{" "}
-          <Link
-            href="/qr-code-generator"
-            className="text-verdigris-deep underline"
-          >
-            general QR generator
-          </Link>{" "}
-          for links and text, or{" "}
-          <Link
-            href="/vcard-qr-code-generator"
-            className="text-verdigris-deep underline"
-          >
-            contact-card codes
-          </Link>{" "}
-          for business cards.
-        </p>
-      </section>
-    </main>
+      <ToolPage
+        current="/wifi-qr-code-generator"
+        eyebrow="Free tool · private"
+        title="WiFi QR code generator."
+        accent="Free, private, permanent."
+        lead={
+          <>
+            Stop spelling out your WiFi password. Guests scan, tap, and
+            they&apos;re on. Download the code or print a ready-made sign. Made
+            entirely in your browser, so the password never touches our
+            servers, and like every static code, it never expires.
+          </>
+        }
+        tool={<StaticGenerator initialMode="wifi" />}
+        faqs={FAQS}
+        related={
+          <>
+                Also useful: the{" "}
+                <Link href="/qr-code-generator" className="text-verdigris-deep underline">
+                  general QR generator
+                </Link>{" "}
+                for links and text, or{" "}
+                <Link href="/vcard-qr-code-generator" className="text-verdigris-deep underline">
+                  contact-card codes
+                </Link>{" "}
+                for business cards.
+              </>
+        }
+      />
+    </>
   );
 }

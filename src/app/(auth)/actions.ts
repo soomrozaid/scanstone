@@ -7,6 +7,9 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { envServer } from "@/config/env.server";
 import { log } from "@/lib/log";
+import { authCallbackUrl, postAuthPath } from "@/lib/checkout-intent";
+import { onAuthComplete } from "@/lib/on-auth-complete";
+import { storeSignupAttribution } from "@/lib/store-signup-attribution";
 
 export type AuthState = { error?: string; message?: string } | null;
 
@@ -48,12 +51,16 @@ export async function signUp(
     return { error: "Too many attempts. Try again in a few minutes." };
   }
 
+  // A Pro choice from /pricing survives email confirmation via the callback URL.
+  // If there is no plan, a safe `next` (for example after creating a guest link) is used.
+  const destination = postAuthPath(formData.get("plan"), formData.get("next"));
+
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      emailRedirectTo: `${envServer.APP_URL}/auth/callback?next=/dashboard`,
+      emailRedirectTo: authCallbackUrl(envServer.APP_URL, destination),
     },
   });
 
@@ -61,8 +68,15 @@ export async function signUp(
     log("warn", "signup_failed", { code: error.code });
     return { error: error.message };
   }
+  // Capture first-touch on the new account even if email confirmation is still pending.
+  if (data.user) {
+    await storeSignupAttribution(data.user.id, formData.get("attribution"));
+  }
   // With autoconfirm enabled a session is returned — go straight to work.
-  if (data.session) redirect("/dashboard");
+  if (data.session) {
+    if (data.user) await onAuthComplete(data.user.id);
+    redirect(destination);
+  }
   return {
     message:
       "Check your inbox — we sent a confirmation link. Click it to finish creating your account.",
@@ -83,15 +97,11 @@ export async function signIn(
   }
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: "Wrong email or password." };
+  if (data.user) await onAuthComplete(data.user.id);
 
-  const next = formData.get("next");
-  redirect(
-    typeof next === "string" && next.startsWith("/") && !next.startsWith("//")
-      ? next
-      : "/dashboard",
-  );
+  redirect(postAuthPath(formData.get("plan"), formData.get("next")));
 }
 
 export async function sendMagicLink(
@@ -104,11 +114,12 @@ export async function sendMagicLink(
     return { error: "Too many attempts. Try again in a few minutes." };
   }
 
+  const destination = postAuthPath(formData.get("plan"), formData.get("next"));
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: email.data,
     options: {
-      emailRedirectTo: `${envServer.APP_URL}/auth/callback?next=/dashboard`,
+      emailRedirectTo: authCallbackUrl(envServer.APP_URL, destination),
     },
   });
   if (error) return { error: error.message };
@@ -153,6 +164,7 @@ export async function updatePassword(
 
   const { error } = await supabase.auth.updateUser({ password: password.data });
   if (error) return { error: error.message };
+  await onAuthComplete(user.id);
   redirect("/dashboard");
 }
 

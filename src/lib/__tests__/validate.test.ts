@@ -81,6 +81,10 @@ describe("plans", () => {
     expect(limitsFor(null)).toEqual(PLANS.free);
     expect(limitsFor("enterprise")).toEqual(PLANS.free);
   });
+  it("gives free 10 codes and Pro 500", () => {
+    expect(PLANS.free.maxCodes).toBe(10);
+    expect(PLANS.pro.maxCodes).toBe(500);
+  });
   it("free never gates redirects (covenant guard)", () => {
     // The PlanLimits type must not contain any redirect-related gate.
     const keys = Object.keys(PLANS.free);
@@ -98,12 +102,12 @@ describe("classifyUserAgent", () => {
       classifyUserAgent(
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
       ),
-    ).toEqual({ device: "mobile", os: "ios" });
+    ).toMatchObject({ device: "mobile", os: "ios" });
   });
   it("classifies Android tablet", () => {
     expect(
       classifyUserAgent("Mozilla/5.0 (Linux; Android 14; SM-X910)"),
-    ).toEqual({
+    ).toMatchObject({
       device: "tablet",
       os: "android",
     });
@@ -113,7 +117,7 @@ describe("classifyUserAgent", () => {
     expect(classifyUserAgent("curl/8.0").device).toBe("bot");
   });
   it("handles null", () => {
-    expect(classifyUserAgent(null)).toEqual({
+    expect(classifyUserAgent(null)).toMatchObject({
       device: "unknown",
       os: "unknown",
     });
