@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Card } from "@/components/ui";
 import { ShortUrlForm } from "@/components/dashboard/ShortUrlForm";
 import { validateDestinationUrl } from "@/lib/validate";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "New short URL",
@@ -21,6 +23,17 @@ export default async function NewShortUrlPage({
   searchParams: Promise<{ url?: string }>;
 }) {
   const { url } = await searchParams;
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("plan")
+    .eq("id", user.id)
+    .single();
+
   return (
     <div className="mx-auto max-w-xl">
       <Link href="/dashboard" className="text-sm text-ink-faint hover:text-ink">
@@ -32,7 +45,10 @@ export default async function NewShortUrlPage({
         and edit the destination while keeping the same link.
       </p>
       <Card className="mt-6 p-6">
-        <ShortUrlForm initialUrl={prefillUrl(url)} />
+        <ShortUrlForm
+          initialUrl={prefillUrl(url)}
+          isPro={profile?.plan === "pro"}
+        />
       </Card>
       <p className="mt-4 text-xs leading-relaxed text-ink-faint">
         Short URLs and dynamic QR codes share your plan’s limit. Every short URL

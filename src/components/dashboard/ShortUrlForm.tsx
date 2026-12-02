@@ -16,7 +16,13 @@ import {
 
 const emptySubscribe = () => () => {};
 
-export function ShortUrlForm({ initialUrl = "" }: { initialUrl?: string }) {
+export function ShortUrlForm({
+  initialUrl = "",
+  isPro = false,
+}: {
+  initialUrl?: string;
+  isPro?: boolean;
+}) {
   const [state, action, pending] = useActionState(createShortUrl, null);
   const storedUrl = useSyncExternalStore(
     emptySubscribe,
@@ -67,7 +73,7 @@ export function ShortUrlForm({ initialUrl = "" }: { initialUrl?: string }) {
           Only you see this. Leave it blank to use the website name.
         </p>
       </div>
-      <CustomSlugField />
+      <CustomSlugField isPro={isPro} />
       <FieldError>{state?.error}</FieldError>
       <Button type="submit" variant="accent" disabled={pending}>
         {pending ? "Shortening…" : "Create short URL"}

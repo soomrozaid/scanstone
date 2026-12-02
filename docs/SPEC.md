@@ -23,8 +23,8 @@
 4. Edit destination anytime; analytics dashboard per code; CSV export (Pro).
 
 ## Plans
-- **Free:** 10 active dynamic codes, 1-year (365-day) analytics window, PNG and SVG download, colors and module shapes, all static tools.
-- **Pro ($9/mo or $79/yr):** 500 dynamic codes, full analytics history, CSV export, frames and a short caption, independent finder eye styles, a center logo (private Storage bucket `code-logos`, PNG only, rasterized in the browser; the code is always built at error correction level H with a backing box under 30% of the grid width), print-ready PDF. SVG downloads are free on every plan (changed Nov 18, 2026).
+- **Free:** 10 active dynamic codes, 1-year (365-day) analytics window, PNG and SVG download, colors and module shapes, all static tools. Short links use a random 8-character scst.one ending.
+- **Pro ($9/mo or $79/yr):** 500 dynamic codes, full analytics history, CSV export, frames and a short caption, independent finder eye styles, a center logo (private Storage bucket `code-logos`, PNG only, rasterized in the browser; the code is always built at error correction level H with a backing box under 30% of the grid width), print-ready PDF, and custom link endings like `scst.one/menu` (4 to 16 characters, existing `qr_codes.slug` alphabet; creation is Pro-gated, but an ending already saved keeps redirecting after downgrade). SVG downloads are free on every plan (changed Nov 18, 2026).
 - Entitlements enforced server-side at creation/display; **redirects are never entitlement-gated** (the covenant).
 
 ## Distribution (built into product)

@@ -76,7 +76,7 @@ const COMPARE: Array<{ label: string; scanstone: string; bitly: string; tinyurl:
   },
   {
     label: "Pick your own ending",
-    scanstone: "Yes, on a free account (4 to 16 characters)",
+    scanstone: "Yes, on Pro (4 to 16 characters)",
     bitly: "3 custom back-halves a month",
     tinyurl: "Yes, custom alias",
   },
@@ -111,7 +111,7 @@ const FAQS = [
   },
   {
     q: "Can I choose the ending of the link, like scst.one/menu?",
-    a: "Yes, with a free account. When you create a short URL or a dynamic code in your dashboard, type your own ending, for example menu, and the link becomes scst.one/menu. Endings are 4 to 16 lowercase letters and numbers, and they skip 0, 1, i, l and o because those look alike on a printed sign. If someone already has an ending, you will be asked to pick another. You can't change an ending after you create the link, and a link you delete frees its ending for someone else. Leave the box blank and you get a random 8 character ending. Links made without an account always get a random one.",
+    a: "Yes, on Pro. When you create a short URL or a dynamic code in your dashboard, type your own ending, for example menu, and the link becomes scst.one/menu. Endings are 4 to 16 lowercase letters and numbers, and they skip 0, 1, i, l and o because those look alike on a printed sign. If someone already has an ending, you will be asked to pick another. You can't change an ending after you create the link, and a link you delete frees its ending for someone else. Leave the box blank and you get a random 8 character ending. Free accounts and links made without an account always get a random ending. If you cancel Pro, a custom ending you already made keeps redirecting; you just can't create new ones until you are on Pro again.",
   },
   {
     q: "What links can't I shorten?",

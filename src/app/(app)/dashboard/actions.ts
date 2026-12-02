@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { limitsFor, PLANS } from "@/lib/plans";
 import { getShortUrl } from "@/lib/short-url";
-import { validateCustomSlug } from "@/lib/slug";
+import { customSlugAllowed, CUSTOM_SLUG_PRO_ERROR, validateCustomSlug } from "@/lib/slug";
 import { insertRedirect, type RedirectDb } from "@/lib/insert-redirect";
 import {
   validateDestinationUrl,
@@ -69,6 +69,9 @@ async function createRedirect(
 
   const customSlug = validateCustomSlug(formData.get("slug"));
   if (!customSlug.ok) return { error: customSlug.error };
+  if (!customSlugAllowed(limits.customSlugs, customSlug.slug)) {
+    return { error: CUSTOM_SLUG_PRO_ERROR };
+  }
 
   const suppliedName = String(formData.get("name") ?? "").trim();
   const name = codeNameSchema.safeParse(

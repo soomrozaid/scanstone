@@ -11,6 +11,8 @@ export interface PlanLimits {
   csvExport: boolean;
   /** Frames, captions, independent eye styles, center logo, and PDF download. */
   brandedCodes: boolean;
+  /** Choose a custom scst.one ending on create. Existing endings keep redirecting on every plan. */
+  customSlugs: boolean;
 }
 
 /**
@@ -19,13 +21,14 @@ export interface PlanLimits {
  * used to decide whether /r/[slug] resolves.
  */
 export const PLANS: Record<PlanId, PlanLimits> = {
-  free: { maxCodes: 10, historyDays: 365, svgDownload: true, csvExport: false, brandedCodes: false },
+  free: { maxCodes: 10, historyDays: 365, svgDownload: true, csvExport: false, brandedCodes: false, customSlugs: false },
   pro: {
     maxCodes: 500,
     historyDays: Infinity,
     svgDownload: true,
     csvExport: true,
     brandedCodes: true,
+    customSlugs: true,
   },
 };
 

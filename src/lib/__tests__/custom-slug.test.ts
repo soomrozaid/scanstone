@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   CUSTOM_SLUG_HINT,
+  CUSTOM_SLUG_PRO_ERROR,
+  CUSTOM_SLUG_PRO_HINT,
+  customSlugAllowed,
   RESERVED_SLUGS,
   SLUG_PATTERN,
   validateCustomSlug,
 } from "../slug";
+import { PLANS } from "../plans";
 import { insertRedirect, type RedirectDb } from "../insert-redirect";
 
 function ok(raw: unknown) {
@@ -151,5 +155,23 @@ describe("insertRedirect uniqueness handling", () => {
     const r = await insertRedirect(db, {}, null, () => "aaaa");
     expect(r).toEqual({ ok: false, reason: "failed" });
     expect(rows).toHaveLength(3);
+  });
+});
+
+describe("custom slug plan gating", () => {
+  it("is a Pro entitlement, and Free still gets random endings", () => {
+    expect(PLANS.pro.customSlugs).toBe(true);
+    expect(PLANS.free.customSlugs).toBe(false);
+    expect(customSlugAllowed(PLANS.pro.customSlugs, "menu")).toBe(true);
+    expect(customSlugAllowed(PLANS.free.customSlugs, "menu")).toBe(false);
+    expect(customSlugAllowed(PLANS.free.customSlugs, null)).toBe(true);
+    expect(customSlugAllowed(PLANS.pro.customSlugs, null)).toBe(true);
+  });
+
+  it("tells a Free account to upgrade, without breaking existing links", () => {
+    expect(CUSTOM_SLUG_PRO_ERROR).toMatch(/part of Pro/);
+    expect(CUSTOM_SLUG_PRO_ERROR).toMatch(/existing links keep working/);
+    expect(CUSTOM_SLUG_PRO_HINT).toMatch(/part of Pro/);
+    expect(CUSTOM_SLUG_PRO_HINT).toMatch(/random 8 character ending/);
   });
 });
