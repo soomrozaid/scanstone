@@ -5,7 +5,7 @@ import { buildMatrix } from "@/lib/qr/matrix";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Scanstone — Print it once. Update it anytime.";
+export const alt = "Scanstone: Print it once. Update it anytime.";
 
 const NIGHT = "#12100e";
 const PAPER = "#f7f3ea";

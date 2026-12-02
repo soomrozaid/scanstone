@@ -84,10 +84,10 @@ export default async function CodeDetailPage({
   const hasFullHistory = !Number.isFinite(limits.historyDays);
   const chartDays = visibleHistoryDays(limits.historyDays);
   // Server component: per-request clock read is intentional.
-  // eslint-disable-next-line react-hooks/purity
   const cutoff = hasFullHistory
     ? null
-    : new Date(Date.now() - limits.historyDays * 86400_000).toISOString();
+    : // eslint-disable-next-line react-hooks/purity
+      new Date(Date.now() - limits.historyDays * 86400_000).toISOString();
 
   let scansQuery = supabase
     .from("scans")
@@ -143,7 +143,11 @@ export default async function CodeDetailPage({
               {shortUrl}
             </p>
             <CopyUrlButton url={shortUrl} />
-            <p className="mt-3 text-xs leading-relaxed text-ink-faint">
+            <p className="mt-3 break-all text-sm text-ink-soft">
+              <span className="text-ink-faint">Opens: </span>
+              <span data-testid="code-destination">{code.destination_url}</span>
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-ink-faint">
               Share this link anywhere. Clicks and QR scans appear together
               below.
             </p>
