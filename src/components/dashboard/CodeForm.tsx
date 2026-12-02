@@ -120,7 +120,7 @@ export function CodeForm({
           </p>
         </div>
 
-        {mode === "create" ? <CustomSlugField /> : null}
+        {mode === "create" ? <CustomSlugField isPro={isPro} /> : null}
 
         <DesignControls
           design={design}

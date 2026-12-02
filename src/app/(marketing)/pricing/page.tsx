@@ -69,12 +69,17 @@ const ROWS: Array<{ label: string; free: string; pro: string }> = [
     pro: "✓",
   },
   { label: "Print-ready PDF download", free: "No", pro: "✓" },
+  {
+    label: "Pick your own ending, like scst.one/menu",
+    free: "No, random 8 characters",
+    pro: "✓",
+  },
 ];
 
 const NOTES = [
   {
     q: "Are short links included?",
-    a: "Yes. Create compact scst.one links with editable destinations and click analytics. Short links and dynamic QR codes share your plan's limit: 10 total on Free, 500 on Pro. You can make a short link without an account. A free account is how we can keep our promise that it never expires, and it lets you edit the destination later. Anyone can open your short links without an account.",
+    a: "Yes. Create compact scst.one links with editable destinations and click analytics. Short links and dynamic QR codes share your plan's limit: 10 total on Free, 500 on Pro. Free and guest links get a random 8 character ending. On Pro you can pick your own, like scst.one/menu. You can make a short link without an account. A free account is how we can keep our promise that it never expires, and it lets you edit the destination later. Anyone can open your short links without an account.",
   },
   {
     q: "Why is the free plan actually free?",
@@ -90,7 +95,7 @@ const NOTES = [
   },
   {
     q: "What happens to my codes if I stop paying?",
-    a: "They keep redirecting. You lose the Pro extras (full analytics history, CSV export, and the ability to add or change frames, captions, corner styles and a center logo) but every printed code keeps working. If you already saved a framed or logo code, you can still download that artwork so you can reprint it.",
+    a: "They keep redirecting. You lose the Pro extras (full analytics history, CSV export, the ability to add or change frames, captions, corner styles and a center logo, and the ability to create new custom link endings) but every printed code and every custom ending you already made keeps working. If you already saved a framed or logo code, you can still download that artwork so you can reprint it.",
   },
   {
     q: "Is it really USD?",

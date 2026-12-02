@@ -21,6 +21,7 @@ const PRO = [
   "Frames, a short caption, and independent corner styles",
   "Your logo in the center of the code",
   "Print-ready PDF download",
+  "Custom endings like scst.one/menu",
 ];
 
 function Check({ dark = false }: { dark?: boolean }) {

@@ -110,8 +110,12 @@ describe("plans", () => {
     expect(PLANS.free.svgDownload).toBe(true);
     expect(PLANS.free.brandedCodes).toBe(false);
     expect(PLANS.pro.brandedCodes).toBe(true);
+    expect(PLANS.free.customSlugs).toBe(false);
+    expect(PLANS.pro.customSlugs).toBe(true);
     expect(PLANS.free.maxCodes).toBe(10);
     expect(limitsFor("pro").brandedCodes).toBe(true);
+    expect(limitsFor("pro").customSlugs).toBe(true);
+    expect(limitsFor("free").customSlugs).toBe(false);
   });
 
   it("implicit eyes follow the module shape", () => {

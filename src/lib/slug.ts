@@ -110,3 +110,21 @@ export function validateCustomSlug(raw: unknown): CustomSlugResult {
   }
   return { ok: true, slug: value };
 }
+
+export const CUSTOM_SLUG_PRO_ERROR =
+  "Custom link endings are part of Pro. Upgrade to choose an ending like scst.one/menu, or leave the box blank for a random one. Your existing links keep working either way.";
+
+/** Shown under the locked field on Free. */
+export const CUSTOM_SLUG_PRO_HINT =
+  "Custom endings like scst.one/menu are part of Pro. Free links get a random 8 character ending.";
+
+/**
+ * Creation entitlement only. A blank slug (random ending) is always allowed.
+ * Never use this to decide whether an already-saved slug still redirects.
+ */
+export function customSlugAllowed(
+  canChoose: boolean,
+  slug: string | null,
+): boolean {
+  return slug === null || canChoose;
+}
