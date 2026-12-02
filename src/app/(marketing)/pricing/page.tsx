@@ -52,7 +52,7 @@ const ROWS: Array<{ label: string; free: string; pro: string }> = [
   },
   {
     label: "Scan & click analytics history",
-    free: "30 days",
+    free: "1 year",
     pro: "Everything, forever",
   },
   { label: "PNG download (2048px)", free: "✓", pro: "✓" },

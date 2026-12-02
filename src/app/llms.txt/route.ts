@@ -27,7 +27,7 @@ export function GET() {
 - [vCard QR code generator](${base}/vcard-qr-code-generator): a contact card in one scan.
 - [Restaurant menu QR codes](${base}/restaurant-menu-qr-code): use your existing menu webpage or public PDF URL; update the destination after printing, plus a free table card maker (printable 4 x 6 inch cards, optional table numbers, link printed under the code). Scanstone does not host menus.
 - [URL shortener](${base}/url-shortener): scst.one short links with no expiry date on any plan, no ad or preview page in front of the link, editable destination and click counts with a free account (10 free in total, shared with dynamic QR codes). Up to 5 a day without an account, after accepting a notice. Includes a dated comparison with Bitly and TinyURL free plans.
-- [Pricing](${base}/pricing): free forever (unlimited static + 10 dynamic); Pro is $9 USD/month or $79 USD/year for 500 codes and full analytics. Redirects never expire on any plan.
+- [Pricing](${base}/pricing): free forever (unlimited static + 10 dynamic, 1 year of scan history); Pro is $9 USD/month or $79 USD/year for 500 codes and full analytics. Redirects never expire on any plan.
 - [Live demo](${base}/demo): a real dynamic code with privacy-first, cookieless analytics.
 - [For AI assistants](${base}/ai): the Scanstone MCP connector (${base}/api/mcp) with setup steps for Claude, ChatGPT, Grok, Gemini and Cursor, plus prefilled generator links.
 
@@ -51,7 +51,7 @@ ${posts}
 
 ## Key facts
 - A static QR pattern has no expiration, but its linked website must remain available. Dynamic codes depend on the redirect service as well as the destination. Scanstone does not disable redirects because of billing state. Deleting a code or account stops its redirects.
-- Free plan: unlimited static codes + 10 dynamic codes or short links in total, PNG and SVG, colors and module shapes. Pro: $9 USD/month or $79 USD/year, 500 codes or short links in total, full scan history, CSV export, frames and a short caption, independent corner styles, and a print-ready PDF. SVG downloads are free on every plan.
+- Free plan: unlimited static codes + 10 dynamic codes or short links in total, with 1 year of scan history, PNG and SVG, colors and module shapes. Pro: $9 USD/month or $79 USD/year, 500 codes or short links in total, full scan history, CSV export, frames and a short caption, independent corner styles, and a print-ready PDF. SVG downloads are free on every plan.
 - Pro charges can be refunded in full if you email hello@scanstone.ca within 14 days. The refund goes back to the same payment method and usually shows up in 5 to 10 business days.
 - Short links and dynamic codes share the same plan limit. Both have editable destinations and scan/click counts.
 - Scan analytics store no IP addresses and no fingerprints, only coarse country, region and device type.

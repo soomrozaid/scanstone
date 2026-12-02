@@ -89,7 +89,7 @@ export default async function AccountPage({
         ) : (
           <div className="mt-3 space-y-4">
             <p className="text-sm text-ink-soft">
-              Free: 10 codes and short URLs, 30-day analytics, PNG and SVG
+              Free: 10 codes and short URLs, 1 year of analytics, PNG and SVG
               downloads. Pro: up to 500 combined, full history, CSV export,
               frames and captions, and a print-ready PDF.
             </p>

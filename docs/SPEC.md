@@ -23,7 +23,7 @@
 4. Edit destination anytime; analytics dashboard per code; CSV export (Pro).
 
 ## Plans
-- **Free:** 10 active dynamic codes, 30-day analytics window, PNG and SVG download, colors and module shapes, all static tools.
+- **Free:** 10 active dynamic codes, 1-year (365-day) analytics window, PNG and SVG download, colors and module shapes, all static tools.
 - **Pro ($9/mo or $79/yr):** 500 dynamic codes, full analytics history, CSV export, frames and a short caption, independent finder eye styles, print-ready PDF. SVG downloads are free on every plan (changed Nov 18, 2026).
 - Entitlements enforced server-side at creation/display; **redirects are never entitlement-gated** (the covenant).
 
