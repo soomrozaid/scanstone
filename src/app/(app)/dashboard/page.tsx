@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { limitsFor, PLANS } from "@/lib/plans";
+import { fetchPlanAndSlots } from "@/lib/profile-limits";
+import { foreverCodeEnabled } from "@/lib/forever-code.server";
 import { getShortUrl } from "@/lib/short-url";
 import { Card, ButtonLink, Badge } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
@@ -30,15 +32,17 @@ export default async function DashboardPage({
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const [{ data: profile }, { data: codes }] = await Promise.all([
-    supabase.from("profiles").select("plan").eq("id", user.id).single(),
+  const [profile, { data: codes }] = await Promise.all([
+    fetchPlanAndSlots(supabase, user.id),
     supabase
       .from("qr_codes")
       .select("id, slug, name, destination_url, design, scan_count, created_at")
       .order("created_at", { ascending: false }),
   ]);
 
-  const limits = limitsFor(profile?.plan);
+  const limits = limitsFor(profile.plan, profile.extra_code_slots);
+  const foreverOn = foreverCodeEnabled() && profile.plan !== "pro";
+  const extraSlots = profile.extra_code_slots;
   const used = codes?.length ?? 0;
 
   // Codes with a center logo need their file to render a true thumbnail.
@@ -192,17 +196,30 @@ export default async function DashboardPage({
         </ul>
       )}
 
-      {used >= limits.maxCodes && limits.maxCodes === PLANS.free.maxCodes ? (
-        <Card className="mt-6 flex flex-wrap items-center justify-between gap-3 border-copper/40 bg-copper/5 p-5">
-          <p className="text-sm text-ink-soft">
-            You&apos;ve used all {limits.maxCodes} free codes and short URLs.
-            Pro raises the limit to 500, and your existing links keep working
-            either way.
-          </p>
-          <ButtonLink href="/account#upgrade" variant="accent">
-            Upgrade to Pro
-          </ButtonLink>
-        </Card>
+      {used >= limits.maxCodes && profile.plan !== "pro" ? (
+        foreverOn ? (
+          <Card className="mt-6 flex flex-wrap items-center justify-between gap-3 border-copper/40 bg-copper/5 p-5">
+            <p className="text-sm text-ink-soft">
+              You&apos;ve used all {limits.maxCodes}{" "}
+              {extraSlots > 0 ? "codes" : "free codes"} and short URLs. Your
+              existing links keep working either way.
+            </p>
+            <ButtonLink href="/dashboard/new" variant="accent">
+              Need one more code?
+            </ButtonLink>
+          </Card>
+        ) : limits.maxCodes === PLANS.free.maxCodes ? (
+          <Card className="mt-6 flex flex-wrap items-center justify-between gap-3 border-copper/40 bg-copper/5 p-5">
+            <p className="text-sm text-ink-soft">
+              You&apos;ve used all {limits.maxCodes} free codes and short URLs.
+              Pro raises the limit to 500, and your existing links keep working
+              either way.
+            </p>
+            <ButtonLink href="/account#upgrade" variant="accent">
+              Upgrade to Pro
+            </ButtonLink>
+          </Card>
+        ) : null
       ) : null}
     </div>
   );

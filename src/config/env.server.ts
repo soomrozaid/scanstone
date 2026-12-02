@@ -27,6 +27,15 @@ const serverSchema = z.object({
   // either is unset, no product email is sent and nothing else changes.
   RESEND_API_KEY: z.string().min(1).optional(),
   EMAIL_FROM: z.string().min(3).optional(),
+  /**
+   * One-time Forever code price. Optional: when unset (or not a price id) the
+   * offer is switched off and nothing else changes.
+   */
+  STRIPE_FOREVER_CODE_PRICE_ID: z
+    .string()
+    .startsWith("price_")
+    .optional()
+    .catch(undefined),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
@@ -44,6 +53,7 @@ function readServerEnv(): ServerEnv {
     STRIPE_YEARLY_PRICE_ID: process.env.STRIPE_YEARLY_PRICE_ID,
     RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
     EMAIL_FROM: process.env.EMAIL_FROM || undefined,
+    STRIPE_FOREVER_CODE_PRICE_ID: process.env.STRIPE_FOREVER_CODE_PRICE_ID,
   });
 
   if (!parsed.success) {

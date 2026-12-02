@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Card } from "@/components/ui";
+import { ForeverOfferGate } from "@/components/dashboard/ForeverOfferGate";
 import { ShortUrlForm } from "@/components/dashboard/ShortUrlForm";
 import { validateDestinationUrl } from "@/lib/validate";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -20,9 +21,9 @@ function prefillUrl(raw?: string) {
 export default async function NewShortUrlPage({
   searchParams,
 }: {
-  searchParams: Promise<{ url?: string }>;
+  searchParams: Promise<{ url?: string; unlocked?: string }>;
 }) {
-  const { url } = await searchParams;
+  const { url, unlocked } = await searchParams;
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -44,12 +45,16 @@ export default async function NewShortUrlPage({
         Turn a long link into a short URL you can share anywhere. Track clicks
         and edit the destination while keeping the same link.
       </p>
-      <Card className="mt-6 p-6">
-        <ShortUrlForm
-          initialUrl={prefillUrl(url)}
-          isPro={profile?.plan === "pro"}
-        />
-      </Card>
+      <div className="mt-6">
+        <ForeverOfferGate from={{ kind: "shorten" }} unlocked={unlocked === "1"}>
+          <Card className="p-6">
+            <ShortUrlForm
+              initialUrl={prefillUrl(url)}
+              isPro={profile?.plan === "pro"}
+            />
+          </Card>
+        </ForeverOfferGate>
+      </div>
       <p className="mt-4 text-xs leading-relaxed text-ink-faint">
         Short URLs and dynamic QR codes share your plan’s limit. Every short URL
         includes a QR code, and redirects keep working on any plan.

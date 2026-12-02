@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { ForeverOfferGate } from "@/components/dashboard/ForeverOfferGate";
 import { CodeForm } from "@/components/dashboard/CodeForm";
 import { validateDestinationUrl } from "@/lib/validate";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -18,9 +19,9 @@ function prefillUrl(raw?: string) {
 export default async function NewCodePage({
   searchParams,
 }: {
-  searchParams: Promise<{ url?: string }>;
+  searchParams: Promise<{ url?: string; unlocked?: string }>;
 }) {
-  const { url } = await searchParams;
+  const { url, unlocked } = await searchParams;
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -40,11 +41,13 @@ export default async function NewCodePage({
         forever.
       </p>
       <div className="mt-8">
-        <CodeForm
-          mode="create"
-          isPro={profile?.plan === "pro"}
-          initialDestination={prefillUrl(url)}
-        />
+        <ForeverOfferGate from={{ kind: "new" }} unlocked={unlocked === "1"}>
+          <CodeForm
+            mode="create"
+            isPro={profile?.plan === "pro"}
+            initialDestination={prefillUrl(url)}
+          />
+        </ForeverOfferGate>
       </div>
     </div>
   );

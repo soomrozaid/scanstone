@@ -38,6 +38,17 @@ export const PRICING = {
   yearly: { amount: 79, label: "$79 USD/year", note: "about 2 months free" },
 } as const;
 
+/**
+ * One-time "Forever code" test: $15 USD buys one extra editable code slot,
+ * up to 3 per account. Selling it is off unless STRIPE_FOREVER_CODE_PRICE_ID is set.
+ */
+export const FOREVER_CODE = {
+  amount: 15,
+  currency: "USD",
+  label: "$15 USD",
+  maxPerAccount: 3,
+} as const;
+
 /** SoftwareApplication + Offer JSON-LD for marketing pages. Prices are USD. */
 export function pricingSoftwareJsonLd(url: string) {
   return {
@@ -65,8 +76,22 @@ export function pricingSoftwareJsonLd(url: string) {
   };
 }
 
-export function limitsFor(plan: string | null | undefined): PlanLimits {
-  return PLANS[plan === "pro" ? "pro" : "free"];
+/**
+ * Entitlements for a plan. Free accounts can add up to FOREVER_CODE.maxPerAccount
+ * one-time "Forever code" slots on top of the free cap; Pro already has 500, so
+ * extra slots are ignored there.
+ */
+export function limitsFor(
+  plan: string | null | undefined,
+  extraSlots: number | null | undefined = 0,
+): PlanLimits {
+  if (plan === "pro") return PLANS.pro;
+  const extra = Math.min(
+    Math.max(Math.trunc(Number(extraSlots) || 0), 0),
+    FOREVER_CODE.maxPerAccount,
+  );
+  const free = PLANS.free;
+  return extra === 0 ? free : { ...free, maxCodes: free.maxCodes + extra };
 }
 
 /** Trailing days shown in charts when history is unlimited (Pro). */

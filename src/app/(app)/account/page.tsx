@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PRICING } from "@/lib/plans";
+import { fetchPlanAndSlots } from "@/lib/profile-limits";
 import { Card, Button, Badge } from "@/components/ui";
 import { DeleteAccountButton } from "@/components/dashboard/DeleteAccountButton";
 
@@ -28,6 +29,10 @@ export default async function AccountPage({
     .eq("id", user.id)
     .single();
   const isPro = profile?.plan === "pro";
+  const { extra_code_slots: extraSlots } = await fetchPlanAndSlots(
+    supabase,
+    user.id,
+  );
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -93,6 +98,14 @@ export default async function AccountPage({
               downloads. Pro: up to 500 combined, full history, CSV export,
               frames and captions, your logo in the center, and a print-ready PDF.
             </p>
+            {extraSlots > 0 ? (
+              <p className="text-sm text-ink-soft">
+                You also have {extraSlots} Forever{" "}
+                {extraSlots === 1 ? "code" : "codes"} on this account, so your
+                limit is {10 + extraSlots}. They never expire and there is no
+                subscription.
+              </p>
+            ) : null}
             <div className="grid gap-3 sm:grid-cols-2">
               <form action="/api/stripe/checkout" method="POST">
                 <input type="hidden" name="interval" value="monthly" />

@@ -51,7 +51,12 @@ export default function TermsPage() {
             features remain active until the end of the paid period. If you ask
             within 14 days of a charge, we refund that charge in full to the
             original payment method. The refund usually appears in 5 to 10
-            business days. Limits (number of dynamic codes, analytics history,
+            business days. The same 14-day full refund applies to a one-time
+            Forever code, which adds one editable code slot to a free account
+            (up to 3 per account). If it is refunded, the slot is removed, any
+            code you already made stays live, and its destination becomes
+            read-only until you are back under your limit. Limits (number of
+            dynamic codes, analytics history,
             export features) are enforced at creation and display time, never at
             scan time.
           </p>
