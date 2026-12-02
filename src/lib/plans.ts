@@ -9,7 +9,7 @@ export interface PlanLimits {
   svgDownload: boolean;
   /** CSV export of scan data. */
   csvExport: boolean;
-  /** Frames, captions, independent eye styles, and PDF download. */
+  /** Frames, captions, independent eye styles, center logo, and PDF download. */
   brandedCodes: boolean;
 }
 

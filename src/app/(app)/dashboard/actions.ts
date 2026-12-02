@@ -15,6 +15,8 @@ import {
   designFromForm,
 } from "@/lib/validate";
 import { brandingAllowed, BRANDING_PRO_ERROR } from "@/lib/qr/branding";
+import { LOGO_BUCKET, logoOwnedBy, validateLogoPng } from "@/lib/qr/logo";
+import { removeLogoObject } from "@/lib/qr/logo-server";
 import { log } from "@/lib/log";
 import { ANON_ID_COOKIE } from "@/lib/anon-id";
 import { tryRecordDynamicGeneration } from "@/lib/generation-events";
@@ -85,6 +87,7 @@ async function createRedirect(
   if (!brandingAllowed({ pro, next: design })) {
     return { error: BRANDING_PRO_ERROR };
   }
+  if (!logoOwnedBy(design.logo, user.id)) return { error: "Invalid design settings." };
 
   // Entitlement: active code count (server-side; RLS scopes the count to the user).
   const { count, error: countError } = await supabase
@@ -119,6 +122,7 @@ async function createRedirect(
         error: `${getShortUrl(customSlug.slug ?? "").replace(/^https?:\/\//, "")} is already taken. Try another ending, or leave it blank for a random one.`,
       };
     }
+    await removeLogoObject(supabase, design.logo?.path);
     if (inserted.dbCode) {
       log("error", "code_create_failed", { code: inserted.dbCode });
     }
@@ -152,7 +156,7 @@ export async function updateCode(
   _prev: CodeActionState,
   formData: FormData,
 ): Promise<CodeActionState> {
-  const { supabase, limits, pro } = await requireUserAndPlan();
+  const { supabase, user, limits, pro } = await requireUserAndPlan();
 
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/.test(id)) return { error: "Unknown code." };
@@ -197,6 +201,7 @@ export async function updateCode(
   if (!brandingAllowed({ pro, next: design, previous })) {
     return { error: BRANDING_PRO_ERROR };
   }
+  if (!logoOwnedBy(design.logo, user.id)) return { error: "Invalid design settings." };
 
   // RLS restricts the update to rows owned by the current user.
   const { error, data } = await supabase
@@ -205,6 +210,11 @@ export async function updateCode(
     .eq("id", id)
     .select("id");
   if (error || !data?.length) return { error: "Couldn't save changes." };
+
+  // The old logo file is no longer referenced once the design points elsewhere.
+  if (previous.logo && previous.logo.path !== design.logo?.path) {
+    await removeLogoObject(supabase, previous.logo.path);
+  }
 
   revalidatePath(`/dashboard/codes/${id}`);
   revalidatePath("/dashboard");
@@ -215,7 +225,59 @@ export async function deleteCode(formData: FormData): Promise<void> {
   const { supabase } = await requireUserAndPlan();
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/.test(id)) return;
-  await supabase.from("qr_codes").delete().eq("id", id);
+  const { data: existing } = await supabase
+    .from("qr_codes")
+    .select("design")
+    .eq("id", id)
+    .single();
+  const { error } = await supabase.from("qr_codes").delete().eq("id", id);
+  if (!error && existing) {
+    await removeLogoObject(supabase, designSchema.parse(existing.design ?? {}).logo?.path);
+  }
   revalidatePath("/dashboard");
   redirect("/dashboard");
+}
+
+export type LogoUploadState = { ok: true; path: string } | { ok: false; error: string };
+
+/**
+ * Store a rasterized center logo. Pro only: the check here gives a clear
+ * message, and the bucket's own RLS policy enforces the same rule. The file
+ * must be a real, square PNG within the size limit regardless of what the
+ * browser claimed, and it only ever lands in the caller's own folder.
+ */
+export async function uploadLogo(formData: FormData): Promise<LogoUploadState> {
+  const { supabase, user, pro } = await requireUserAndPlan();
+  if (!pro) {
+    return { ok: false, error: "Center logos are part of Pro. Upgrade to add one to your code." };
+  }
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) {
+    return { ok: false, error: "Choose an image first." };
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const check = validateLogoPng(bytes);
+  if (!check.ok) return { ok: false, error: check.error };
+
+  const path = `${user.id}/${crypto.randomUUID()}.png`;
+  const { error } = await supabase.storage
+    .from(LOGO_BUCKET)
+    .upload(path, bytes, { contentType: "image/png", upsert: false });
+  if (error) {
+    log("error", "logo_upload_failed", { user: user.id });
+    return { ok: false, error: "Couldn't upload that logo. Try again." };
+  }
+  return { ok: true, path };
+}
+
+/** Discard an uploaded logo that was never saved to a code. Removing is never Pro-gated. */
+export async function discardLogo(path: string): Promise<void> {
+  const { supabase, user } = await requireUserAndPlan();
+  if (typeof path !== "string" || !path.startsWith(`${user.id}/`)) return;
+  const { count } = await supabase
+    .from("qr_codes")
+    .select("id", { count: "exact", head: true })
+    .filter("design->logo->>path", "eq", path);
+  if ((count ?? 0) > 0) return;
+  await removeLogoObject(supabase, path);
 }

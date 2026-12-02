@@ -3,6 +3,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe";
 import { log } from "@/lib/log";
+import { LOGO_BUCKET } from "@/lib/qr/logo";
 
 /**
  * Account deletion: cancels any active subscription, then removes the auth
@@ -36,6 +37,16 @@ export async function POST() {
           error: String(e),
         });
       }
+    }
+
+    // Logo files live outside the user row's cascade; clear the folder first.
+    try {
+      const { data: files } = await admin.storage.from(LOGO_BUCKET).list(user.id, { limit: 1000 });
+      if (files?.length) {
+        await admin.storage.from(LOGO_BUCKET).remove(files.map((f) => `${user.id}/${f.name}`));
+      }
+    } catch (e) {
+      log("warn", "logo_cleanup_on_delete_failed", { error: String(e) });
     }
 
     const { error } = await admin.auth.admin.deleteUser(user.id);

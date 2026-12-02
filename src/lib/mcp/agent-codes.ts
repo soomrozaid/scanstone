@@ -110,7 +110,10 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
       error: "Colors must be #rrggbb. Shape must be square, rounded or dot. Frame, caption and corner style follow the same rules as the dashboard.",
     };
   }
-  const design = designParsed.data;
+  // Center logos are uploaded in the dashboard only; an agent can't point a
+  // code at a stored file.
+  const { logo: _logo, ...design } = designParsed.data;
+  void _logo;
 
   const isGuest = !input.userId;
   if (isGuest && !(input.noticeAccepted === true && input.noticeVersion === AGENT_NOTICE_VERSION)) {

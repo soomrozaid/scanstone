@@ -4,6 +4,7 @@
  * Colors, module shapes and SVG stay free on every plan; only these are Pro.
  */
 import type { EyeStyle, ModuleShape } from "./svg";
+import { clampLogo, LOGO_PATH_PATTERN, type LogoSetting } from "./logo";
 
 /** The eye style a shape uses when the user hasn't picked one. */
 export function implicitEye(shape: ModuleShape = "square"): EyeStyle {
@@ -25,6 +26,8 @@ export interface Branding {
   eye?: EyeStyle;
   frame?: FrameStyle;
   caption?: string;
+  /** Pro center logo: where the uploaded PNG lives and how it is laid out. */
+  logo?: LogoSetting;
 }
 
 export type BrandingInput = Branding & { shape?: ModuleShape };
@@ -40,6 +43,9 @@ export function normalizeBranding(
   if (d.frame && d.frame !== "none" && FRAME_STYLES.includes(d.frame)) out.frame = d.frame;
   const caption = (d.caption ?? "").trim();
   if (caption) out.caption = caption;
+  if (d.logo && LOGO_PATH_PATTERN.test(d.logo.path)) {
+    out.logo = { path: d.logo.path, ...clampLogo(d.logo.size, d.logo.pad) };
+  }
   return out;
 }
 
@@ -50,13 +56,21 @@ export function hasBranding(d: BrandingInput): boolean {
 export function sameBranding(a: Branding, b: Branding): boolean {
   const x = normalizeBranding(a);
   const y = normalizeBranding(b);
-  return x.eye === y.eye && x.frame === y.frame && x.caption === y.caption;
+  return (
+    x.eye === y.eye &&
+    x.frame === y.frame &&
+    x.caption === y.caption &&
+    x.logo?.path === y.logo?.path &&
+    x.logo?.size === y.logo?.size &&
+    x.logo?.pad === y.logo?.pad
+  );
 }
 
 /**
  * Server-side Pro check for a design save. Free accounts may keep branding a
  * code already has (from a Pro period, so printed artwork and destination
- * edits never break), but can't add or change it.
+ * edits never break) and may switch parts of it off, but can't add or change
+ * any of it.
  */
 export function brandingAllowed(opts: {
   pro: boolean;
@@ -64,9 +78,15 @@ export function brandingAllowed(opts: {
   previous?: BrandingInput | null;
 }): boolean {
   if (opts.pro) return true;
-  if (!hasBranding(opts.next)) return true;
-  return opts.previous ? sameBranding(opts.previous, opts.next) : false;
+  const next = normalizeBranding(opts.next);
+  if (Object.keys(next).length === 0) return true;
+  if (!opts.previous) return false;
+  const prev = normalizeBranding(opts.previous);
+  const kept = <K extends keyof Branding>(k: K) =>
+    next[k] === undefined ||
+    sameBranding({ [k]: next[k] } as Branding, { [k]: prev[k] } as Branding);
+  return (["eye", "frame", "caption", "logo"] as const).every(kept);
 }
 
 export const BRANDING_PRO_ERROR =
-  "Frames, captions and corner styles are part of Pro. Switch them off to save, or upgrade to keep them. Your colors and shape are free.";
+  "Frames, captions, corner styles and center logos are part of Pro. Switch them off to save, or upgrade to keep them. Your colors and shape are free.";

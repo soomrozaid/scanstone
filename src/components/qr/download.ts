@@ -2,6 +2,8 @@
 
 import { renderBrandedSvg, svgAspect, type BrandedRenderOptions } from "@/lib/qr/branded-svg";
 import { renderQRPdf } from "@/lib/qr/pdf";
+import { flattenRgba } from "@/lib/qr/logo";
+import { decodeLogoPixels } from "@/components/qr/logo-raster";
 
 function triggerDownload(url: string, filename: string) {
   const a = document.createElement("a");
@@ -24,12 +26,24 @@ export function downloadSvg(
   URL.revokeObjectURL(url);
 }
 
-export function downloadPdf(
+export async function downloadPdf(
   data: string,
   options: BrandedRenderOptions,
   filename: string,
 ) {
-  const bytes = renderQRPdf(data, { ...options, title: filename });
+  let logoPixels;
+  if (options.logoImage) {
+    // Flatten onto the paper color so the PDF needs no transparency support.
+    const { width, height, rgba } = await decodeLogoPixels(options.logoImage.href);
+    logoPixels = {
+      width,
+      height,
+      rgb: flattenRgba(rgba, options.bg ?? "#ffffff"),
+      size: options.logoImage.size,
+      pad: options.logoImage.pad,
+    };
+  }
+  const bytes = renderQRPdf(data, { ...options, logoPixels, title: filename });
   const copy = new Uint8Array(bytes.byteLength);
   copy.set(bytes);
   const blob = new Blob([copy], { type: "application/pdf" });

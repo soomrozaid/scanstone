@@ -63,6 +63,11 @@ const ROWS: Array<{ label: string; free: string; pro: string }> = [
     free: "Preview in the builder",
     pro: "✓",
   },
+  {
+    label: "Your logo in the center of the code",
+    free: "Preview in the builder",
+    pro: "✓",
+  },
   { label: "Print-ready PDF download", free: "No", pro: "✓" },
 ];
 
@@ -85,7 +90,7 @@ const NOTES = [
   },
   {
     q: "What happens to my codes if I stop paying?",
-    a: "They keep redirecting. You lose the Pro extras (full analytics history, CSV export, and the ability to add or change frames, captions and corner styles) but every printed code keeps working. If you already saved a framed code, you can still download that artwork so you can reprint it.",
+    a: "They keep redirecting. You lose the Pro extras (full analytics history, CSV export, and the ability to add or change frames, captions, corner styles and a center logo) but every printed code keeps working. If you already saved a framed or logo code, you can still download that artwork so you can reprint it.",
   },
   {
     q: "Is it really USD?",

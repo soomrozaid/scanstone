@@ -37,7 +37,7 @@ export default async function AccountPage({
         <Card className="border-verdigris/40 bg-verdigris/5 p-4">
           <p className="text-sm text-verdigris-deep">
             <strong>Welcome to Pro.</strong> Your full scan history, CSV
-            export, frames, captions, corner styles and print-ready PDF
+            export, frames, captions, corner styles, center logos and print-ready PDF
             downloads are unlocked. If this still shows Free, give it a few
             seconds and refresh. The payment confirmation is on its way.
           </p>
@@ -91,7 +91,7 @@ export default async function AccountPage({
             <p className="text-sm text-ink-soft">
               Free: 10 codes and short URLs, 1 year of analytics, PNG and SVG
               downloads. Pro: up to 500 combined, full history, CSV export,
-              frames and captions, and a print-ready PDF.
+              frames and captions, your logo in the center, and a print-ready PDF.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <form action="/api/stripe/checkout" method="POST">

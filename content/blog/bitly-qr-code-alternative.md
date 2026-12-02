@@ -20,7 +20,7 @@ If you only need QR codes that you can edit after printing, Bitly is an expensiv
 | Scan history | None on Free, 30 days on Core, 120 days on Growth | 1 year on Free, full history on Pro |
 | If you cancel | bit.ly codes keep working but can't be edited; custom-domain codes depend on that domain | Existing redirects keep working, written into section 2 of our [terms](/terms) |
 | Your own domain | Growth plan and up ($348 a year) | Not offered today |
-| Logos in codes | Paid plans | No, colours only |
+| Logos in codes | Paid plans | Pro ($9/month) |
 | API and integrations | Yes, with ChatGPT, Claude, Shopify, Canva and others | No public API |
 
 Bitly prices are in US dollars from its [pricing page](https://bitly.com/pages/pricing), checked November 16 and again November 28, 2026. Growth is $29 a month billed yearly or $35 billed monthly; Premium is $199 a month billed yearly or $300 monthly. Bitly shows lower prices in some regions, so check the page from where you are.
@@ -57,7 +57,7 @@ Scanstone is a smaller tool built for one job: QR codes and short links that you
 - **If you stop paying, codes keep working.** Existing redirects keep running if you cancel, downgrade or go over a limit. Deleting a code does stop it, and like any dynamic code it depends on our service and your destination staying online.
 - **Free static codes.** If the link will never change, you don't need a dynamic code at all. Our [free QR code generator](/qr-code-generator) puts your link straight into the pattern, with PNG and SVG downloads and no account.
 
-What we don't have: your own domain, logos inside codes, team seats, bulk creation or an API. Scan analytics are simple: counts by date, rough location and device type.
+What we don't have: your own domain, team seats, bulk creation or an API. Scan analytics are simple: counts by date, rough location and device type.
 
 ## Switching from Bitly
 
