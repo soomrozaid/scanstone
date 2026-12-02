@@ -35,6 +35,11 @@ const TOPICS = [
     href: "/pricing",
   },
   {
+    q: "How long is scan history kept?",
+    a: "The free plan shows the last year of scans and clicks. Pro keeps your full history and can export it as CSV. Every scan is still recorded on the free plan, so upgrading later unlocks the rest.",
+    href: "/pricing",
+  },
+  {
     q: "Can I get a refund?",
     a: "Yes, if you ask within 14 days of a monthly or yearly charge. Email hello@scanstone.ca and we will refund it in full to the same payment method. It usually shows up in 5 to 10 business days.",
     href: "/pricing",

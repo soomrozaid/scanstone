@@ -17,7 +17,7 @@ If you only need QR codes that you can edit after printing, Bitly is an expensiv
 | How many edits | 5 a month on Core, 20 on Growth, 110 on Premium | No limit |
 | Cheapest plan with editing | Core, $10 a month billed yearly ($120), no monthly option | Pro, $9 a month or $79 a year (free plan can edit too) |
 | How plan limits work | New codes and links per month | Total active codes and links |
-| Scan history | None on Free, 30 days on Core, 120 days on Growth | 30 days on Free, full history on Pro |
+| Scan history | None on Free, 30 days on Core, 120 days on Growth | 1 year on Free, full history on Pro |
 | If you cancel | bit.ly codes keep working but can't be edited; custom-domain codes depend on that domain | Existing redirects keep working, written into section 2 of our [terms](/terms) |
 | Your own domain | Growth plan and up ($348 a year) | Not offered today |
 | Logos in codes | Paid plans | No, colours only |
@@ -51,7 +51,7 @@ Two smaller things to know:
 
 Scanstone is a smaller tool built for one job: QR codes and short links that you can edit and that keep working.
 
-- **Free plan, no card, no trial.** 10 dynamic QR codes or scst.one short links, with editing and 30 days of scan counts.
+- **Free plan, no card, no trial.** 10 dynamic QR codes or scst.one short links, with editing and 1 year of scan counts.
 - **Edit as often as you like.** Changing a destination doesn't use up anything.
 - **Pro is monthly or yearly.** $9 USD a month or $79 USD a year for 500 codes or links, full scan history and CSV export. Cancel from your account; you don't need to email anyone.
 - **If you stop paying, codes keep working.** Existing redirects keep running if you cancel, downgrade or go over a limit. Deleting a code does stop it, and like any dynamic code it depends on our service and your destination staying online.
