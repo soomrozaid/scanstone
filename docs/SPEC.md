@@ -24,7 +24,7 @@
 
 ## Plans
 - **Free:** 10 active dynamic codes, 1-year (365-day) analytics window, PNG and SVG download, colors and module shapes, all static tools.
-- **Pro ($9/mo or $79/yr):** 500 dynamic codes, full analytics history, CSV export, frames and a short caption, independent finder eye styles, print-ready PDF. SVG downloads are free on every plan (changed Nov 18, 2026).
+- **Pro ($9/mo or $79/yr):** 500 dynamic codes, full analytics history, CSV export, frames and a short caption, independent finder eye styles, print-ready PDF, and one custom redirect domain (when custom domains ship). SVG downloads are free on every plan (changed Nov 18, 2026).
 - Entitlements enforced server-side at creation/display; **redirects are never entitlement-gated** (the covenant).
 
 ## Distribution (built into product)
@@ -34,7 +34,7 @@
 4. The covenant itself is the story communities repost (anti-subscription-trap positioning).
 
 ## Explicit non-goals (v1)
-Bulk CSV import, team seats, custom domains for redirects (draft PR 5), API access, logo-in-QR upload, UTM manager. Listed for later consideration.
+Bulk CSV import, team seats, API access, logo-in-QR upload, UTM manager. Listed for later consideration. Custom domains for redirects are still draft PR 5, not live until approved.
 
 ## Brand
 - Name: **Scanstone** ("set in stone"). Metaphor: permanence, engraving, ink on stone.

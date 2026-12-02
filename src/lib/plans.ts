@@ -9,6 +9,8 @@ export interface PlanLimits {
   svgDownload: boolean;
   /** CSV export of scan data. */
   csvExport: boolean;
+  /** Max custom redirect domains the account may add. Resolution is not gated. */
+  customDomains: number;
   /** Frames, captions, independent eye styles, and PDF download. */
   brandedCodes: boolean;
 }
@@ -19,13 +21,21 @@ export interface PlanLimits {
  * used to decide whether /r/[slug] resolves.
  */
 export const PLANS: Record<PlanId, PlanLimits> = {
-  free: { maxCodes: 10, historyDays: 365, svgDownload: true, csvExport: false, brandedCodes: false },
+  free: {
+    maxCodes: 10,
+    historyDays: 365,
+    svgDownload: true,
+    csvExport: false,
+    brandedCodes: false,
+    customDomains: 0,
+  },
   pro: {
     maxCodes: 500,
     historyDays: Infinity,
     svgDownload: true,
     csvExport: true,
     brandedCodes: true,
+    customDomains: 1,
   },
 };
 
