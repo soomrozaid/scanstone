@@ -6,6 +6,7 @@ import {
   updateCode,
   type CodeActionState,
 } from "@/app/(app)/dashboard/actions";
+import { CustomSlugField } from "@/components/dashboard/CustomSlugField";
 import { Button, Input, Label, FieldError, Card } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
 import { DesignControls } from "@/components/qr/DesignControls";
@@ -86,6 +87,8 @@ export function CodeForm({
             code stay valid.
           </p>
         </div>
+
+        {mode === "create" ? <CustomSlugField /> : null}
 
         <DesignControls design={design} onChange={setDesign} />
 
