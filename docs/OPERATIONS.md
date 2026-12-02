@@ -107,3 +107,19 @@ Leave this variable unset for ordinary local development.
 
   Deleting the row in `qr_codes` (Dashboard SQL) is still allowed when the
   slug should go away entirely.
+
+## Product emails (plan-limit and first-scan)
+
+Three one-time emails per user, sent through Resend from `src/lib/email/`:
+`plan_limit_8` (heads-up at 8 of 10 free codes), `plan_limit_10` (at the free
+limit) and `first_scan` (the owner's first scan across all their codes).
+
+- Off by default. They send only when both `RESEND_API_KEY` and `EMAIL_FROM`
+  are set (and `EMAIL_FROM` is on a domain verified in Resend).
+- Dedupe lives in `public.lifecycle_emails`, primary key `(user_id, kind)`.
+  Apply `20261201230000_lifecycle_emails.sql` before setting the keys. Without
+  the table, claims fail, a line is logged, and nothing is sent.
+- Plan-limit checks run after the response on code creation (dashboard, MCP)
+  and guest-link claims. The first-scan check runs inside the existing
+  `after()` in `/r/[slug]`, so redirect latency is unchanged.
+- To stop an email for one user, insert their `(user_id, kind)` row by hand.

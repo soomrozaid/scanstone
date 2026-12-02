@@ -6,6 +6,7 @@ import { renderQRPng } from "@/lib/qr/png";
 import { renderQRSvg } from "@/lib/qr/svg";
 import { checkWebRisk } from "@/lib/web-risk";
 import { log } from "@/lib/log";
+import { queuePlanLimitCheck } from "@/lib/email";
 import { envClient } from "@/config/env.client";
 import { hashGuestToken } from "@/lib/guest-cookie";
 import { userIdFrom } from "@/lib/mcp/auth";
@@ -222,6 +223,7 @@ export function registerScanstoneTools(server: McpServer, opts: { accountOnly?: 
       });
       if (!result.ok) return errorResult(result.error);
       log("info", "mcp_code_created", { kind: "code", owner: result.owner, client: ctx.http?.authInfo?.clientId ?? "anon" });
+      if (result.owner === "account" && userId) queuePlanLimitCheck(userId);
       const payload = createdPayload(result, "code");
       const png = renderQRPng(result.code.shortUrl, {
         fg: result.design.fg,
@@ -286,6 +288,7 @@ export function registerScanstoneTools(server: McpServer, opts: { accountOnly?: 
       });
       if (!result.ok) return errorResult(result.error);
       log("info", "mcp_code_created", { kind: "link", owner: result.owner, client: ctx.http?.authInfo?.clientId ?? "anon" });
+      if (result.owner === "account" && userId) queuePlanLimitCheck(userId);
       const payload = createdPayload(result, "link");
       const lines = [
         `Short link ready: ${result.code.shortUrl} redirects to ${result.code.destination}. The redirect never expires and clicks are counted.`,

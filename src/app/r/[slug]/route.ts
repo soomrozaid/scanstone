@@ -6,6 +6,7 @@ import { log } from "@/lib/log";
 import { envServer } from "@/config/env.server";
 import { lookupWithRetry, tryAgainResponse } from "@/lib/redirect-lookup";
 import { resolveShortLinkRedirect } from "@/lib/redirect-resolve";
+import { runFirstScanCheck } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -62,8 +63,12 @@ export async function GET(
         p_os: os,
         p_referer: headers.get("referer") ?? "",
       });
-      if (rpcError)
+      if (rpcError) {
         log("error", "scan_record_failed", { slug, error: rpcError.message });
+        return;
+      }
+      // Still after the response. A no-op unless product emails are configured.
+      await runFirstScanCheck(code!.id);
     } catch (e) {
       log("error", "scan_record_threw", { slug, error: String(e) });
     }
