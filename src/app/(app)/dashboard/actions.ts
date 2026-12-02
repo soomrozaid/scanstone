@@ -20,6 +20,7 @@ import { removeLogoObject } from "@/lib/qr/logo-server";
 import { log } from "@/lib/log";
 import { ANON_ID_COOKIE } from "@/lib/anon-id";
 import { tryRecordDynamicGeneration } from "@/lib/generation-events";
+import { queuePlanLimitCheck } from "@/lib/email";
 
 export type CodeActionState = { error?: string; ok?: boolean } | null;
 
@@ -149,6 +150,7 @@ async function createRedirect(
   });
 
   log("info", "code_created", { user: user.id });
+  queuePlanLimitCheck(user.id);
   revalidatePath("/dashboard");
   redirect(
     `/dashboard/codes/${codeId}?created=${kind === "link" ? "link" : "1"}`,
