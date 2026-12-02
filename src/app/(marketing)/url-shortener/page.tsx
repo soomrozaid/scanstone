@@ -333,7 +333,9 @@ export default async function UrlShortenerPage({
             <div className="mt-6 text-sm leading-relaxed text-paper/80 [&_a]:!text-verdigris-bright">
               Need a code for print instead? The{" "}
               <Link href="/qr-code-generator" className="underline">free QR code generator</Link>{" "}
-              makes static codes with no account. For menus, see{" "}
+              makes static codes with no account, and the{" "}
+              <Link href="/dynamic-qr-code-generator" className="underline">dynamic QR code generator</Link>{" "}
+              makes codes you can edit after printing. For menus, see{" "}
               <Link href="/restaurant-menu-qr-code" className="underline">restaurant menu QR codes</Link>
               . Full plan limits are on{" "}
               <Link href="/pricing" className="underline">pricing</Link>
