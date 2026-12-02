@@ -4,6 +4,7 @@ import { validateDestinationUrl, codeNameSchema, designSchema } from "@/lib/vali
 import { getShortUrl } from "@/lib/short-url";
 import { hashGuestToken } from "@/lib/guest-cookie";
 import { limitsFor } from "@/lib/plans";
+import { fetchPlanAndSlots } from "@/lib/profile-limits";
 import { brandingAllowed, BRANDING_PRO_ERROR } from "@/lib/qr/branding";
 import type { GuestAdmin } from "@/lib/guest-links";
 import type { WebRiskVerdict } from "@/lib/web-risk";
@@ -144,8 +145,8 @@ export async function createCodeViaAgent(admin: Admin, input: CreateInput): Prom
 
   if (!isGuest) {
     userId = input.userId!;
-    const { data: profile } = await admin.from("profiles").select("plan").eq("id", userId).maybeSingle();
-    const limits = limitsFor(profile?.plan);
+    const profile = await fetchPlanAndSlots(admin, userId);
+    const limits = limitsFor(profile?.plan, profile?.extra_code_slots);
     if (!brandingAllowed({ pro: profile?.plan === "pro", next: design })) {
       return { ok: false, reason: "invalid", error: BRANDING_PRO_ERROR };
     }
@@ -387,8 +388,8 @@ export async function guestScanReports(
 }
 
 async function planFor(admin: Admin, userId: string) {
-  const { data } = await admin.from("profiles").select("plan").eq("id", userId).maybeSingle();
-  return limitsFor(data?.plan);
+  const data = await fetchPlanAndSlots(admin, userId);
+  return limitsFor(data.plan, data.extra_code_slots);
 }
 
 export async function accountScanReports(

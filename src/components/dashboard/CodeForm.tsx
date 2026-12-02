@@ -7,6 +7,7 @@ import {
   type CodeActionState,
 } from "@/app/(app)/dashboard/actions";
 import { CustomSlugField } from "@/components/dashboard/CustomSlugField";
+import { LimitLink } from "@/components/dashboard/LimitLink";
 import { Button, Input, Label, FieldError, Card } from "@/components/ui";
 import { QRPreview } from "@/components/qr/QRPreview";
 import { DesignControls } from "@/components/qr/DesignControls";
@@ -147,6 +148,7 @@ export function CodeForm({
           </p>
         ) : null}
         <FieldError>{state?.error}</FieldError>
+        <LimitLink href={state?.limitHref} />
         {state?.ok && !pending ? (
           <p role="status" className="text-sm text-verdigris-deep">
             Saved. Visitors now land on the new destination.

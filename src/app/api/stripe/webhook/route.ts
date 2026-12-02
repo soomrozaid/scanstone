@@ -4,6 +4,10 @@ import { stripe } from "@/lib/stripe";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { envServer } from "@/config/env.server";
 import { log } from "@/lib/log";
+import {
+  fulfillForeverCheckout,
+  handleForeverRefund,
+} from "@/lib/forever-fulfillment";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +60,18 @@ export async function POST(request: Request) {
             String(session.subscription),
           );
           await applySubscription(admin, sub);
+        } else if (session.mode === "payment") {
+          // One-time Forever code. Other payment sessions are ignored.
+          await fulfillForeverCheckout(admin, stripe, session);
         }
+        break;
+      }
+      case "checkout.session.async_payment_succeeded": {
+        await fulfillForeverCheckout(admin, stripe, event.data.object);
+        break;
+      }
+      case "charge.refunded": {
+        await handleForeverRefund(admin, event.data.object);
         break;
       }
       case "customer.subscription.created":

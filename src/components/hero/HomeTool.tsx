@@ -21,6 +21,7 @@ import { useStaticGenerationEvents } from "@/lib/generation-client";
 import { noteLocalGeneration } from "@/lib/signin-prompt-state";
 import { CopyUrlButton } from "@/components/dashboard/CopyUrlButton";
 import { GuestNoticeDialog } from "@/components/hero/GuestNoticeDialog";
+import { LimitLink } from "@/components/dashboard/LimitLink";
 import { Button, ButtonLink, FieldError, Input } from "@/components/ui";
 import { isScannableCombo } from "@/lib/qr/contrast";
 import { validateDestinationUrl, type QRDesign } from "@/lib/validate";
@@ -476,6 +477,9 @@ export function HomeTool({
                       ? linkState?.error || guestState?.error
                       : null)}
                 </FieldError>
+                {currentMode === "link" ? (
+                  <LimitLink href={linkState?.limitHref} />
+                ) : null}
               </div>
             </div>
             )}

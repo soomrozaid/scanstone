@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createShortUrl } from "@/app/(app)/dashboard/actions";
+import { LimitLink } from "@/components/dashboard/LimitLink";
 import { CustomSlugField } from "@/components/dashboard/CustomSlugField";
 import { Button, FieldError, Input, Label } from "@/components/ui";
 import {
@@ -75,6 +76,7 @@ export function ShortUrlForm({
       </div>
       <CustomSlugField isPro={isPro} />
       <FieldError>{state?.error}</FieldError>
+      <LimitLink href={state?.limitHref} />
       <Button type="submit" variant="accent" disabled={pending}>
         {pending ? "Shortening…" : "Create short URL"}
       </Button>

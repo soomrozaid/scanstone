@@ -17,12 +17,20 @@ import {
 import { brandingAllowed, BRANDING_PRO_ERROR } from "@/lib/qr/branding";
 import { LOGO_BUCKET, logoOwnedBy, validateLogoPng } from "@/lib/qr/logo";
 import { removeLogoObject } from "@/lib/qr/logo-server";
+import { fetchPlanAndSlots } from "@/lib/profile-limits";
+import { foreverOffer } from "@/lib/forever-code";
+import { foreverCodeEnabled } from "@/lib/forever-code.server";
 import { log } from "@/lib/log";
 import { ANON_ID_COOKIE } from "@/lib/anon-id";
 import { tryRecordDynamicGeneration } from "@/lib/generation-events";
 import { queuePlanLimitCheck } from "@/lib/email";
 
-export type CodeActionState = { error?: string; ok?: boolean } | null;
+export type CodeActionState = {
+  error?: string;
+  ok?: boolean;
+  /** Where to send someone who hit their limit: the Forever code screen or the Pro page. */
+  limitHref?: string;
+} | null;
 
 async function requireUserAndPlan() {
   const supabase = await createSupabaseServerClient();
@@ -30,16 +38,14 @@ async function requireUserAndPlan() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("plan")
-    .eq("id", user.id)
-    .single();
+  const profile = await fetchPlanAndSlots(supabase, user.id);
   return {
     supabase,
     user,
-    limits: limitsFor(profile?.plan),
-    pro: profile?.plan === "pro",
+    plan: profile.plan,
+    extraSlots: profile.extra_code_slots,
+    limits: limitsFor(profile.plan, profile.extra_code_slots),
+    pro: profile.plan === "pro",
   };
 }
 
@@ -61,7 +67,8 @@ async function createRedirect(
   formData: FormData,
   kind: "code" | "link",
 ): Promise<CodeActionState> {
-  const { supabase, user, limits, pro } = await requireUserAndPlan();
+  const { supabase, user, limits, pro, plan, extraSlots } =
+    await requireUserAndPlan();
 
   const dest = validateDestinationUrl(
     String(formData.get("destination_url") ?? ""),
@@ -101,11 +108,21 @@ async function createRedirect(
     return { error: "Couldn't check your account limit. Try again." };
   }
   if ((count ?? 0) >= limits.maxCodes) {
+    const offer = foreverOffer({
+      plan,
+      extraSlots,
+      used: count ?? 0,
+      action: "create",
+      enabled: foreverCodeEnabled(),
+    });
     return {
       error:
         limits.maxCodes === PLANS.pro.maxCodes
           ? "You've reached the limit of 500 codes and short URLs. Contact us if you need more."
-          : `You've used all ${limits.maxCodes} free codes and short URLs. Upgrade to Pro for up to 500. Your existing links keep working either way.`,
+          : extraSlots > 0
+            ? `You've used all ${limits.maxCodes} codes and short URLs on your account. Upgrade to Pro for up to 500. Your existing links keep working either way.`
+            : `You've used all ${limits.maxCodes} free codes and short URLs. Upgrade to Pro for up to 500. Your existing links keep working either way.`,
+      limitHref: offer.show && offer.canBuy ? "/dashboard/new" : "/account#upgrade",
     };
   }
 
@@ -161,7 +178,7 @@ export async function updateCode(
   _prev: CodeActionState,
   formData: FormData,
 ): Promise<CodeActionState> {
-  const { supabase, user, limits, pro } = await requireUserAndPlan();
+  const { supabase, user, limits, pro, plan, extraSlots } = await requireUserAndPlan();
 
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/.test(id)) return { error: "Unknown code." };
@@ -173,11 +190,20 @@ export async function updateCode(
     return { error: "Couldn't check your account limit. Try again." };
   }
   if (count > limits.maxCodes) {
+    const offer = foreverOffer({
+      plan,
+      extraSlots,
+      used: count,
+      action: "edit",
+      enabled: foreverCodeEnabled(),
+    });
     return {
       error:
         limits.maxCodes === PLANS.pro.maxCodes
           ? "You're over the plan's 500 codes. Delete one to change a destination. Your links keep working."
-          : `You're over the free plan's ${limits.maxCodes} codes. Delete one or upgrade to Pro to change a destination. Your links keep working.`,
+          : offer.show && offer.canBuy
+            ? `You're over the free plan's ${limits.maxCodes} codes. Delete one, add a Forever code, or upgrade to Pro to change a destination. Your links keep working.`
+            : `You're over the free plan's ${limits.maxCodes} codes. Delete one or upgrade to Pro to change a destination. Your links keep working.`,
     };
   }
 

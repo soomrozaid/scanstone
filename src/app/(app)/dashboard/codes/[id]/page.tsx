@@ -15,6 +15,14 @@ import { Card, Badge } from "@/components/ui";
 import { CodeForm } from "@/components/dashboard/CodeForm";
 import { DownloadButtons } from "@/components/dashboard/DownloadButtons";
 import { DeleteCodeButton } from "@/components/dashboard/DeleteCodeButton";
+import {
+  ForeverOffer,
+  ForeverPending,
+  ForeverReady,
+} from "@/components/dashboard/ForeverOffer";
+import { fetchPlanAndSlots } from "@/lib/profile-limits";
+import { foreverOffer } from "@/lib/forever-code";
+import { foreverCodeEnabled } from "@/lib/forever-code.server";
 import { CopyUrlButton } from "@/components/dashboard/CopyUrlButton";
 import { ScanChart } from "@/components/analytics/ScanChart";
 import { BreakdownList } from "@/components/analytics/BreakdownList";
@@ -35,10 +43,10 @@ export default async function CodeDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ created?: string }>;
+  searchParams: Promise<{ created?: string; unlocked?: string }>;
 }) {
   const { id } = await params;
-  const { created } = await searchParams;
+  const { created, unlocked } = await searchParams;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
 
   const supabase = await createSupabaseServerClient();
@@ -47,8 +55,8 @@ export default async function CodeDetailPage({
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const [{ data: profile }, { data: code }] = await Promise.all([
-    supabase.from("profiles").select("plan").eq("id", user.id).single(),
+  const [profile, { data: code }] = await Promise.all([
+    fetchPlanAndSlots(supabase, user.id),
     supabase
       .from("qr_codes")
       .select("id, slug, name, destination_url, design, scan_count, created_at")
@@ -60,9 +68,19 @@ export default async function CodeDetailPage({
   const { count: used } = await supabase
     .from("qr_codes")
     .select("id", { count: "exact", head: true });
-  const limits = limitsFor(profile?.plan);
+  const limits = limitsFor(profile.plan, profile.extra_code_slots);
   const readOnly = (used ?? 0) > limits.maxCodes;
-  const isPro = profile?.plan === "pro";
+  // Over the cap on Free: offer a Forever code (only when selling is on).
+  const offer = foreverOffer({
+    plan: profile.plan,
+    extraSlots: profile.extra_code_slots,
+    used: used ?? 0,
+    action: "edit",
+    enabled: foreverCodeEnabled(),
+  });
+  const showReady =
+    unlocked === "1" && !readOnly && profile.extra_code_slots > 0;
+  const isPro = profile.plan === "pro";
   const hasFullHistory = !Number.isFinite(limits.historyDays);
   const chartDays = visibleHistoryDays(limits.historyDays);
   // Server component: per-request clock read is intentional.
@@ -207,6 +225,26 @@ export default async function CodeDetailPage({
               Change the destination. Your short URL and printed code keep
               working.
             </p>
+            {offer.show ? (
+              <div className="mt-5">
+                {unlocked === "1" ? (
+                  <ForeverPending />
+                ) : (
+                  <ForeverOffer
+                    variant={offer.variant}
+                    used={offer.used}
+                    extraSlots={offer.extraSlots}
+                    over={offer.over}
+                    from={{ kind: "edit", id: code.id }}
+                  />
+                )}
+              </div>
+            ) : null}
+            {showReady ? (
+              <div className="mt-5">
+                <ForeverReady />
+              </div>
+            ) : null}
             <div className="mt-5">
               <CodeForm
                 readOnly={readOnly}
