@@ -255,6 +255,25 @@ describe("buildScanReports", () => {
     ]);
     expect(r!.topCountries[0]).toEqual({ label: "CA", scans: 2 });
   });
+
+  it("includes a scan from 40 days ago when the window is 365 days", () => {
+    const now = new Date("2026-12-01T12:00:00Z");
+    const [r] = buildScanReports(
+      [{ id: "a", slug: "abcd2345", name: "Menu", destination_url: "https://e.com/", scan_count: 2, created_at: "" }],
+      [
+        { code_id: "a", scanned_at: "2026-12-01T10:00:00Z", country: "CA", device: "mobile" },
+        { code_id: "a", scanned_at: "2026-10-22T10:00:00Z", country: "US", device: "desktop" },
+      ],
+      365,
+      now,
+    );
+    expect(r!.windowDays).toBe(365);
+    expect(r!.scansInWindow).toBe(2);
+    expect(r!.byDay).toEqual([
+      { date: "2026-10-22", scans: 1 },
+      { date: "2026-12-01", scans: 1 },
+    ]);
+  });
 });
 
 function decodePng(buf: Buffer) {

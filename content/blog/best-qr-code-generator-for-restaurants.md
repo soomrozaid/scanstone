@@ -44,7 +44,7 @@ Prices are from each company's pricing page in USD, before tax. Several are only
 
 ### Scanstone
 
-Static codes are free with no account. A free account adds 10 dynamic codes or short links in total, with scan counts for 30 days, SVG downloads and a free [table card maker](/restaurant-menu-qr-code#table-cards) that prints table numbers and the menu address under each code. Scans go through a scst.one short link straight to your menu. Pro is $9 a month or $79 a year for 500 codes and full scan history. If you cancel, every code keeps redirecting: our terms say cancelling, downgrading or going over a limit won't disable an existing redirect. On Free with more than 10 codes you can't change a destination until you delete some or upgrade. Scanstone doesn't host menus, so you need a menu page or public PDF link of your own. No logo in the code and no custom domain yet.
+Static codes are free with no account. A free account adds 10 dynamic codes or short links in total, with scan counts for 1 year, SVG downloads and a free [table card maker](/restaurant-menu-qr-code#table-cards) that prints table numbers and the menu address under each code. Scans go through a scst.one short link straight to your menu. Pro is $9 a month or $79 a year for 500 codes and full scan history. If you cancel, every code keeps redirecting: our terms say cancelling, downgrading or going over a limit won't disable an existing redirect. On Free with more than 10 codes you can't change a destination until you delete some or upgrade. Scanstone doesn't host menus, so you need a menu page or public PDF link of your own. No logo in the code and no custom domain yet.
 
 ### Nommy
 

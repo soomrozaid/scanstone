@@ -38,7 +38,7 @@ const KEY_FACTS = [
   `A link stops only if you delete it or your account, if it breaks our rules on malware, phishing or deceptive redirects, or if Scanstone shuts down for good, with at least 90 days' email notice first.`,
   `A free account gets ${FREE} short links or dynamic QR codes in total, with no card and no trial. Pro is ${PRICING.monthly.label} or ${PRICING.yearly.label} for ${PRO}.`,
   `You can change where a link points at any time, on the free plan too. The short link you shared stays the same.`,
-  `Each link counts clicks by day, country and device type. Free accounts see the last 30 days. No IP addresses are stored.`,
+  `Each link counts clicks by day, country and device type. Free accounts see the last year. No IP addresses are stored.`,
   `People who open your link go straight to your page. There is no ad, countdown or preview page in front of it.`,
   `Every short link comes with a QR code. In your dashboard you can download it as PNG or SVG.`,
 ];
@@ -64,7 +64,7 @@ const COMPARE: Array<{ label: string; scanstone: string; bitly: string; tinyurl:
   },
   {
     label: "Click counts, free",
-    scanstone: "Yes, last 30 days",
+    scanstone: "Yes, last year",
     bitly: "No data history on Free",
     tinyurl: "No, analytics are on Pro",
   },
