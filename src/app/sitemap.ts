@@ -28,6 +28,7 @@ const CORE_LASTMOD = {
   "/url-shortener": "2026-11-30",
   "/dynamic-qr-code-generator": "2026-12-02",
   "/qr-code-that-never-expires": "2026-12-05",
+  "/qr-code-generator-no-subscription": "2026-12-05",
   "/about": "2026-11-28",
   "/privacy": "2026-11-28",
   "/terms": "2026-11-25",
@@ -89,6 +90,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${base}/qr-code-that-never-expires`,
       lastModified: lastModified(CORE_LASTMOD["/qr-code-that-never-expires"]),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${base}/qr-code-generator-no-subscription`,
+      lastModified: lastModified(CORE_LASTMOD["/qr-code-generator-no-subscription"]),
       changeFrequency: "monthly",
       priority: 0.8,
     },

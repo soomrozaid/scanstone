@@ -32,6 +32,24 @@ function PricingJsonLd() {
   );
 }
 
+function PricingFaqJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: NOTES.map((n) => ({
+      "@type": "Question",
+      name: n.q,
+      acceptedAnswer: { "@type": "Answer", text: n.a },
+    })),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
 const ROWS: Array<{ label: string; free: string; pro: string }> = [
   {
     label: "Static QR codes (link, WiFi, vCard, text)",
@@ -111,6 +129,7 @@ export default function PricingPage() {
   return (
     <main id="main" tabIndex={-1}>
       <PricingJsonLd />
+      <PricingFaqJsonLd />
       <DarkHero glow="75% 40%">
         <Container className="grid items-center gap-10 pb-36 pt-16 sm:pt-24 lg:grid-cols-[1.2fr_0.8fr] lg:pb-44">
           <div>

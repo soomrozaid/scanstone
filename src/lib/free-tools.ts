@@ -14,5 +14,6 @@ export const FREE_TOOLS: Array<{ href: string; label: string; footer: string }> 
   { href: "/wifi-qr-code-generator#wifi-sign", label: "WiFi sign", footer: "Printable WiFi sign" },
   { href: "/dynamic-qr-code-generator", label: "Editable QR", footer: "Dynamic QR code" },
   { href: "/qr-code-that-never-expires", label: "Never expires", footer: "QR code that never expires" },
+  { href: "/qr-code-generator-no-subscription", label: "No subscription", footer: "QR code generator, no subscription" },
   { href: "/url-shortener", label: "Short link", footer: "URL shortener" },
 ];
