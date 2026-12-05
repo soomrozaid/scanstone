@@ -57,6 +57,8 @@ That opens the Short link tab on our homepage with the destination already fille
 
 You get 10 free dynamic codes or short links, with no card. Pro is $9 USD a month or $79 USD a year for 500. Existing redirects keep working if you cancel or stop paying. That is in section 2 of our [terms](/terms).
 
+When your assistant has made a code you want to keep editing past the 10 free ones, [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
+
 ## A 30-second check before you print
 
 1. Open the Scanstone link (from the connector or a prefilled page) and confirm the destination is the page you meant.

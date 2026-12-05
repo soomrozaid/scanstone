@@ -55,6 +55,8 @@ Where Scanstone fits: a scan of a Scanstone dynamic code or scst.one short link 
 
 A different problem looks similar: a scan that stops on a warning that the link has been blocked. In a [r/BiTLY thread](https://www.reddit.com/r/BiTLY/comments/1n5vlhg/bitly_blocked_my_qr_code_menu_without_warning/), a restaurant owner wrote that the menu QR code was blocked without warning and that it took about two weeks to get a reply. Every redirect service, Scanstone included, can turn off links it believes break its rules. Ours are listed in our [terms](/terms) (things like malware and phishing pages). If a printed code must never depend on anyone's review, a static code pointing at your own website is the only kind with no company in the middle.
 
+If you want more than the 10 free editable codes, your logo in the code or a custom ending like scst.one/menu, [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
+
 ## Common questions
 
 ### Why does my Bitly QR code show an ad?
