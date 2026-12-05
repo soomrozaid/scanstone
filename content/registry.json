@@ -128,5 +128,29 @@
     "description": "An expired domain breaks every printed copy of a QR code, and a new owner gets every scan. What happened to Xerox's labels and how to keep your codes safe.",
     "date": "2026-12-01",
     "category": "Guide"
+  },
+  {
+    "slug": "myqrcode-com-charge",
+    "collection": "blog",
+    "title": "MYQRCODE.COM charge on your statement? What it is and how to stop it",
+    "description": "MYQRCODE.COM is My QR Code. Why a $1.95 trial turned into monthly charges, how to cancel, whether you can get a refund, and how to replace the code for free.",
+    "date": "2026-12-05",
+    "category": "Rescue"
+  },
+  {
+    "slug": "qr-tiger-qr-code-stopped-working",
+    "collection": "blog",
+    "title": "QR TIGER QR code stopped working? The 500-scan limit and what to do",
+    "description": "QR TIGER free codes stop at 500 scans, and dynamic codes go invalid when a paid plan ends. How to check yours, get it back, or replace it with no scan limit.",
+    "date": "2026-12-05",
+    "category": "Rescue"
+  },
+  {
+    "slug": "edit-qr-code-after-printing",
+    "collection": "blog",
+    "title": "Can you edit a QR code after printing? Yes, if it's dynamic",
+    "description": "How to change where a printed QR code goes without reprinting: check if it is static or dynamic, edit the destination, and what to do when you can't.",
+    "date": "2026-12-05",
+    "category": "Guide"
   }
 ]

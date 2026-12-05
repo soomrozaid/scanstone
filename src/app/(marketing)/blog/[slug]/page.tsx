@@ -18,6 +18,46 @@ const OFFERS: Record<string, { heading: string; intro: string }> = {
     intro:
       "Scanstone never puts a preview or ad page in front of your link, on any plan. Static codes are free with no account, and editable codes keep redirecting even if you never pay.",
   },
+  "myqrcode-com-charge": {
+    heading: "Replacing a My QR Code code?",
+    intro:
+      "Make the new one somewhere with no trial and no surprise renewal. Static codes are free with no account. Editable Scanstone codes need no card, and they keep redirecting if you cancel or never pay.",
+  },
+  "qr-tiger-qr-code-stopped-working": {
+    heading: "Need a replacement with no scan limit?",
+    intro:
+      "Scanstone has no scan limit on any plan and shows nothing before your page. Static codes are free with no account, and editable codes keep redirecting even if you never pay.",
+  },
+  "edit-qr-code-after-printing": {
+    heading: "Make a code you can edit after printing",
+    intro:
+      "A free Scanstone account includes 10 editable codes or short links, with no card and no trial. Change where they go any time, and they keep redirecting even if you never pay.",
+  },
+  "permanent-qr-code": {
+    heading: "Want it permanent and editable?",
+    intro:
+      "Static codes are free with no account and can't be switched off. If the link might change, a free Scanstone account adds 10 editable codes whose redirects keep working even if you never pay.",
+  },
+  "what-happens-to-qr-codes-when-you-cancel": {
+    heading: "Codes that keep working after you cancel",
+    intro:
+      "Scanstone's terms say cancelling, downgrading or never paying doesn't switch off a redirect. Start with 10 free editable codes, no card and no trial.",
+  },
+  "qr-code-1-dollar-trial-subscription": {
+    heading: "No trial, no card, no renewal",
+    intro:
+      "Static codes are free with no account. Editable Scanstone codes need no card, and they keep redirecting even if you never pay. Pro is only for people who want more than 10 or their logo in the code.",
+  },
+  "qr-code-subscription-trap": {
+    heading: "Print a code that can't be held hostage",
+    intro:
+      "Static codes are free with no account. Editable Scanstone codes keep redirecting if you cancel, downgrade or never pay, and that is written into our terms.",
+  },
+  "qr-code-stopped-working-how-to-fix": {
+    heading: "Replace it with one that won't stop",
+    intro:
+      "Static codes are free with no account. Editable Scanstone codes keep redirecting if you cancel, downgrade or never pay, with no scan limit and no ad page.",
+  },
 };
 
 export function generateStaticParams() {
