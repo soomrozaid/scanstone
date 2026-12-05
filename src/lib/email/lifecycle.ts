@@ -5,6 +5,7 @@ import {
   firstScanEmail,
   planLimit10Email,
   planLimit8Email,
+  type EmailExtras,
   type EmailKind,
   type RenderedEmail,
 } from "@/lib/email/templates";
@@ -15,11 +16,46 @@ export const PLAN_LIMIT_WARNING_AT = 8;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Db = { from: (table: string) => any };
 
+export interface PromoDeps {
+  /** True while the launch offer is running. */
+  active: () => boolean;
+  /** True if this user asked to stop offers. Anything unknown must throw or return true. */
+  optedOut: (userId: string) => Promise<boolean>;
+  /** Signed-in checkout link that carries the offer. */
+  offerUrl: string;
+  /** One-click link that stops offers for this user. */
+  unsubscribeUrl: (userId: string) => string;
+}
+
 export interface LifecycleDeps {
   admin: Db;
   appUrl: string;
   enabled: () => boolean;
-  send: (email: RenderedEmail & { to: string; idempotencyKey: string }) => Promise<boolean>;
+  send: (
+    email: RenderedEmail & {
+      to: string;
+      idempotencyKey: string;
+      /** Set only when the email carries the offer; becomes the List-Unsubscribe header. */
+      listUnsubscribeUrl?: string;
+    },
+  ) => Promise<boolean>;
+  /** Omit to send the emails without any offer. */
+  promo?: PromoDeps;
+}
+
+/**
+ * The offer is added only while it is running, only if promo wiring exists, and
+ * only if we positively know the user has not opted out. Any doubt means no offer.
+ */
+async function extrasFor(deps: LifecycleDeps, userId: string): Promise<EmailExtras> {
+  const promo = deps.promo;
+  if (!promo || !promo.active()) return {};
+  try {
+    if (await promo.optedOut(userId)) return {};
+  } catch {
+    return {};
+  }
+  return { offerUrl: promo.offerUrl, unsubscribeUrl: promo.unsubscribeUrl(userId) };
 }
 
 /**
@@ -57,13 +93,15 @@ async function deliver(
   kind: EmailKind,
   codeId: string | null,
   to: string,
-  email: RenderedEmail,
+  build: (extras: EmailExtras) => RenderedEmail,
 ): Promise<boolean> {
   if (!(await claim(deps, userId, kind, codeId))) return false;
+  const extras = await extrasFor(deps, userId);
   const sent = await deps.send({
-    ...email,
+    ...build(extras),
     to,
     idempotencyKey: `${kind}:${userId}`,
+    listUnsubscribeUrl: extras.offerUrl ? extras.unsubscribeUrl : undefined,
   });
   if (!sent) {
     await release(deps, userId, kind);
@@ -99,9 +137,9 @@ export async function notifyPlanLimit(
 
     const max = PLANS.free.maxCodes;
     if (count >= max) {
-      await deliver(deps, userId, "plan_limit_10", null, profile.email, planLimit10Email({ appUrl: deps.appUrl }));
+      await deliver(deps, userId, "plan_limit_10", null, profile.email, (x) => planLimit10Email({ appUrl: deps.appUrl, ...x }));
     } else if (count >= PLAN_LIMIT_WARNING_AT) {
-      await deliver(deps, userId, "plan_limit_8", null, profile.email, planLimit8Email({ appUrl: deps.appUrl }));
+      await deliver(deps, userId, "plan_limit_8", null, profile.email, (x) => planLimit8Email({ appUrl: deps.appUrl, ...x }));
     }
   } catch (error) {
     log("error", "plan_limit_email_threw", { error: String(error) });
@@ -152,12 +190,14 @@ export async function notifyFirstScan(
       "first_scan",
       code.id,
       profile.email,
-      firstScanEmail({
-        appUrl: deps.appUrl,
-        codeId: code.id,
-        codeName: code.name,
-        shortUrl: getShortUrl(code.slug).replace(/^https?:\/\//, ""),
-      }),
+      (x) =>
+        firstScanEmail({
+          appUrl: deps.appUrl,
+          codeId: code.id,
+          codeName: code.name,
+          shortUrl: getShortUrl(code.slug).replace(/^https?:\/\//, ""),
+          ...x,
+        }),
     );
   } catch (error) {
     log("error", "first_scan_email_threw", { error: String(error) });

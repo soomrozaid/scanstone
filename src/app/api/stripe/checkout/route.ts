@@ -4,6 +4,11 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe";
 import { envServer } from "@/config/env.server";
 import { log } from "@/lib/log";
+import {
+  isLaunchOfferValue,
+  launchOfferActive,
+  LAUNCH_OFFER,
+} from "@/lib/launch-offer";
 
 /** Creates a Stripe Checkout session for the Pro subscription. */
 export async function POST(request: Request) {
@@ -20,6 +25,15 @@ export async function POST(request: Request) {
     interval === "yearly"
       ? envServer.STRIPE_YEARLY_PRICE_ID
       : envServer.STRIPE_MONTHLY_PRICE_ID;
+
+  // The launch offer applies only to Pro yearly, only through the offer link,
+  // and only while it runs. Stripe does not allow a coupon together with
+  // allow_promotion_codes, so a visitor with the offer gets the coupon and
+  // everyone else keeps the promotion-code box.
+  const offer =
+    interval === "yearly" &&
+    isLaunchOfferValue(form.get(LAUNCH_OFFER.param)) &&
+    launchOfferActive();
 
   try {
     // Reuse the Stripe customer if one exists.
@@ -47,15 +61,31 @@ export async function POST(request: Request) {
         .eq("id", user.id);
     }
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
+    const base = {
+      mode: "subscription" as const,
       customer: customerId,
       line_items: [{ price: priceId, quantity: 1 }],
-      allow_promotion_codes: true,
       success_url: `${envServer.APP_URL}/account?upgraded=1`,
       cancel_url: `${envServer.APP_URL}/account`,
       metadata: { supabase_user_id: user.id },
       subscription_data: { metadata: { supabase_user_id: user.id } },
+    };
+
+    let session;
+    if (offer) {
+      try {
+        session = await stripe.checkout.sessions.create({
+          ...base,
+          discounts: [{ coupon: LAUNCH_OFFER.couponId }],
+        });
+      } catch (e) {
+        // A missing or expired coupon must never block a paying customer.
+        log("error", "launch_offer_coupon_failed", { error: String(e) });
+      }
+    }
+    session ??= await stripe.checkout.sessions.create({
+      ...base,
+      allow_promotion_codes: true,
     });
 
     if (!session.url) throw new Error("Checkout session has no URL");

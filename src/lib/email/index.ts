@@ -9,13 +9,27 @@ import {
   type LifecycleDeps,
 } from "@/lib/email/lifecycle";
 import { log } from "@/lib/log";
+import { launchOfferActive, launchOfferPath } from "@/lib/launch-offer";
+import { PROMO_OPTOUT_KEY, unsubscribeUrl } from "@/lib/email/unsubscribe";
 
 function deps(): LifecycleDeps {
+  const admin = createSupabaseAdminClient();
+  const appUrl = envServer.APP_URL.replace(/\/+$/, "");
   return {
-    admin: createSupabaseAdminClient(),
-    appUrl: envServer.APP_URL.replace(/\/+$/, ""),
+    admin,
+    appUrl,
     enabled: productEmailEnabled,
     send: sendProductEmail,
+    promo: {
+      active: () => launchOfferActive(),
+      optedOut: async (userId) => {
+        const { data, error } = await admin.auth.admin.getUserById(userId);
+        if (error || !data?.user) throw error ?? new Error("user not found");
+        return data.user.user_metadata?.[PROMO_OPTOUT_KEY] === true;
+      },
+      offerUrl: `${appUrl}${launchOfferPath()}`,
+      unsubscribeUrl: (userId) => unsubscribeUrl(appUrl, userId),
+    },
   };
 }
 

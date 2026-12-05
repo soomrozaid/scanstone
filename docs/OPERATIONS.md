@@ -132,3 +132,10 @@ limit) and `first_scan` (the owner's first scan across all their codes).
   and guest-link claims. The first-scan check runs inside the existing
   `after()` in `/r/[slug]`, so redirect latency is unchanged.
 - To stop an email for one user, insert their `(user_id, kind)` row by hand.
+
+## Launch offer (Pro yearly, first year $59) and offer emails
+
+- Stripe coupon `LAUNCH59`: $20 USD off, `duration: once`, Pro product only, `redeem_by` 2027-01-01T05:59:59Z (end of Dec 31, 2026 in Saskatchewan). Constants live in `src/lib/launch-offer.ts`; change both together to extend or end the offer.
+- Applied only through `/account/upgrade?plan=yearly&offer=launch` (checkout route adds `discounts`; everyone else keeps the promotion-code box). If the coupon fails, checkout falls back to full price instead of blocking.
+- The first-scan and plan-limit emails add the offer while it runs, with the sender address and a one-click "stop offers" link (`/api/email/unsubscribe`, HMAC-signed, stored as `user_metadata.promo_emails_optout` on the auth user, no schema change). Opted-out users, unreadable opt-out state, and users after the end date get the email without the offer. Alerts themselves are unchanged.
+- The dashboard shows a matching banner to Free accounts while the offer runs.

@@ -48,6 +48,23 @@ describe("product email copy", () => {
     expect(e.text).toContain(`${appUrl}/dashboard/codes/id-1`);
   });
 
+  it("always carries the sender identity and mailing address", () => {
+    for (const e of all()) {
+      expect(e.text).toContain("Scanstone, Collider, 15 Innovation Blvd #230, Saskatoon, SK, Canada");
+      expect(e.html).toContain("15 Innovation Blvd #230");
+    }
+  });
+
+  it("shows the offer only together with an unsubscribe link", () => {
+    const offerUrl = "https://www.scanstone.ca/account/upgrade?plan=yearly&offer=launch";
+    const without = planLimit10Email({ appUrl, offerUrl });
+    expect(without.text).not.toContain("offer=launch");
+    const full = planLimit10Email({ appUrl, offerUrl, unsubscribeUrl: "https://www.scanstone.ca/api/email/unsubscribe?u=1&t=2" });
+    expect(full.text).toContain("offer=launch");
+    expect(full.text).toContain("Stop offers like this");
+    expect(full.subject).toBe("You've used all 10 free codes");
+  });
+
   it("escapeHtml handles the five special characters", () => {
     expect(escapeHtml(`&<>"'`)).toBe("&amp;&lt;&gt;&quot;&#39;");
   });
