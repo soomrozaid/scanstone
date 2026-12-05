@@ -37,7 +37,7 @@ If you change it often, for example a rental with a new password for each bookin
 
 ## Make the card do more
 
-Many hosts and cafes want a second code on the same card: a menu, a house guide, a review page. Each can be an editable Scanstone code, so you print once and change the destination later. The free plan covers 10. For more than 10, your logo in the code, a print-ready PDF or your own link ending like scst.one/menu, Pro is $9 USD a month or $79 USD a year. Launch offer: [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, and the offer ends December 31, 2026. If you cancel or stop paying, existing codes and links keep redirecting (section 2 of our [terms](/terms)).
+Many hosts and cafes want a second code on the same card: a menu, a house guide, a review page. Each can be an editable Scanstone code, so you print once and change the destination later. The free plan covers 10. For more than 10, your logo in the code, a print-ready PDF or your own link ending like scst.one/menu, Pro is $9 USD a month or $79 USD a year. Launch offer: [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, and the offer ends December 31, 2026. If you cancel or stop paying, existing codes and links keep redirecting (section 2 of our [terms](/terms)).
 
 ## Common questions
 

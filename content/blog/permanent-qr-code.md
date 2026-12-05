@@ -73,7 +73,7 @@ To be straight about the limits: deleting a code stops it, and a dynamic code de
 
 Scan it and read the address. If it's a QR company's short link, the only ways to bring it back are to reactivate the original account with that company or to reprint. No other company can revive it. Our guide to [a QR code that stopped working](/blog/qr-code-stopped-working-how-to-fix) goes through each case.
 
-For more than 10 editable codes, your logo in the code or a custom ending like scst.one/menu: [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
+For more than 10 editable codes, your logo in the code or a custom ending like scst.one/menu: [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
 
 ## Common questions
 
