@@ -34,6 +34,30 @@ const CORE_LASTMOD = {
   "/terms": "2026-11-25",
 } as const;
 
+/** Static Labs pages (public/labs). Update the date only when a page changes. */
+const LABS_PATHS = [
+  "/labs/clipmath/best-length-for-clipping-shorts",
+  "/labs/clipmath/best-time-to-post-clipping-shorts",
+  "/labs/clipmath/clipping-cpm-calculator",
+  "/labs/clipmath/content-rewards-clip-rejected-disclosure",
+  "/labs/clipmath/how-many-clips-per-day",
+  "/labs/clipmath",
+  "/labs/clipmath/tiktok-clipping-us-uk-views-new-account",
+  "/labs/clipmath/which-clip-formats-get-views",
+  "/labs/clipmath/why-clipping-shorts-get-no-views",
+  "/labs/gig-ledger-ca/delivery-driver-gst-hst-canada",
+  "/labs/gig-ledger-ca/do-rideshare-drivers-need-gst-hst-registration",
+  "/labs/gig-ledger-ca/driver-vehicle-business-use-percentage-calculator",
+  "/labs/gig-ledger-ca/gst-hst-in-uber-fare-calculator",
+  "/labs/gig-ledger-ca",
+  "/labs/gig-ledger-ca/ontario-rideshare-driver-hst",
+  "/labs/gig-ledger-ca/rideshare-delivery-driver-t2125-expense-categories",
+  "/labs/gig-ledger-ca/saskatchewan-rideshare-driver-gst-and-rules",
+  "/labs/gig-ledger-ca/self-employed-driver-vehicle-expenses-canada",
+  "/labs/gig-ledger-ca/should-i-register-for-gst-hst-gig-driver",
+] as const;
+const LABS_LASTMOD = "2026-12-05";
+
 function lastModified(isoDate: string): Date {
   return new Date(`${isoDate}T00:00:00Z`);
 }
@@ -95,7 +119,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/qr-code-generator-no-subscription`,
-      lastModified: lastModified(CORE_LASTMOD["/qr-code-generator-no-subscription"]),
+      lastModified: lastModified(
+        CORE_LASTMOD["/qr-code-generator-no-subscription"],
+      ),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -162,5 +188,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...blogPosts];
+  const labsPages: MetadataRoute.Sitemap = LABS_PATHS.map((path) => ({
+    url: `${base}${path}`,
+    lastModified: lastModified(LABS_LASTMOD),
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...staticPages, ...blogPosts, ...labsPages];
 }
