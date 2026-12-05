@@ -53,7 +53,11 @@ export async function signUp(
 
   // A Pro choice from /pricing survives email confirmation via the callback URL.
   // If there is no plan, a safe `next` (for example after creating a guest link) is used.
-  const destination = postAuthPath(formData.get("plan"), formData.get("next"));
+  const destination = postAuthPath(
+    formData.get("plan"),
+    formData.get("next"),
+    formData.get("offer"),
+  );
 
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signUp({
@@ -101,7 +105,13 @@ export async function signIn(
   if (error) return { error: "Wrong email or password." };
   if (data.user) await onAuthComplete(data.user.id);
 
-  redirect(postAuthPath(formData.get("plan"), formData.get("next")));
+  redirect(
+    postAuthPath(
+      formData.get("plan"),
+      formData.get("next"),
+      formData.get("offer"),
+    ),
+  );
 }
 
 export async function sendMagicLink(
@@ -114,7 +124,11 @@ export async function sendMagicLink(
     return { error: "Too many attempts. Try again in a few minutes." };
   }
 
-  const destination = postAuthPath(formData.get("plan"), formData.get("next"));
+  const destination = postAuthPath(
+    formData.get("plan"),
+    formData.get("next"),
+    formData.get("offer"),
+  );
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: email.data,

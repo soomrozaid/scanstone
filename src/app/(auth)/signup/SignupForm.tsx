@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { signUp, type AuthState } from "../actions";
 import { Button, Input, Label, FieldError } from "@/components/ui";
-import type { ProInterval } from "@/lib/checkout-intent";
+import type { ProInterval, ProOffer } from "@/lib/checkout-intent";
 import {
   captureAttribution,
   readAttributionPayload,
@@ -11,9 +11,11 @@ import {
 
 export function SignupForm({
   plan,
+  offer,
   next,
 }: {
   plan?: ProInterval | null;
+  offer?: ProOffer | null;
   next?: string;
 }) {
   const [state, action, pending] = useActionState<AuthState, FormData>(
@@ -43,6 +45,7 @@ export function SignupForm({
   return (
     <form action={action} className="space-y-4">
       {plan ? <input type="hidden" name="plan" value={plan} /> : null}
+      {offer ? <input type="hidden" name="offer" value={offer} /> : null}
       <input type="hidden" name="next" value={next ?? "/dashboard"} />
       <input type="hidden" name="attribution" ref={attributionRef} />
       <div>

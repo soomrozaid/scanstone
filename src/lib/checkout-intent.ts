@@ -3,6 +3,8 @@
  * checkout. Every value that reaches a redirect goes through these helpers.
  */
 
+import { isLaunchOfferValue, LAUNCH_OFFER } from "@/lib/launch-offer";
+
 export const PRO_INTERVALS = ["monthly", "yearly"] as const;
 export type ProInterval = (typeof PRO_INTERVALS)[number];
 
@@ -17,8 +19,27 @@ export function parseProInterval(raw: unknown): ProInterval | null {
 /** Signed-in page that sends the visitor on to Stripe checkout. */
 export const UPGRADE_PATH = "/account/upgrade";
 
-export function upgradePath(interval: ProInterval): string {
-  return `${UPGRADE_PATH}?plan=${interval}`;
+/** The only offer that can ride along with a Pro choice. */
+export type ProOffer = typeof LAUNCH_OFFER.value;
+
+/**
+ * The launch offer applies to the yearly plan only. Anything else, including a
+ * missing value, a different casing or an array, means "no offer".
+ */
+export function parseProOffer(
+  interval: ProInterval | null,
+  raw: unknown,
+): ProOffer | null {
+  if (interval !== "yearly") return null;
+  return isLaunchOfferValue(raw) ? LAUNCH_OFFER.value : null;
+}
+
+export function upgradePath(
+  interval: ProInterval,
+  offer: ProOffer | null = null,
+): string {
+  const base = `${UPGRADE_PATH}?plan=${interval}`;
+  return offer ? `${base}&${LAUNCH_OFFER.param}=${offer}` : base;
 }
 
 /**
@@ -47,9 +68,13 @@ export function safeNextPath(raw: unknown, fallback = "/dashboard"): string {
  * Where to go after auth: a valid Pro choice wins and goes to checkout,
  * otherwise a safe `next`, otherwise the dashboard.
  */
-export function postAuthPath(plan: unknown, next: unknown): string {
+export function postAuthPath(
+  plan: unknown,
+  next: unknown,
+  offer: unknown = null,
+): string {
   const interval = parseProInterval(plan);
-  if (interval) return upgradePath(interval);
+  if (interval) return upgradePath(interval, parseProOffer(interval, offer));
   return safeNextPath(next);
 }
 

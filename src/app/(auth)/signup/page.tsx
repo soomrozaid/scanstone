@@ -7,6 +7,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PRICING } from "@/lib/plans";
 import {
   parseProInterval,
+  parseProOffer,
   safeNextPath,
   upgradePath,
 } from "@/lib/checkout-intent";
@@ -19,10 +20,11 @@ export const metadata: Metadata = {
 export default async function SignupPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plan?: string; next?: string }>;
+  searchParams: Promise<{ plan?: string; next?: string; offer?: string }>;
 }) {
   const params = await searchParams;
   const plan = parseProInterval(params.plan);
+  const offer = parseProOffer(plan, params.offer);
   const next = safeNextPath(params.next);
 
   if (plan) {
@@ -38,11 +40,12 @@ export default async function SignupPage({
       unstable_rethrow(e);
       // A failed session check just means we show the form.
     }
-    if (signedIn) redirect(upgradePath(plan));
+    if (signedIn) redirect(upgradePath(plan, offer));
   }
 
   const loginParams = new URLSearchParams();
   if (plan) loginParams.set("plan", plan);
+  if (offer) loginParams.set("offer", offer);
   if (next !== "/dashboard") loginParams.set("next", next);
   const loginQuery = loginParams.toString();
   const loginHref = loginQuery ? `/login?${loginQuery}` : "/login";
@@ -67,7 +70,7 @@ export default async function SignupPage({
         </>
       }
     >
-      <SignupForm plan={plan} next={next} />
+      <SignupForm plan={plan} offer={offer} next={next} />
     </AuthShell>
   );
 }

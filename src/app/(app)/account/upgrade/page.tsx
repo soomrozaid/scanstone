@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PRICING } from "@/lib/plans";
-import { parseProInterval } from "@/lib/checkout-intent";
+import { parseProInterval, parseProOffer } from "@/lib/checkout-intent";
 import {
   isLaunchOfferValue,
   launchOfferActive,
@@ -36,7 +36,11 @@ export default async function UpgradePage({
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect(`/login?plan=${plan}`);
+  if (!user) {
+    // Keep the launch offer through login and signup, for yearly only.
+    const keep = parseProOffer(plan, params.offer);
+    redirect(`/login?plan=${plan}${keep ? `&offer=${keep}` : ""}`);
+  }
 
   const { data: profile } = await supabase
     .from("profiles")
@@ -46,7 +50,9 @@ export default async function UpgradePage({
   if (profile?.plan === "pro") redirect("/account");
 
   const offer =
-    plan === "yearly" && isLaunchOfferValue(params.offer) && launchOfferActive();
+    plan === "yearly" &&
+    isLaunchOfferValue(params.offer) &&
+    launchOfferActive();
 
   return (
     <div className="mx-auto max-w-md">
@@ -59,11 +65,10 @@ export default async function UpgradePage({
           {offer
             ? `$${LAUNCH_FIRST_YEAR_USD} USD for your first year with the launch offer (normally ${PRICING.yearly.label}, and the offer ends ${LAUNCH_OFFER.endsLabel}), then ${PRICING.yearly.label}.`
             : `${PRICING[plan].label}.`}{" "}
-          It renews every{" "}
-          {plan === "yearly" ? "year" : "month"} until you cancel, and you can
-          cancel any time from your Account page. Payment is handled by
-          Stripe, which shows the exact amount before you pay. If you cancel,
-          your codes and short links keep working.
+          It renews every {plan === "yearly" ? "year" : "month"} until you
+          cancel, and you can cancel any time from your Account page. Payment is
+          handled by Stripe, which shows the exact amount before you pay. If you
+          cancel, your codes and short links keep working.
         </p>
         <AutoCheckoutForm interval={plan} offer={offer} />
         <p className="mt-4 text-xs text-ink-faint">
