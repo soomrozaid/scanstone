@@ -82,18 +82,19 @@
   {
     "slug": "bitly-qr-code-ad-preview-page",
     "collection": "blog",
-    "title": "Bitly QR code showing an ad? Why, and how to remove it",
-    "description": "Bitly puts a preview page with an ad in front of free-plan links and QR codes. How to tell which kind you have, what removes it, and when you must reprint.",
+    "title": "Bitly QR code showing an ad? How to remove the preview page",
+    "description": "Bitly puts an ad preview page in front of free-plan links and QR codes. Which codes can lose it, what it costs, and a free option with no ad page at all.",
     "date": "2026-11-24",
-    "category": "Rescue"
+    "category": "Rescue",
+    "updated": "2026-12-05"
   },
   {
     "slug": "qr-code-creator-charged-133",
     "collection": "blog",
-    "title": "ASK.QRCODECREATOR.COM charge? Why QR Code Creator billed $133.20",
-    "description": "ASK.QRCODECREATOR.COM DUBLIN is QR Code Creator (Convertizing LTD). Why its $11.10 plan charged $133.20, how to stop the renewal, ask for a refund and replace your code.",
+    "title": "ASK.QRCODECREATOR.COM DUBLIN charge of $133.20? Refund and fix",
+    "description": "ASK.QRCODECREATOR.COM DUBLIN is QR Code Creator. Why its $11.10 plan billed $133.20, how to stop the renewal, ask for a refund, and replace the code for free.",
     "date": "2026-11-26",
-    "updated": "2026-12-02",
+    "updated": "2026-12-05",
     "category": "Rescue"
   },
   {

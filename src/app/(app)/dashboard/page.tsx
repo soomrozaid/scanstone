@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { limitsFor, PLANS } from "@/lib/plans";
+import { limitsFor, PLANS, PRICING } from "@/lib/plans";
+import { upgradePath } from "@/lib/checkout-intent";
 import { fetchPlanAndSlots } from "@/lib/profile-limits";
 import { foreverCodeEnabled } from "@/lib/forever-code.server";
 import { getShortUrl } from "@/lib/short-url";
@@ -195,6 +196,30 @@ export default async function DashboardPage({
           })}
         </ul>
       )}
+
+      {profile.plan !== "pro" &&
+      used >= limits.maxCodes - 2 &&
+      used < limits.maxCodes ? (
+        <Card
+          className="mt-6 flex flex-wrap items-center justify-between gap-3 border-verdigris/40 bg-verdigris/5 p-5"
+          data-testid="near-limit-banner"
+        >
+          <p className="text-sm text-ink-soft">
+            You&apos;ve used {used} of {limits.maxCodes} codes and short URLs.
+            Pro gives you {PLANS.pro.maxCodes}, your logo in the code and a
+            print-ready PDF for {PRICING.yearly.label} or {PRICING.monthly.label}.
+            Every code keeps working whatever you decide.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <ButtonLink href={upgradePath("yearly")} variant="accent">
+              Go Pro yearly
+            </ButtonLink>
+            <ButtonLink href={upgradePath("monthly")} variant="ghost">
+              Monthly
+            </ButtonLink>
+          </div>
+        </Card>
+      ) : null}
 
       {used >= limits.maxCodes && profile.plan !== "pro" ? (
         foreverOn ? (

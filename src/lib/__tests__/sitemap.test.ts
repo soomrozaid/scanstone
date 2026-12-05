@@ -31,6 +31,7 @@ describe("sitemap lastmod", () => {
     expect(entries["/help"]).toBe("2026-11-30T00:00:00.000Z");
     expect(entries["/url-shortener"]).toBe("2026-11-30T00:00:00.000Z");
     expect(entries["/dynamic-qr-code-generator"]).toBe("2026-12-02T00:00:00.000Z");
+    expect(entries["/qr-code-that-never-expires"]).toBe("2026-12-05T00:00:00.000Z");
     expect(entries["/ai"]).toBe("2026-11-28T00:00:00.000Z");
     expect(entries["/privacy"]).toBe("2026-11-28T00:00:00.000Z");
     expect(entries["/terms"]).toBe("2026-11-25T00:00:00.000Z");

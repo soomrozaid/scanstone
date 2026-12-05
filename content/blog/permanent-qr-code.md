@@ -29,7 +29,7 @@ This is the simplest and the most durable. Put the page's address straight into 
 
 The catch is that a printed static code can't be pointed somewhere else. You can still change what's on the page, though. If your menu lives at yourcafe.com/menu and you edit that page, the same printed code shows the new menu. That covers most restaurants, shops and events.
 
-Our [free QR code generator](/qr-code-generator) makes static codes with no account, no trial and no watermark, and you can download PNG or SVG.
+Our [free QR code generator](/qr-code-generator) makes static codes with no account, no trial and no watermark, and you can download PNG or SVG. If you just want one that never expires, start on our [QR code that never expires](/qr-code-that-never-expires) page.
 
 ### 2. A static code to a redirect on your own domain
 

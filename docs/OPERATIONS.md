@@ -46,8 +46,17 @@ guest cookies.
 - TEST product `prod_UsMi8zu1sDxhQ4`; prices `price_1Tsbz82LwqRiisrs2qeZssZd`,
   `price_1Tsbz82LwqRiisrsYQVYc7OD` (used by `.env.local`).
 - LIVE webhook endpoint `we_1Tsci52LwqRiisrsyDmoWEBn` →
-  `https://scanstone.vercel.app/api/stripe/webhook`
-  (events: checkout.session.completed, customer.subscription.created/updated/deleted).
+  `https://www.scanstone.ca/api/stripe/webhook`
+  (events: checkout.session.completed, checkout.session.async_payment_succeeded,
+  customer.subscription.created/updated/deleted, charge.refunded).
+  Changed 2026-12-05 from `https://scanstone.vercel.app/api/stripe/webhook`,
+  which now 301-redirects to www.scanstone.ca. Stripe does not follow
+  redirects, so the webhook URL must always be the canonical production
+  origin. The old URL is kept in the endpoint's `metadata.previous_url`.
+- Card statement names: the account prefix is still "FBL PRJ" / descriptor
+  "FABLE PROJ" (change in Dashboard → Settings → Public details). Pro
+  subscriptions use product `statement_descriptor` "SCANSTONE PRO"; Forever code
+  payments add `statement_descriptor_suffix` "SCANSTONE".
 - Entitlements flow exclusively through the webhook → `profiles.plan`. If a
   customer says "I paid but I'm not Pro": Stripe Dashboard → webhook endpoint →
   check delivery attempts; replaying the event is safe (idempotency table

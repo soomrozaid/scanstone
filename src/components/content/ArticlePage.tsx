@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { DarkHero } from "@/components/cinema/DarkHero";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { SplitWords } from "@/components/cinema/SplitWords";
@@ -111,7 +112,16 @@ function JsonLd({ doc, body }: { doc: DocMeta; body: string }) {
   );
 }
 
-export function ArticlePage({ doc, body }: { doc: DocMeta; body: string }) {
+export function ArticlePage({
+  doc,
+  body,
+  offer,
+}: {
+  doc: DocMeta;
+  body: string;
+  /** Optional offer shown above the article text. */
+  offer?: ReactNode;
+}) {
   const minutes = readingMinutes(body);
   return (
     <main id="main" tabIndex={-1}>
@@ -158,6 +168,8 @@ export function ArticlePage({ doc, body }: { doc: DocMeta; body: string }) {
       </DarkHero>
       <div className="mx-auto max-w-3xl px-5 pb-24 sm:px-8">
       <hr className="hairline mt-8 border-0" />
+
+      {offer ? <div className="mt-8">{offer}</div> : null}
 
       <article data-article className="article-ink mt-8">
         <Prose>{body}</Prose>
