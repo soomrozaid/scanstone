@@ -152,5 +152,29 @@
     "description": "How to change where a printed QR code goes without reprinting: check if it is static or dynamic, edit the destination, and what to do when you can't.",
     "date": "2026-12-05",
     "category": "Guide"
+  },
+  {
+    "slug": "is-qr-code-creator-a-scam",
+    "collection": "blog",
+    "title": "Is QR Code Creator a scam? What ASK.QRCODECREATOR.COM billing complaints show",
+    "description": "QR Code Creator is a real service by Convertizing LTD. The complaints are about a plan shown as $11.10 a month that bills $133.20 a year. What the terms say and what to do.",
+    "date": "2026-12-05",
+    "category": "Rescue"
+  },
+  {
+    "slug": "wifi-qr-code-for-guests",
+    "collection": "blog",
+    "title": "WiFi QR code for guests: make and print a scan-to-join sign",
+    "description": "How to make a free WiFi QR code for guests, print a 4 x 6 sign, keep your main network private, and what to do when you change the password.",
+    "date": "2026-12-05",
+    "category": "Guide"
+  },
+  {
+    "slug": "qr-code-on-business-card",
+    "collection": "blog",
+    "title": "QR code on a business card: vCard or link, and how big to print it",
+    "description": "Should a business card QR code be a vCard or a link? Size, print tips from Vistaprint, and how to keep the card working when your details change.",
+    "date": "2026-12-05",
+    "category": "Guide"
   }
 ]

@@ -68,6 +68,8 @@ Our guide on [what to do when a QR code stops working](/blog/qr-code-stopped-wor
 
 At Scanstone there's no trial and no card needed to start. Static codes are free with no account. The free plan has 10 editable codes or scst.one short links, and [Pro](/pricing) is $9 USD a month or $79 USD a year, with the yearly price shown as a yearly price. If you email hello@scanstone.ca within 14 days of a Pro charge, we refund it in full. If you cancel or stop paying, your existing codes and links keep redirecting; that's in section 2 of our [terms](/terms).
 
+If you need your replacement code to be editable, with your logo in it or your own link ending like scst.one/menu, [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting. A refund is available in full if you email hello@scanstone.ca within 14 days of a charge.
+
 ## Common questions
 
 ### What is ASK.QRCODECREATOR.COM?

@@ -58,6 +58,21 @@ const OFFERS: Record<string, { heading: string; intro: string }> = {
     intro:
       "Static codes are free with no account. Editable Scanstone codes keep redirecting if you cancel, downgrade or never pay, with no scan limit and no ad page.",
   },
+  "is-qr-code-creator-a-scam": {
+    heading: "Replacing a QR Code Creator code?",
+    intro:
+      "Make the new one somewhere with no trial and no surprise annual charge. Static codes are free with no account. Editable Scanstone codes need no card, and they keep redirecting if you cancel or never pay.",
+  },
+  "wifi-qr-code-for-guests": {
+    heading: "Make a free WiFi sign, then add a code you can edit",
+    intro:
+      "The WiFi code is free with no account. For a menu or house guide on the same card, a free Scanstone account adds 10 editable codes that keep redirecting even if you never pay.",
+  },
+  "qr-code-on-business-card": {
+    heading: "A business card code you can change later",
+    intro:
+      "Point an editable Scanstone code at your site or a page of yours, and your printed cards keep working when your details change. Free accounts get 10, no card and no trial.",
+  },
 };
 
 export function generateStaticParams() {
