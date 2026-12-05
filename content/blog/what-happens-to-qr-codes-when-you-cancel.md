@@ -88,7 +88,21 @@ Redirects do end if you delete the code or your account, or if a code breaks our
 
 If a code has already stopped, our guide on [what to do when a QR code stops working](/blog/qr-code-stopped-working-how-to-fix) walks through the fixes. For a printed code that never needed to be dynamic, the [free static generator](/qr-code-generator) makes one that goes straight to your link with nothing in between.
 
-If you decide a paid plan is worth it, pick one whose cancellation terms you have read. Ours: [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting. Email hello@scanstone.ca within 14 days of a charge for a full refund.
+## How to replace your dynamic QR code provider: a checklist
+
+Start free: [Scanstone's free plan](/signup) has 10 editable codes or short links with no card and no trial, and static codes need no account. If you want more than 10, your logo in the code or your own link ending like scst.one/menu, [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, and the launch offer ends December 31, 2026.
+
+Whichever provider you pick, work through this in order:
+
+1. **Scan your printed code and read the address.** If it is your own website, it is a static code and nothing needs replacing. If it is a short link on the provider's domain, it is dynamic and depends on them.
+2. **Write down the destinations.** Copy each code's destination and name from the old dashboard, and export the scan data if you want to keep it, before the account changes.
+3. **Turn off auto-renew, but don't delete anything yet.** Note the date the paid term ends. Deleting a code or the account removes its redirect.
+4. **Check whether you control the address in the code.** If the printed code points at your own domain, you can redirect it yourself and no reprint is needed. If it points at the provider's short link, no other company can take it over, and you will need a new code and a reprint.
+5. **Pick static if the link won't change.** A static code holds your address in the pattern, so there is nothing to switch off. Use an editable (dynamic) code only if the destination may change or you need scan counts.
+6. **Ask the new provider five questions in writing:** what happens to codes if I cancel or the trial ends, is there an ad or preview page before my link, is the price shown per month or per year and what is charged today, can I get a refund and for how long, and are there limits on edits, scans or redirects.
+7. **Test, print, replace, and keep the old code live until its paid term ends.** Scan the new code with two phones before it goes to print.
+
+The table above compares what eleven companies say happens when you cancel; the checklist is the same whichever one you are leaving.
 
 ## Common questions
 
