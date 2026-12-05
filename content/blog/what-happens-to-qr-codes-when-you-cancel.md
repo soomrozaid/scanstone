@@ -88,7 +88,7 @@ Redirects do end if you delete the code or your account, or if a code breaks our
 
 If a code has already stopped, our guide on [what to do when a QR code stops working](/blog/qr-code-stopped-working-how-to-fix) walks through the fixes. For a printed code that never needed to be dynamic, the [free static generator](/qr-code-generator) makes one that goes straight to your link with nothing in between.
 
-If you decide a paid plan is worth it, pick one whose cancellation terms you have read. Ours: [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting. Email hello@scanstone.ca within 14 days of a charge for a full refund.
+If you decide a paid plan is worth it, pick one whose cancellation terms you have read. Ours: [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting. Email hello@scanstone.ca within 14 days of a charge for a full refund.
 
 ## Common questions
 

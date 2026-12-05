@@ -64,7 +64,7 @@ Dynamic codes and [short links](/url-shortener) live on scst.one. If your own si
 
 We don't offer custom domains yet, so a scst.one code can't be moved to your own domain later. If you want no dependency on any QR company, use a static code to a domain you own.
 
-If you want a link ending you control, like scst.one/menu, that you can repoint without reprinting, [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
+If you want a link ending you control, like scst.one/menu, that you can repoint without reprinting, [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
 
 ## Common questions
 

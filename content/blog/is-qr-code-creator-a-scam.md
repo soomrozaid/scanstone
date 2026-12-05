@@ -47,7 +47,7 @@ Being legally allowed to charge for a year up front does not make it clear to ev
 
 For a link that will not change, a static code costs nothing and cannot be switched off. Ours are at [/qr-code-generator](/qr-code-generator), with no account, no watermark and free PNG and SVG downloads.
 
-If you need to change the link after printing, a free Scanstone account includes 10 editable codes or short links with no card and no trial. If you want more than 10, your logo in the code or your own link ending like scst.one/menu, Pro is $9 USD a month or $79 USD a year, and the yearly price is shown as a yearly price. Launch offer: [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, and the offer ends December 31, 2026. If you email hello@scanstone.ca within 14 days of a charge we refund it in full, and if you cancel or stop paying your codes keep redirecting (section 2 of our [terms](/terms)).
+If you need to change the link after printing, a free Scanstone account includes 10 editable codes or short links with no card and no trial. If you want more than 10, your logo in the code or your own link ending like scst.one/menu, Pro is $9 USD a month or $79 USD a year, and the yearly price is shown as a yearly price. Launch offer: [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, and the offer ends December 31, 2026. If you email hello@scanstone.ca within 14 days of a charge we refund it in full, and if you cancel or stop paying your codes keep redirecting (section 2 of our [terms](/terms)).
 
 ## Common questions
 

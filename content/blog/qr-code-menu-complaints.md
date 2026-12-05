@@ -74,7 +74,7 @@ If your menu stays at one address, you don't need a dynamic code. A static code 
 
 If any step fails, fix that one thing. If a code stops opening at all, our guide to [a QR code that stopped working](/blog/qr-code-stopped-working-how-to-fix) goes through the causes.
 
-If you want your restaurant's menu code to carry your logo, or use a link ending like scst.one/menu that you can repoint when the menu moves, [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
+If you want your restaurant's menu code to carry your logo, or use a link ending like scst.one/menu that you can repoint when the menu moves, [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, with the launch offer ending December 31, 2026. Cancel any time and existing codes keep redirecting.
 
 ## Common questions
 

@@ -31,7 +31,7 @@ If your phone number or job will stay the same for the life of the cards, a free
 
 A free Scanstone account includes 10 editable codes or short links with no card and no trial. Point one at your website, your booking page or a page that lists your links, and put its code on the card. If your details change you edit the destination and the cards keep working. Scanstone's redirects keep working even if you cancel, downgrade or never pay (section 2 of our [terms](/terms)); deleting a code or your account removes its redirect.
 
-If you want your logo in the code, a print-ready PDF or your own link ending like scst.one/anna, Pro is $9 USD a month or $79 USD a year. Launch offer: [Pro yearly is $59 USD for the first year](/signup?next=%2Faccount%2Fupgrade%3Fplan%3Dyearly%26offer%3Dlaunch), then $79 USD a year, and the offer ends December 31, 2026. If you email hello@scanstone.ca within 14 days of a charge we refund it in full.
+If you want your logo in the code, a print-ready PDF or your own link ending like scst.one/anna, Pro is $9 USD a month or $79 USD a year. Launch offer: [Pro yearly is $59 USD for the first year](/signup?plan=yearly&offer=launch), then $79 USD a year, and the offer ends December 31, 2026. If you email hello@scanstone.ca within 14 days of a charge we refund it in full.
 
 ## Common questions
 
