@@ -26,6 +26,7 @@ export function ToolPage({
   faqs,
   current,
   related,
+  offer,
 }: {
   eyebrow: string;
   title: string;
@@ -35,6 +36,8 @@ export function ToolPage({
   faqs: Array<{ q: string; a: string }>;
   current: string;
   related?: ReactNode;
+  /** Optional offer shown right under the tool. */
+  offer?: ReactNode;
 }) {
   const crumbs = [
     { name: "Home", item: "https://www.scanstone.ca/" },
@@ -87,7 +90,10 @@ export function ToolPage({
         </Container>
       </DarkHero>
       <section className="relative">
-        <Container className="relative -mt-28 pb-20">{tool}</Container>
+        <Container className="relative -mt-28 pb-20">
+          {tool}
+          {offer ? <div className="mt-10">{offer}</div> : null}
+        </Container>
       </section>
 
       <section aria-labelledby="tool-faq" data-nav="dark" className="night-portal relative overflow-hidden bg-night py-24 text-paper sm:py-32">

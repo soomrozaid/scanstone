@@ -14,6 +14,7 @@ const { env, auth, db, stripeMock } = vi.hoisted(() => {
   };
   const db = {
     profile: { stripe_customer_id: "cus_1", plan: "free", extra_code_slots: 0 } as Record<string, unknown>,
+    profileError: null as { message: string } | null,
     stripeEvents: new Set<string>(),
     inserts: [] as Array<{ table: string; row: Record<string, unknown> }>,
     deleted: [] as string[],
@@ -49,7 +50,7 @@ vi.mock("@/lib/supabase/server", () => ({
 vi.mock("@/lib/supabase/admin", () => ({
   createSupabaseAdminClient: () => ({
     from: (table: string) => ({
-      select: () => ({ eq: () => ({ single: async () => ({ data: db.profile, error: null }) }) }),
+      select: () => ({ eq: () => ({ single: async () => ({ data: db.profileError ? null : db.profile, error: db.profileError }) }) }),
       update: () => ({
         eq: () =>
           Object.assign(Promise.resolve({ error: null }), {
@@ -131,6 +132,15 @@ describe("switched off by default", () => {
 describe("POST /api/stripe/forever", () => {
   beforeEach(() => {
     env.STRIPE_FOREVER_CODE_PRICE_ID = "price_forever";
+    db.profileError = null;
+  });
+
+  it("does not take payment when the Forever code migration is missing", async () => {
+    db.profileError = { message: 'column profiles.extra_code_slots does not exist' };
+    const res = await checkout(form({ from: "new" }));
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("https://app.example/dashboard/new");
+    expect(stripeMock.checkout.sessions.create).not.toHaveBeenCalled();
   });
 
   it("rejects signed-out visitors", async () => {
@@ -153,6 +163,7 @@ describe("POST /api/stripe/forever", () => {
       supabase_user_id: "user-1",
       product: "forever_code",
     });
+    expect((params.payment_intent_data as Row).statement_descriptor_suffix).toBe("SCANSTONE");
     expect(params.success_url).toBe("https://app.example/dashboard/shorten?unlocked=1");
     expect(params.cancel_url).toBe("https://app.example/dashboard/shorten");
     expect(JSON.stringify(params.custom_text)).toContain("14 days");

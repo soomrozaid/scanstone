@@ -41,11 +41,18 @@ export async function POST(request: Request) {
 
   try {
     const admin = createSupabaseAdminClient();
-    const { data: profile } = await admin
+    const { data: profile, error: profileError } = await admin
       .from("profiles")
       .select("stripe_customer_id, plan, extra_code_slots")
       .eq("id", user.id)
       .single();
+
+    // If the Forever code migration is not applied yet, extra_code_slots does
+    // not exist and nothing could fulfil a purchase. Never take money then.
+    if (profileError || !profile) {
+      log("warn", "forever_db_not_ready", { error: profileError?.message ?? "no profile" });
+      return NextResponse.redirect(`${base}${returnPath}`, 303);
+    }
 
     // Pro accounts have 500 codes. Accounts at the 3-slot cap are sent to Pro instead.
     if (profile?.plan === "pro") {
@@ -80,6 +87,8 @@ export async function POST(request: Request) {
       payment_intent_data: {
         metadata,
         description: `Scanstone Forever code, one-time ${FOREVER_CODE.label}`,
+        // Card statements read "<account prefix>* SCANSTONE", not the old account name.
+        statement_descriptor_suffix: "SCANSTONE",
       },
     });
     if (!session.url) throw new Error("Checkout session has no URL");

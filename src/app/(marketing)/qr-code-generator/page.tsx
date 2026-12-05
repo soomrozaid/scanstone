@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ToolPage } from "@/components/site/ToolPage";
 import { StaticGenerator } from "@/components/free-tool/StaticGenerator";
 import { prefillDestinationUrl } from "@/lib/prefill-url";
+import { OfferBox } from "@/components/site/OfferBox";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Free Permanent QR Code Generator: Never Expires, No Sign-up",
+    absolute: "Free QR Code Generator: No Sign-up, No Expiry, PNG and SVG",
   },
   description:
-    "Make a permanent QR code that never expires, free. No sign-up, no trial, no watermark, no scan limit. Download PNG or vector SVG for print.",
+    "Free QR code generator for links, WiFi, contacts and text. No sign-up, no trial, no watermark, no scan limit, and the code never expires. PNG or vector SVG for print.",
   alternates: { canonical: "/qr-code-generator" },
 };
 
@@ -96,6 +97,13 @@ export default async function FreeQRGeneratorPage({
         }
         tool={<StaticGenerator initialMode="url" initialUrl={initialUrl} syncTypeParam />}
         faqs={FAQS}
+        offer={
+          <OfferBox
+            source="qr-code-generator"
+            heading="Need to change it after printing?"
+            intro="The code above is static and free forever, but its link can't be changed. For menus, flyers and packaging, an editable code lets you change where it goes later. Ours keep redirecting even if you never pay."
+          />
+        }
         related={
           <>
                 Need WiFi or contact codes specifically? Use the dedicated{" "}
@@ -113,6 +121,10 @@ export default async function FreeQRGeneratorPage({
                 with the password written out. Not sure which kind of code you need? Read{" "}
                 <Link href="/blog/permanent-qr-code" className="text-verdigris-deep underline">
                   what makes a QR code permanent
+                </Link>
+                , or see how to get a{" "}
+                <Link href="/qr-code-that-never-expires" className="text-verdigris-deep underline">
+                  QR code that never expires
                 </Link>
                 . Need to change the link after printing? Make a{" "}
                 <Link href="/dynamic-qr-code-generator" className="text-verdigris-deep underline">
