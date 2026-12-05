@@ -148,3 +148,49 @@ describe("notifyFirstScan", () => {
     expect(send).not.toHaveBeenCalled();
   });
 });
+
+describe("launch offer in product emails", () => {
+  const profile = { id: "u1", email: "a@example.com", plan: "free" };
+  const promo = (over: Partial<NonNullable<LifecycleDeps["promo"]>> = {}) => ({
+    active: () => true,
+    optedOut: async () => false,
+    offerUrl: "https://www.scanstone.ca/account/upgrade?plan=yearly&offer=launch",
+    unsubscribeUrl: (id: string) => `https://www.scanstone.ca/api/email/unsubscribe?u=${id}&t=tok`,
+    ...over,
+  });
+  const scanned = [{ id: "c0", user_id: "u1", slug: "s0", name: "Menu", scan_count: 1 }];
+
+  it("adds the offer, sender address and unsubscribe link, with a List-Unsubscribe URL", async () => {
+    const { deps, send } = setup({ profiles: [profile], qr_codes: scanned });
+    await notifyFirstScan({ ...deps, promo: promo() }, "c0");
+    const sent = send.mock.calls[0]![0];
+    expect(sent.text).toContain("$59 USD for your first year");
+    expect(sent.text).toContain("then $79 USD/year unless you cancel");
+    expect(sent.text).toContain("offer=launch");
+    expect(sent.text).toContain("/api/email/unsubscribe?u=u1&t=tok");
+    expect(sent.text).toContain("Collider, 15 Innovation Blvd #230, Saskatoon");
+    expect(sent.listUnsubscribeUrl).toContain("/api/email/unsubscribe?u=u1");
+  });
+
+  it("leaves the offer out after the offer ends, when opted out, or when opt-out cannot be read", async () => {
+    for (const p of [
+      promo({ active: () => false }),
+      promo({ optedOut: async () => true }),
+      promo({ optedOut: async () => { throw new Error("db down"); } }),
+    ]) {
+      const { deps, send } = setup({ profiles: [profile], qr_codes: scanned });
+      await notifyFirstScan({ ...deps, promo: p }, "c0");
+      const sent = send.mock.calls[0]![0];
+      expect(sent.text).not.toContain("launch offer");
+      expect(sent.text).not.toContain("offer=launch");
+      expect(sent.listUnsubscribeUrl).toBeUndefined();
+      expect(sent.text).toContain("Collider, 15 Innovation Blvd #230, Saskatoon");
+    }
+  });
+
+  it("puts the offer on the at-limit email too", async () => {
+    const { deps, send } = setup({ profiles: [profile], qr_codes: codes(10) });
+    await notifyPlanLimit({ ...deps, promo: promo() }, "u1");
+    expect(send.mock.calls[0]![0].text).toContain("offer=launch");
+  });
+});

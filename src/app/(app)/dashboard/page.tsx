@@ -4,6 +4,12 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { limitsFor, PLANS, PRICING } from "@/lib/plans";
 import { upgradePath } from "@/lib/checkout-intent";
+import {
+  launchOfferActive,
+  launchOfferPath,
+  launchOfferTerms,
+  LAUNCH_FIRST_YEAR_USD,
+} from "@/lib/launch-offer";
 import { fetchPlanAndSlots } from "@/lib/profile-limits";
 import { foreverCodeEnabled } from "@/lib/forever-code.server";
 import { getShortUrl } from "@/lib/short-url";
@@ -198,6 +204,25 @@ export default async function DashboardPage({
       )}
 
       {profile.plan !== "pro" &&
+      launchOfferActive() &&
+      !(used >= limits.maxCodes - 2 && used < limits.maxCodes) ? (
+        <Card
+          className="mt-6 flex flex-wrap items-center justify-between gap-3 border-copper/40 bg-copper/5 p-5"
+          data-testid="launch-offer-banner"
+        >
+          <p className="text-sm text-ink-soft">
+            <strong className="font-semibold text-ink">Launch offer.</strong>{" "}
+            {launchOfferTerms()} Pro adds up to {PLANS.pro.maxCodes} codes and
+            short URLs, your logo in the code, a print-ready PDF and CSV export.
+            Free stays free if you don&apos;t need them.
+          </p>
+          <ButtonLink href={launchOfferPath()} variant="accent">
+            Go Pro yearly for ${LAUNCH_FIRST_YEAR_USD}
+          </ButtonLink>
+        </Card>
+      ) : null}
+
+      {profile.plan !== "pro" &&
       used >= limits.maxCodes - 2 &&
       used < limits.maxCodes ? (
         <Card
@@ -209,10 +234,16 @@ export default async function DashboardPage({
             Pro gives you {PLANS.pro.maxCodes}, your logo in the code and a
             print-ready PDF for {PRICING.yearly.label} or {PRICING.monthly.label}.
             Every code keeps working whatever you decide.
+            {launchOfferActive() ? ` Launch offer: ${launchOfferTerms()}` : ""}
           </p>
           <div className="flex flex-wrap gap-2">
-            <ButtonLink href={upgradePath("yearly")} variant="accent">
-              Go Pro yearly
+            <ButtonLink
+              href={launchOfferActive() ? launchOfferPath() : upgradePath("yearly")}
+              variant="accent"
+            >
+              {launchOfferActive()
+                ? `Go Pro yearly for $${LAUNCH_FIRST_YEAR_USD}`
+                : "Go Pro yearly"}
             </ButtonLink>
             <ButtonLink href={upgradePath("monthly")} variant="ghost">
               Monthly

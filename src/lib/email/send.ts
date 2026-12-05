@@ -7,6 +7,8 @@ export interface OutgoingEmail extends RenderedEmail {
   to: string;
   /** Stable key so a retried send cannot deliver twice. */
   idempotencyKey: string;
+  /** When set (the email carries an offer), adds one-click List-Unsubscribe headers. */
+  listUnsubscribeUrl?: string;
 }
 
 /** True when product emails are configured. Otherwise nothing is sent. */
@@ -35,9 +37,14 @@ export async function sendProductEmail(email: OutgoingEmail): Promise<boolean> {
         subject: email.subject,
         text: email.text,
         html: email.html,
-        headers: {
-          "List-Unsubscribe": "<mailto:hello@scanstone.ca?subject=Unsubscribe>",
-        },
+        headers: email.listUnsubscribeUrl
+          ? {
+              "List-Unsubscribe": `<${email.listUnsubscribeUrl}>, <mailto:hello@scanstone.ca?subject=Unsubscribe>`,
+              "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+            }
+          : {
+              "List-Unsubscribe": "<mailto:hello@scanstone.ca?subject=Unsubscribe>",
+            },
       }),
       signal: AbortSignal.timeout(8000),
     });

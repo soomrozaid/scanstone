@@ -1,4 +1,5 @@
 import { PLANS, PRICING } from "@/lib/plans";
+import { LAUNCH_FIRST_YEAR_USD, launchOfferTerms } from "@/lib/launch-offer";
 
 /**
  * Plain, short product emails. Facts come from plans.ts so the copy cannot
@@ -18,6 +19,49 @@ const PRO = PLANS.pro.maxCodes;
 const SUPPORT_LINE = "Questions? Just reply to this email.";
 const OPT_OUT_LINE =
   "If you would rather not get emails like this, reply and say so and we will stop.";
+
+/** Sender identity and mailing address, required on every commercial email under CASL. */
+const SENDER_LINE =
+  "Scanstone, Collider, 15 Innovation Blvd #230, Saskatoon, SK, Canada";
+
+/**
+ * Optional extras the sender supplies per recipient. `offerUrl` adds the launch
+ * offer; `unsubscribeUrl` adds the one-click way to stop offers. The offer is
+ * only ever shown together with an unsubscribe link.
+ */
+export interface EmailExtras {
+  offerUrl?: string;
+  unsubscribeUrl?: string;
+}
+
+function offerBlocks(extras: EmailExtras | undefined): Block[] {
+  if (!extras?.offerUrl || !extras.unsubscribeUrl) return [];
+  return [
+    { p: `A launch offer for your account: ${launchOfferTerms()}` },
+    {
+      link: {
+        label: `Pro yearly for $${LAUNCH_FIRST_YEAR_USD} USD the first year`,
+        url: extras.offerUrl,
+      },
+    },
+  ];
+}
+
+function footerBlocks(extras: EmailExtras | undefined): Block[] {
+  const optOut: Block[] =
+    extras?.offerUrl && extras.unsubscribeUrl
+      ? [
+          {
+            link: {
+              label: "Stop offers like this (alerts about your codes will still arrive)",
+              url: extras.unsubscribeUrl,
+            },
+          },
+          { p: OPT_OUT_LINE },
+        ]
+      : [{ p: OPT_OUT_LINE }];
+  return [{ p: SUPPORT_LINE }, ...optOut, { p: "Scanstone" }, { p: SENDER_LINE }];
+}
 
 export function escapeHtml(value: string): string {
   return value
@@ -65,7 +109,7 @@ function render(subject: string, blocks: Block[]): RenderedEmail {
 const proFacts = (): string =>
   `Pro is ${PRICING.monthly.label} or ${PRICING.yearly.label} and covers up to ${PRO} codes and short links, full scan history and CSV export.`;
 
-export function planLimit8Email(input: { appUrl: string }): RenderedEmail {
+export function planLimit8Email(input: { appUrl: string } & EmailExtras): RenderedEmail {
   const left = FREE - 8;
   return render(`You've used 8 of your ${FREE} free codes`, [
     { p: "Hi," },
@@ -80,13 +124,12 @@ export function planLimit8Email(input: { appUrl: string }): RenderedEmail {
     },
     { link: { label: "Your codes", url: `${input.appUrl}/dashboard` } },
     { link: { label: "Plans", url: `${input.appUrl}/pricing` } },
-    { p: SUPPORT_LINE },
-    { p: OPT_OUT_LINE },
-    { p: "Scanstone" },
+    ...offerBlocks(input),
+    ...footerBlocks(input),
   ]);
 }
 
-export function planLimit10Email(input: { appUrl: string }): RenderedEmail {
+export function planLimit10Email(input: { appUrl: string } & EmailExtras): RenderedEmail {
   return render(`You've used all ${FREE} free codes`, [
     { p: "Hi," },
     {
@@ -98,13 +141,12 @@ export function planLimit10Email(input: { appUrl: string }): RenderedEmail {
     { p: proFacts() },
     { link: { label: "Upgrade to Pro", url: `${input.appUrl}/pricing` } },
     { link: { label: "Your codes", url: `${input.appUrl}/dashboard` } },
-    { p: SUPPORT_LINE },
-    { p: OPT_OUT_LINE },
-    { p: "Scanstone" },
+    ...offerBlocks(input),
+    ...footerBlocks(input),
   ]);
 }
 
-export function firstScanEmail(input: {
+export function firstScanEmail(input: EmailExtras & {
   appUrl: string;
   codeId: string;
   codeName: string;
@@ -125,8 +167,7 @@ export function firstScanEmail(input: {
       },
     },
     { p: "This is the only scan alert we send. We won't email you for every scan." },
-    { p: SUPPORT_LINE },
-    { p: OPT_OUT_LINE },
-    { p: "Scanstone" },
+    ...offerBlocks(input),
+    ...footerBlocks(input),
   ]);
 }
