@@ -42,7 +42,22 @@ const nextConfig: NextConfig = {
             },
           ]
         : [],
-      afterFiles: [],
+      // Static HTML under public/labs/<project>/<page>.html, served at clean URLs.
+      afterFiles: [
+        { source: "/labs/clipmath", destination: "/labs/clipmath/index.html" },
+        {
+          source: "/labs/clipmath/:page",
+          destination: "/labs/clipmath/:page.html",
+        },
+        {
+          source: "/labs/gig-ledger-ca",
+          destination: "/labs/gig-ledger-ca/index.html",
+        },
+        {
+          source: "/labs/gig-ledger-ca/:page",
+          destination: "/labs/gig-ledger-ca/:page.html",
+        },
+      ],
       fallback: [],
     };
   },
